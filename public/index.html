@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimble VTT</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316171b'/><path d='M16 5l9 6v10l-9 6-9-6V11z' fill='none' stroke='%23e8c26a' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="landing">
+<main class="landing-card">
+  <h1><b>Nimble</b> VTT</h1>
+  <p class="muted">A minimalist virtual tabletop for the Nimble RPG — battle maps with line of sight, quick Nimble initiative, hero sheets, spells you can preview on the map, a bestiary, an encounter builder, and every rule one search away.</p>
+  <form id="create" class="stack">
+    <label class="field"><span>Campaign name</span><input id="cname" placeholder="The Garden of Death" required></label>
+    <div class="row">
+      <button class="primary big" type="submit">Create a campaign (GM)</button>
+      <button class="big" type="button" id="demo">Try the demo table</button>
+    </div>
+  </form>
+  <div id="recent"></div>
+  <p class="muted small">Players: open the link your GM shares with you.</p>
+  <p class="license small">Nimble VTT is an independent product published under the Nimble 3rd Party Creator License. Nimble TTRPG © Nimble Co. This app is free to use for anyone who already owns the content, is trying the system out, or cannot afford to buy it right now. If you enjoy Nimble and are able, please support the game by purchasing the official content at <a href="https://nimbleRPG.com" target="_blank" rel="noopener">nimbleRPG.com</a>.</p>
+</main>
+<script type="module">
+const go = async (body) => {
+  const r = await fetch('/api/campaigns', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  const list = JSON.parse(localStorage.getItem('nimble:recent') || '[]').filter((x) => x.id !== j.id);
+  list.unshift({ id: j.id, name: body.name || 'Demo: Goblins of the Crag', gm: true });
+  localStorage.setItem('nimble:recent', JSON.stringify(list.slice(0, 12)));
+  location.href = `/c/${j.id}?gm=${j.gmKey}`;
+};
+document.getElementById('create').onsubmit = (e) => { e.preventDefault(); go({ name: document.getElementById('cname').value.trim() || 'New Campaign' }); };
+document.getElementById('demo').onclick = () => go({ demo: true, name: 'Demo: Goblins of the Crag' });
+const recent = JSON.parse(localStorage.getItem('nimble:recent') || '[]');
+if (recent.length) {
+  const box = document.getElementById('recent');
+  const h = document.createElement('h4'); h.textContent = 'Your tables'; box.append(h);
+  for (const r of recent) {
+    const a = document.createElement('a'); a.href = `/c/${r.id}`; a.className = 'recent'; a.textContent = r.name + (r.gm ? '  · GM' : '');
+    box.append(a);
+  }
+}
+</script>
+</body>
+</html>

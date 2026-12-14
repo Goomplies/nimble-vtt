@@ -1,0 +1,2816 @@
+[
+ {
+  "name": "Kobold Minion",
+  "level": "minion",
+  "size": "small",
+  "minion": true,
+  "hp": "",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Stab",
+    "text": "1d4.*"
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold-minion"
+ },
+ {
+  "name": "Kobold",
+  "level": "1/3",
+  "size": "small",
+  "minion": false,
+  "hp": "10",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Nooooo!",
+    "text": "When an ally within Reach 2 dies, attack for free."
+   },
+   {
+    "name": "Stab",
+    "text": "1d4 (or Sling, Range 8). Can’t crit."
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold"
+ },
+ {
+  "name": "Kobold Sneak",
+  "level": "1",
+  "size": "small",
+  "minion": false,
+  "hp": "20",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Sneaky!",
+    "text": "You may move before using your Nooooo! ability. Nooooo! When an ally within Reach 2 dies, attack for free."
+   },
+   {
+    "name": "Stab",
+    "text": "2d4 (or Sling, Range 8)."
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold-sneak"
+ },
+ {
+  "name": "Kobold Clanger",
+  "level": "2",
+  "size": "small",
+  "minion": false,
+  "hp": "16",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "CLANG!",
+    "text": "Allies who hear your clanging roll 1 additional die whenever they attack."
+   },
+   {
+    "name": "Preoccupied Noisemaker",
+    "text": "Doesn’t attack (Clang, clang!)."
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold-clanger"
+ },
+ {
+  "name": "Kobold Trapper",
+  "level": "2",
+  "size": "small",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Nooooo!",
+    "text": "When an ally within Reach 2 dies, attack for free."
+   },
+   {
+    "name": "Throw Scorpion",
+    "text": "(Range 8) 2d4+2. Trap! When an enemy moves adjacent to you or an ally, they trigger one of your traps! (1/encounter each). Trap: BEEES! Deal 4d4 damage (doesn’t miss). Half as much to ALL adjacent creatures. Trap: HIDDEN NET! Restrained (escape DC 10)."
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold-trapper"
+ },
+ {
+  "name": "Kobold Denwarden",
+  "level": "3",
+  "size": "small",
+  "minion": false,
+  "hp": "30",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Nooooo!",
+    "text": "When an ally within Reach 2 dies, attack for free. Hoooold! Adjacent allies gain Medium Armor."
+   },
+   {
+    "name": "Stab (2×)",
+    "text": "2d4+2 (or Sling, Range 8). to 1."
+   }
+  ],
+  "page": 29,
+  "source": "GM's Guide",
+  "id": "kobold-denwarden"
+ },
+ {
+  "name": "Goblin Minion",
+  "level": "minion",
+  "size": "small",
+  "minion": true,
+  "hp": "",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Haha, Missed Me!",
+    "text": "Whenever you survive an attack, deal 2 psychic damage back (ignoring Defense)."
+   },
+   {
+    "name": "Stab",
+    "text": "1d6.*"
+   }
+  ],
+  "page": 30,
+  "source": "GM's Guide",
+  "id": "goblin-minion"
+ },
+ {
+  "name": "Goblin",
+  "level": "1/2",
+  "size": "small",
+  "minion": false,
+  "hp": "15",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Haha, Didn’t Hurt!",
+    "text": "Whenever you survive an attack, deal 2 psychic damage back (ignoring Defense)."
+   },
+   {
+    "name": "Stab",
+    "text": "1d6 (or Shoot, Range 8). Can’t crit."
+   }
+  ],
+  "page": 30,
+  "source": "GM's Guide",
+  "id": "goblin"
+ },
+ {
+  "name": "Bugbear",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Bash",
+    "text": "(Reach 2) 3d6. On damage, target’s next attack is disadvantaged. Or:"
+   },
+   {
+    "name": "Javelin",
+    "text": "2d6 (Range 8)."
+   }
+  ],
+  "page": 30,
+  "source": "GM's Guide",
+  "id": "bugbear"
+ },
+ {
+  "name": "Goblin Ratrider",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "10",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Haha, Nice Try!",
+    "text": "Whenever you survive an attack, deal 2 psychic damage back (ignoring Defense). CHAAARGE! If you move at least 4 spaces in a straight line, your next attack is advantaged."
+   },
+   {
+    "name": "Bite & Stab (2×)",
+    "text": "1d6. On crit, Prone."
+   }
+  ],
+  "page": 30,
+  "source": "GM's Guide",
+  "id": "goblin-ratrider"
+ },
+ {
+  "name": "Goblin Taskmaster",
+  "level": "2",
+  "size": "small",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Gotta Do Better Than That!",
+    "text": "Whenever you survive an attack, deal 2 psychic damage back (ignoring Defense)."
+   },
+   {
+    "name": "Meat Shield",
+    "text": "Can force other Goblins to Interpose for you."
+   },
+   {
+    "name": "Stab",
+    "text": "1d6 (or Shoot, Range 8). Then: Get In Here! Call a Goblin Minion to the fight."
+   }
+  ],
+  "page": 30,
+  "source": "GM's Guide",
+  "id": "goblin-taskmaster"
+ },
+ {
+  "name": "Bandit Minion",
+  "level": "minion",
+  "size": "small",
+  "minion": true,
+  "hp": "",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Inept",
+    "text": "Your attacks miss on 8."
+   },
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less. I’ll Cut Ya! 1d8.*"
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-minion"
+ },
+ {
+  "name": "Bandit",
+  "level": "1/3",
+  "size": "medium",
+  "minion": false,
+  "hp": "10",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Inept",
+    "text": "Your attacks miss on 8."
+   },
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less. Hand It Over! 1d8 (or Shoot, Range 8)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit"
+ },
+ {
+  "name": "Bandit Hunter",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "17",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less."
+   },
+   {
+    "name": "Battlebow",
+    "text": "2d8 (Range 12)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-hunter"
+ },
+ {
+  "name": "Bandit Bruiser",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "27",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less. And STAY Down! 2d8. On damage, Prone."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-bruiser"
+ },
+ {
+  "name": "Bandit Assassin",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "20",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Sneak",
+    "text": "You are Invisible until you attack."
+   },
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less."
+   },
+   {
+    "name": "Poison Blade (2×)",
+    "text": "1d8. On damage, Dazed."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-assassin"
+ },
+ {
+  "name": "Bandit Mage",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "40",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Spark Step",
+    "text": "When damaged, teleport 4."
+   },
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less."
+   },
+   {
+    "name": "Arc Lightning",
+    "text": "(Range 12) 3d8. Also hits the next closest creature (friend or foe “Out of the way!”)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-mage"
+ },
+ {
+  "name": "Bandit Captain",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "35",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Strict Training",
+    "text": "Your allies are NOT Inept."
+   },
+   {
+    "name": "Mortal Panic",
+    "text": "Attacks miss you on a 2 or less."
+   },
+   {
+    "name": "Slice (3×)",
+    "text": "1d8 (or Shoot, Range 8)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "bandit-captain"
+ },
+ {
+  "name": "Snakeman Minion",
+  "level": "minion",
+  "size": "medium",
+  "minion": true,
+  "hp": "",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Strike",
+    "text": "1d6 (or Spit, Range 8).*"
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "snakeman-minion"
+ },
+ {
+  "name": "Snakeman",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "21",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Coiling Strike",
+    "text": "On melee crit, Grapple (escape DC 10)."
+   },
+   {
+    "name": "Slash",
+    "text": "2d6 (or Spit, Range 8)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "snakeman"
+ },
+ {
+  "name": "Cobra Captain",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "52",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Coiling Command",
+    "text": "(1/round) An ally Grapples an enemy adjacent to it (escape DC 10)."
+   },
+   {
+    "name": "Slash (2×)",
+    "text": "2d6 (or Spit, Range 8)."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "cobra-captain"
+ },
+ {
+  "name": "Giant Cobra",
+  "level": "8",
+  "size": "large",
+  "minion": false,
+  "hp": "84",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Coiling Strike",
+    "text": "On melee crit, Grapple (escape DC 10)."
+   },
+   {
+    "name": "Crush",
+    "text": "2d6+20. Advantage vs smaller creatures."
+   }
+  ],
+  "page": 31,
+  "source": "GM's Guide",
+  "id": "giant-cobra"
+ },
+ {
+  "name": "Gray Ooze",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "18",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Goopy 2",
+    "text": "(1/round) When crit or dealt slashing damage: summon 2 ooze minions."
+   },
+   {
+    "name": "Acidic Touch",
+    "text": "1d6, Digested."
+   },
+   {
+    "name": "Digested",
+    "text": "Deal an additional 2 damage for each time the target has been Digested already this encounter."
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "gray-ooze"
+ },
+ {
+  "name": "Ochre Jelly",
+  "level": "4",
+  "size": "large",
+  "minion": false,
+  "hp": "46",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Goopy 3",
+    "text": "(1/round) When crit or dealt slashing damage: summon 3 ooze minions."
+   },
+   {
+    "name": "Acidic Touch",
+    "text": "1d6+6, Digested."
+   },
+   {
+    "name": "Digested",
+    "text": "Deal an additional 3 damage for each time the target has been Digested already this encounter. Tarnished coins of gnaw marks, leather-bound journal map (only half),"
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "ochre-jelly"
+ },
+ {
+  "name": "Black Pudding",
+  "level": "8",
+  "size": "large",
+  "minion": false,
+  "hp": "94",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Goopy 5",
+    "text": "(1/round) When crit or dealt slashing damage: summon 5 ooze minions."
+   },
+   {
+    "name": "Acidic Touch (2×)",
+    "text": "(Reach 2) 1d6+6, Digested."
+   },
+   {
+    "name": "Digested",
+    "text": "Deal an additional 5 damage for each time the target has been Digested already this encounter."
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "black-pudding"
+ },
+ {
+  "name": "Elder Ooze",
+  "level": "12",
+  "size": "huge",
+  "minion": false,
+  "hp": "148",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Goopy 6",
+    "text": "(1/round) When crit or dealt slashing damage: summon 6 ooze minions."
+   },
+   {
+    "name": "Acidic Touch (3×)",
+    "text": "(Reach 3) 1d6+6, Digested."
+   },
+   {
+    "name": "Digested",
+    "text": "Deal an additional 6 damage for each time the target has been Digested already this encounter."
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "elder-ooze"
+ },
+ {
+  "name": "Ooze Minion",
+  "level": "minion",
+  "size": "small",
+  "minion": true,
+  "hp": "",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Acidic Touch",
+    "text": "1d6, Digested 0.*"
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "ooze-minion"
+ },
+ {
+  "name": "Tiny Mimic",
+  "level": "1",
+  "size": "tiny",
+  "minion": false,
+  "hp": "22",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Pseudopod",
+    "text": "2d4 (escape DC 9). Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(a Grappled creature) 2d4+5."
+   },
+   {
+    "name": "Sticky",
+    "text": "Mimic hits also Grapple and can Grapple"
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "tiny-mimic"
+ },
+ {
+  "name": "Small Mimic",
+  "level": "2",
+  "size": "small",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Pseudopod",
+    "text": "2d6 (escape DC 11). Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(a Grappled creature) 2d6+10 . any number of creatures. When crit:"
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "small-mimic"
+ },
+ {
+  "name": "Medium Mimic",
+  "level": "6",
+  "size": "medium",
+  "minion": false,
+  "hp": "64",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Pseudopod",
+    "text": "2d8+8 (esc DC13). Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(a Grappled creature) 2d8+20. release 1 creature (attacker’s choice). When crit or dealt slashing damage: (Reach 2) 1d6+6, Digested. additional 5 damage for each time Digested already this encounter. When crit or dealt slashing damage: (Reach 3) 1d6+6, Digested. additional 6 damage for each time Digested already this encounter. Digested 0.*"
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "medium-mimic"
+ },
+ {
+  "name": "Stirge",
+  "level": "1/2",
+  "size": "tiny",
+  "minion": false,
+  "hp": "10",
+  "armor": "",
+  "speed": "",
+  "fly": "8",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Evasive Flier",
+    "text": "Attacks against you are disadvantaged."
+   },
+   {
+    "name": "Latch On",
+    "text": "1d4+2. Can’t crit. On hit, Latched On: Riding; your attacks can’t miss or be Defended/Interposed."
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "stirge"
+ },
+ {
+  "name": "Greater Stirge",
+  "level": "6",
+  "size": "small",
+  "minion": false,
+  "hp": "64",
+  "armor": "",
+  "speed": "",
+  "fly": "10",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Evasive Flier",
+    "text": "Attacks against you are disadvantaged."
+   },
+   {
+    "name": "Latch On",
+    "text": "1d12+10. On hit, Latched On: Riding; your attacks can’t miss or be Defended/Interposed."
+   }
+  ],
+  "page": 32,
+  "source": "GM's Guide",
+  "id": "greater-stirge"
+ },
+ {
+  "name": "Gnoll",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "21",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Bloodthirsty",
+    "text": "Advantage vs damaged creatures."
+   },
+   {
+    "name": "Ravage",
+    "text": "1d8+2. Or:"
+   },
+   {
+    "name": "Shoot",
+    "text": "(Range 10) 1d8."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "gnoll"
+ },
+ {
+  "name": "Gnoll Packleader",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "52",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Bloodthirsty",
+    "text": "Advantage vs damaged creatures."
+   },
+   {
+    "name": "Bark Orders",
+    "text": "2 allies can move. Then:"
+   },
+   {
+    "name": "Ravage (2×)",
+    "text": "1d8+2."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "gnoll-packleader"
+ },
+ {
+  "name": "Worg",
+  "level": "1",
+  "size": "large",
+  "minion": false,
+  "hp": "20",
+  "armor": "",
+  "speed": "10",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Savage",
+    "text": "Crits on 5+ vs Grappled creatures."
+   },
+   {
+    "name": "Rip Apart",
+    "text": "2d6, Grappled (escape DC 10)."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "worg"
+ },
+ {
+  "name": "Blue Drake",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "25",
+  "armor": "",
+  "speed": "",
+  "fly": "12",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Shocking Bite",
+    "text": "2d8 (ignores metal armor)."
+   },
+   {
+    "name": "Burst Lightning",
+    "text": "On death, (Reach 1, AoE) 2d8 (ignores metal armor)."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "blue-drake"
+ },
+ {
+  "name": "Griffon",
+  "level": "4",
+  "size": "large",
+  "minion": false,
+  "hp": "52",
+  "armor": "",
+  "speed": "",
+  "fly": "12",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Talons",
+    "text": "1d8+10, Grappled (escape DC 12). Or:"
+   },
+   {
+    "name": "Fly & Drop",
+    "text": "(if Grappling) Fly upward 12 and release (6d6 fall damage, landing Prone)."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "griffon"
+ },
+ {
+  "name": "Bulette",
+  "level": "10",
+  "size": "large",
+  "minion": false,
+  "hp": "88",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Burst Forth!",
+    "text": "When the Bulette enters Combat, the heaviest creature is targeted with Leap & Bite."
+   },
+   {
+    "name": "Drag Below",
+    "text": "(vs Grappled) 1d20+10 and burrow away (leaving a tunnel 2 spaces wide). Or:"
+   },
+   {
+    "name": "Leap & Bite",
+    "text": "Leap 6, 1d20+20, Grapple (escape DC 14)."
+   },
+   {
+    "name": "Burrowing",
+    "text": "Yes, heroes can jump down and follow the tunnels a Bulette leaves—at their own peril!"
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "bulette"
+ },
+ {
+  "name": "Troll",
+  "level": "10",
+  "size": "large",
+  "minion": false,
+  "hp": "120",
+  "armor": "",
+  "speed": "8",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Regenerate",
+    "text": "Does not die at 0 HP. Only fire, radiant, or a crit while already at 0 HP can kill it. Choose twice:"
+   },
+   {
+    "name": "Claws",
+    "text": "(Reach 2) 1d6+10. On damage, Prone."
+   },
+   {
+    "name": "Bite",
+    "text": "(vs Prone) 1d20+10."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "troll"
+ },
+ {
+  "name": "Hill Giant",
+  "level": "10",
+  "size": "huge",
+  "minion": false,
+  "hp": "130",
+  "armor": "",
+  "speed": "8",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Punt (2×)",
+    "text": "(Reach 2) 1d4+13, Knockback Primary Die spaces. Or: Boulder! (Range 12, 2×2 AoE) 1d4+30, Prone."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "hill-giant"
+ },
+ {
+  "name": "Roc",
+  "level": "17",
+  "size": "gargantuan",
+  "minion": false,
+  "hp": "236",
+  "armor": "",
+  "speed": "",
+  "fly": "20",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Pluck Up",
+    "text": "(Reach 4, target up to 2 creatures) 1d12+20. On hit, Grappled (escape DC 17). Or:"
+   },
+   {
+    "name": "Crush & Drop",
+    "text": "Fly upward 20 spaces, deal 2d20 damage to Grappled creatures, then release (10d6 fall damage)."
+   }
+  ],
+  "page": 33,
+  "source": "GM's Guide",
+  "id": "roc"
+ },
+ {
+  "name": "Skeleton",
+  "level": "1/3",
+  "size": "medium",
+  "minion": false,
+  "hp": "9",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Unliving, Undying",
+    "text": "(1 use) On death, reset to 1 HP. Just Bones! Resistant to Piercing hits (not crits)."
+   },
+   {
+    "name": "Grave Arrow",
+    "text": "(Range 8) 1d4. Can’t crit."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "skeleton"
+ },
+ {
+  "name": "Zombie",
+  "level": "1/2",
+  "size": "medium",
+  "minion": false,
+  "hp": "14",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Unliving, Undying",
+    "text": "(1 use) On death, reset to 1 HP."
+   },
+   {
+    "name": "Crunch",
+    "text": "1d4+2. On damage, Grapple (escape DC 10). Can’t crit."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "zombie"
+ },
+ {
+  "name": "Ghoul",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "18",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Unliving, Undying",
+    "text": "(1 use) On death, reset to 1 HP."
+   },
+   {
+    "name": "Sickening Claw",
+    "text": "1d4+4. On damage, Dazed."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "ghoul"
+ },
+ {
+  "name": "Specter",
+  "level": "3",
+  "size": "medium",
+  "minion": false,
+  "hp": "34",
+  "armor": "",
+  "speed": "",
+  "fly": "6",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Corrupt",
+    "text": "Vul. to Radiant: your next attack gains advantage."
+   },
+   {
+    "name": "Deathly Touch",
+    "text": "1d4. On damage, set HP to 0."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "specter"
+ },
+ {
+  "name": "Ogre Zombie",
+  "level": "5",
+  "size": "large",
+  "minion": false,
+  "hp": "60",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Unliving, Undying",
+    "text": "(1 use) On death, reset to 1 HP."
+   },
+   {
+    "name": "Greatclub",
+    "text": "1d4+18. On crit, Prone."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "ogre-zombie"
+ },
+ {
+  "name": "Mummy",
+  "level": "6",
+  "size": "medium",
+  "minion": false,
+  "hp": "75",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Cursed Slam",
+    "text": "1d4+20. On damage, Dazed."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "mummy"
+ },
+ {
+  "name": "Giant Zombie",
+  "level": "8",
+  "size": "huge",
+  "minion": false,
+  "hp": "100",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Unliving, Undying",
+    "text": "(1 use) On death, reset to 1 HP."
+   },
+   {
+    "name": "Decaying Swipe (2×)",
+    "text": "1d4+10. On damage, Prone or Knockback Primary Die spaces."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "giant-zombie"
+ },
+ {
+  "name": "Wraith",
+  "level": "10",
+  "size": "medium",
+  "minion": false,
+  "hp": "120",
+  "armor": "",
+  "speed": "",
+  "fly": "6",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Corrupt",
+    "text": "Vul. to Radiant: your next attack gains advantage."
+   },
+   {
+    "name": "Soul Rend (2×)",
+    "text": "(Range 8) 1d4+10. On damage, deal 1 Wound."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "wraith"
+ },
+ {
+  "name": "Mummy Lord",
+  "level": "21",
+  "size": "medium",
+  "minion": false,
+  "hp": "260",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Cursed Gaze",
+    "text": "When crit, inflict a Wound on failed DC 20 INT save."
+   },
+   {
+    "name": "Scarab Swarm",
+    "text": "(Reach 6) Summon 6 scarab minions (size:d6). Then:"
+   },
+   {
+    "name": "Slam (2×)",
+    "text": "1d4+20. On damage, Dazed."
+   }
+  ],
+  "page": 34,
+  "source": "GM's Guide",
+  "id": "mummy-lord"
+ },
+ {
+  "name": "Briarbane Seedling",
+  "level": "1/2",
+  "size": "small",
+  "minion": false,
+  "hp": "12",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Thorn Seed",
+    "text": "(Range 6) 1d6+2. Can’t crit."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "briarbane-seedling"
+ },
+ {
+  "name": "Briarbane Acidpod",
+  "level": "1",
+  "size": "small",
+  "minion": false,
+  "hp": "18",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Grab",
+    "text": "Grapple (escape DC 12)."
+   },
+   {
+    "name": "Caustic Eruption",
+    "text": "On death, (Reach 1, AoE) 4d6."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "briarbane-acidpod"
+ },
+ {
+  "name": "Briarbane Tangler",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "24",
+  "armor": "H*",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Peeling Bark",
+    "text": "Being hit degrades armor (H » M » None). Choose twice:"
+   },
+   {
+    "name": "Tangle",
+    "text": "(Reach 6) 1d6, Grappled (escape DC 12, or any fire or slashing damage)."
+   },
+   {
+    "name": "Pull",
+    "text": "(vs Grappled) Move them 4 spaces."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "briarbane-tangler"
+ },
+ {
+  "name": "Briarbane Rootbreaker",
+  "level": "5",
+  "size": "large",
+  "minion": false,
+  "hp": "58",
+  "armor": "H*",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Peeling Bark",
+    "text": "Being hit degrades armor (H » M » None)."
+   },
+   {
+    "name": "Slam (2×)",
+    "text": "1d6+5. On damage, Knockback 2 or Prone."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "briarbane-rootbreaker"
+ },
+ {
+  "name": "Duskprowler",
+  "level": "6",
+  "size": "large",
+  "minion": false,
+  "hp": "70",
+  "armor": "",
+  "speed": "8",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Illusory Aura",
+    "text": "Attacks against the Duskprowler have Disadvantage 2. Damage suppresses this effect until the end of the next hero’s turn."
+   },
+   {
+    "name": "Ravage (2×)",
+    "text": "1d8+5."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "duskprowler"
+ },
+ {
+  "name": "Basilisk",
+  "level": "7",
+  "size": "medium",
+  "minion": false,
+  "hp": "60",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Stone Gaze",
+    "text": "(Reach 16) Lithify 1 creature who can see you. Then:"
+   },
+   {
+    "name": "Envenom",
+    "text": "d44, advantage vs creatures with fewer than 3 actions."
+   },
+   {
+    "name": "Lithify",
+    "text": "Max actions reduced by 1 (lasts for 10 min, can stack). Lithified 3 times: Petrified! of your next turn. (2×) 1d4+10 with advantage. Or: move targets anywhere within Reach."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "basilisk"
+ },
+ {
+  "name": "Druid",
+  "level": "8",
+  "size": "medium",
+  "minion": false,
+  "hp": "90",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Beastshift",
+    "text": "Gain +4 Speed and M until the beginning of your next turn. (2×) 1d4+10 with advantage. Or:"
+   },
+   {
+    "name": "Hurricane",
+    "text": "(Reach 3, AoE) 4d4+10 to enemies. On damage, move targets anywhere within Reach."
+   }
+  ],
+  "page": 35,
+  "source": "GM's Guide",
+  "id": "druid"
+ },
+ {
+  "name": "Cultist",
+  "level": "1",
+  "size": "medium",
+  "minion": false,
+  "hp": "22",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Fanatical Offering!",
+    "text": "Lose 2 HP, afflict adjacent enemies with Despair. Then:"
+   },
+   {
+    "name": "Dreadful Blade",
+    "text": "1d6+4."
+   },
+   {
+    "name": "Despair",
+    "text": "Disadvantage on all rolls (dealing or healing any damage ends)."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "cultist"
+ },
+ {
+  "name": "Fanatic",
+  "level": "3",
+  "size": "medium",
+  "minion": false,
+  "hp": "44",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Fanatical Offering!",
+    "text": "Lose 2 HP, afflict adjacent enemies with Despair. Or:"
+   },
+   {
+    "name": "Whispers of Madness",
+    "text": "(vs Despairing) Grapple. (escape DC 13, or any radiant damage). 3d6+6 psychic damage (can’t be Defended or Interposed). done to allies who can hear you to 1. to all Despairing enemies (ignoring Defense)."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "fanatic"
+ },
+ {
+  "name": "Doomsayer",
+  "level": "5",
+  "size": "medium",
+  "minion": false,
+  "hp": "66",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Feverish Chant",
+    "text": "Reduce all damage done to allies who can hear you to 1."
+   },
+   {
+    "name": "Ecstatic Outburst",
+    "text": "3d6 psychic damage to all Despairing enemies (ignoring Defense)."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "doomsayer"
+ },
+ {
+  "name": "Stenchling",
+  "level": "1/2",
+  "size": "small",
+  "minion": false,
+  "hp": "14",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Bite",
+    "text": "1d6+1. Can’t crit."
+   },
+   {
+    "name": "Putrid Cloud",
+    "text": "On death, (Reach 2, AoE) 2d6 to enemies."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "stenchling"
+ },
+ {
+  "name": "Spiny Fiend",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "48",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Spines",
+    "text": "Melee attackers take 4 damage."
+   },
+   {
+    "name": "Claws (2×)",
+    "text": "1d6+4. Or:"
+   },
+   {
+    "name": "Shoot Spine",
+    "text": "(Range 12) 1d6+4."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "spiny-fiend"
+ },
+ {
+  "name": "Glabrezu",
+  "level": "14",
+  "size": "large",
+  "minion": false,
+  "hp": "120",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Doomclaw (2×)",
+    "text": "(Reach 2) 1d6+20. On damage, Grappled (escape DC 16; if Grappled by both claws, must escape from each). Or:"
+   },
+   {
+    "name": "Tear Asunder",
+    "text": "(A creature Grappled by both claws) 50 unpreventable damage. Then, if the target is Dying: DC 16 STR save or be torn in two, dying instantly."
+   }
+  ],
+  "page": 36,
+  "source": "GM's Guide",
+  "id": "glabrezu"
+ },
+ {
+  "name": "Giant Spider",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "30",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Shoot Web",
+    "text": "(Range 6) 1d8+2, Restrained (escape DC 12, or any slashing/fire damage). Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(vs Hampered) 1d8+5, Poisoned (healing ends)."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "giant-spider"
+ },
+ {
+  "name": "Ettercap",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "hp": "50",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Web Garrote",
+    "text": "1d8+10, Grappled (escape DC 12) and Silenced until escape."
+   },
+   {
+    "name": "Silenced",
+    "text": "Cannot cast spells or use other abilities that require speaking (e.g., Commander’s Orders)."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "ettercap"
+ },
+ {
+  "name": "Nestweaver",
+  "level": "6",
+  "size": "large",
+  "minion": false,
+  "hp": "50",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Swarm",
+    "text": "Summon 3 spider minions (size:d8). Then choose 1:"
+   },
+   {
+    "name": "Shoot Web",
+    "text": "(Range 6) 1d8+2, Restrained (escape DC 12, or any slashing/fire damage). Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(vs Hampered) 1d8+10, Poisoned (healing ends)."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "nestweaver"
+ },
+ {
+  "name": "Umber Hulk",
+  "level": "10",
+  "size": "large",
+  "minion": false,
+  "hp": "80",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Confounding Pheromones",
+    "text": "(Reach 3) Enemies make a DC 14 WIL save or become Confused (each time they fail, gain advantage 1 on the save this encounter). Then:"
+   },
+   {
+    "name": "Mandible & Claws (2×)",
+    "text": "1d10+10."
+   },
+   {
+    "name": "Confused",
+    "text": "The GM spends 1 action this round."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "umber-hulk"
+ },
+ {
+  "name": "Cloaker",
+  "level": "13",
+  "size": "large",
+  "minion": false,
+  "hp": "110",
+  "armor": "",
+  "speed": "",
+  "fly": "10",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Ambusher",
+    "text": "Cloakers always start first and heroes roll Initiative with disadvantage."
+   },
+   {
+    "name": "Mutual Harm",
+    "text": "You take half damage from attacks while Grappling a creature (they take the other half)."
+   },
+   {
+    "name": "Wrap",
+    "text": "2d10+20, Grappled (escape DC 15). Or:"
+   },
+   {
+    "name": "Horrifying Wail",
+    "text": "(Reach 6, AoE) All others make a DC 15 WIL save, or become Frightened and must spend an Action to move as far away as possible."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "cloaker"
+ },
+ {
+  "name": "Great Worm",
+  "level": "16",
+  "size": "huge",
+  "minion": false,
+  "hp": "140",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "",
+  "abilities": [
+   {
+    "name": "Tremor Sight",
+    "text": "Advantage vs targets who moved this round, Disadvantage otherwise."
+   },
+   {
+    "name": "Crush",
+    "text": "(Line 3×6, AoE) d88 damage on a failed DC 18 DEX save. (Creatures who fail can spend 1 Action to dive out of the way instead of taking this damage. They move half their speed and land Prone.) Or:"
+   },
+   {
+    "name": "Bite",
+    "text": "(Reach 6) 1d4+50. On crit, Swallowed."
+   },
+   {
+    "name": "Swallowed",
+    "text": "You take 20 damage at the start of your turn. Your attacks cannot miss and ignore armor."
+   }
+  ],
+  "page": 37,
+  "source": "GM's Guide",
+  "id": "great-worm"
+ },
+ {
+  "name": "Pudge the Blunderer",
+  "level": "2",
+  "size": "medium",
+  "minion": false,
+  "hp": "28/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR+, INT–",
+  "abilities": [
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (recommended to alternate):"
+   },
+   {
+    "name": "Move & Smack",
+    "text": "Move 8, attack for 1d8. On damage, Prone."
+   },
+   {
+    "name": "Grab & Throw",
+    "text": "1d8. On damage, (Reach 6) throw them at another target, both take another 1d8 damage and are knocked Prone."
+   },
+   {
+    "name": "BLOODIED: Quaking Stomp!",
+    "text": "Heroes are knocked Prone on a failed DC 12 STR save."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Pudge regains 7/hero HP, and rolls d12s for each attack."
+   }
+  ],
+  "page": 41,
+  "source": "GM's Guide",
+  "id": "pudge-the-blunderer",
+  "legendary": true
+ },
+ {
+  "name": "Kelebek & Poppy",
+  "level": "3",
+  "size": "medium",
+  "minion": false,
+  "hp": "44/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "Kelebek INT+ WIL+; Poppy STR+",
+  "abilities": [
+   {
+    "name": "LEGENDARY DUO",
+    "text": "After each hero’s turn, choose Kelebek OR Poppy to act (rec. alternate)."
+   },
+   {
+    "name": "Kelebek, Entomancer (20/hero HP) · Vinelash",
+    "text": "Move 6, then 2d6. On damage, move target to an unoccupied space within Reach 6."
+   },
+   {
+    "name": "Poppy, Giant Stinkbug (24/hero HP) · Stink Cloud",
+    "text": "(1/round, Reach 2) When damaged, enemies make a STR save or spend their next action vomiting, and they can’t take reactions this round (DC: the damage done or 10, whichever is higher)."
+   },
+   {
+    "name": "Crushing Mandibles",
+    "text": "Move 6. 2d6, up to 2 adjacent creatures."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "When Kelebek is bloodied, Poppy always Interposes for him. Both roll 3d6 instead."
+   },
+   {
+    "name": "LAST STAND: Noxious Gas",
+    "text": "When Poppy dies, all heroes have a max of 2 actions each turn."
+   }
+  ],
+  "page": 41,
+  "source": "GM's Guide",
+  "id": "kelebek-poppy",
+  "legendary": true
+ },
+ {
+  "name": "Grimbeak, the Unyielding",
+  "level": "3",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "40/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR+",
+  "abilities": [
+   {
+    "name": "Brutal",
+    "text": "Treat the highest die rolled as the Primary Die. On crit, knock Prone."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Beak",
+    "text": "Move 8. Attack for 2d6 damage."
+   },
+   {
+    "name": "Rend & Tear",
+    "text": "Attack for 2d6+5 damage."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Gain: Savage Screech. (1 use, Reach 12, AoE) 2d6 psychic damage (ignoring Defense). DC 11 WIL save or Frightened 1 round."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Grimbeak regains 10/hero HP and rolls d10s instead of d6s."
+   }
+  ],
+  "notes": "Legendary Owlbear. HP is per hero in the party.",
+  "page": 42,
+  "source": "GM's Guide",
+  "id": "grimbeak-the-unyielding"
+ },
+ {
+  "name": "Thorn Quickblade",
+  "level": "4",
+  "size": "medium",
+  "minion": false,
+  "legendary": true,
+  "hp": "44/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "DEX+",
+  "abilities": [
+   {
+    "name": "Strike Back",
+    "text": "When crit, make a Heart Piercer or Stormquill attack in return."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Stormquill (Crossbow)",
+    "text": "2d4+10 (Range 8)."
+   },
+   {
+    "name": "Heart Piercer (Rapier)",
+    "text": "Move 6, 2d4 damage. On crit, Dazed."
+   },
+   {
+    "name": "BLOODIED: Smoke Bomb",
+    "text": "Thorn immediately Blinds all enemies for 1 round, then moves 6, ignoring Opportunity Attacks."
+   },
+   {
+    "name": "LAST STAND: Fight or Flight",
+    "text": "Thorn regains 13/hero HP and (1/turn) can Strike Back or Move when hit."
+   }
+  ],
+  "notes": "Legendary Human Criminal. HP is per hero in the party.",
+  "page": 43,
+  "source": "GM's Guide",
+  "id": "thorn-quickblade"
+ },
+ {
+  "name": "Ravager of the Lowlands",
+  "level": "5",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "48/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR+ DEX+",
+  "abilities": [
+   {
+    "name": "Feral Instinct",
+    "text": "Whenever Ravager is crit, he can fly 10, ignoring opportunity attacks."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Claw",
+    "text": "Fly 10, (Reach 2) 1d12+5."
+   },
+   {
+    "name": "Ravage",
+    "text": "(Reach 2) 1d12+12."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Gain: Venomous Stinger. (1 use, Reach 3) 5d12 damage. Poisoned."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Ravager regains 17/hero HP and the first time each turn he takes damage, he attacks for 1d12."
+   }
+  ],
+  "notes": "Legendary Manticore. HP is per hero in the party.",
+  "page": 44,
+  "source": "GM's Guide",
+  "id": "ravager-of-the-lowlands"
+ },
+ {
+  "name": "Queen Aranya, Broodmother",
+  "level": "6",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "44/hero",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL+",
+  "abilities": [
+   {
+    "name": "Weave Web",
+    "text": "Creatures she hits are entangled in a sticky web (Dazed)."
+   },
+   {
+    "name": "Flammable Webs",
+    "text": "Fire damage suppresses Weave Web for 1 turn."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Impale",
+    "text": "(Reach 2) 2d8+8 damage. Then skitter away up to 8 spaces."
+   },
+   {
+    "name": "Hatch Brood",
+    "text": "Summon 1 spiderling minion/hero (size:d8); they act only when commanded."
+   },
+   {
+    "name": "Dinner Time!",
+    "text": "Command all of your spiderling minions to move 6 then attack."
+   },
+   {
+    "name": "BLOODIED: Avenge Your Queen, My Brood!",
+    "text": "Summon 3 spiderling minions/hero within Reach 8."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Aranya regains 12/hero HP and uses Hatch Brood after each of her turns."
+   }
+  ],
+  "notes": "Legendary Matriarch of Spiders. HP is per hero in the party.",
+  "page": 45,
+  "source": "GM's Guide",
+  "id": "queen-aranya-broodmother"
+ },
+ {
+  "name": "Nalzar, Apex Predator",
+  "level": "6",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "56/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR+ DEX+",
+  "abilities": [
+   {
+    "name": "Tail Swipe",
+    "text": "When dealt slashing or lightning damage: (Reach 3) knock an enemy Prone."
+   },
+   {
+    "name": "Torn Wings",
+    "text": "Each slashing crit reduces the Wing Buffet DC by 1."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Wing Buffet",
+    "text": "Fly 10, then land. (Cone 10, AoE) 1d10, Prone on failed DC 14 STR save (advantage if behind cover or another hero)."
+   },
+   {
+    "name": "Devour",
+    "text": "Move 2, (vs Prone, Reach 2) 3d10+10."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "+2 to Wing Buffet DC and +1d10 damage."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Nalzar regains 20/hero HP and each turn she moves 6, then uses Devour (ignoring the Prone requirement)."
+   }
+  ],
+  "notes": "Legendary Grey Drake. HP is per hero in the party.",
+  "page": 46,
+  "source": "GM's Guide",
+  "id": "nalzar-apex-predator"
+ },
+ {
+  "name": "Florindris, Bane of the Forest",
+  "level": "7",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "64/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL+",
+  "abilities": [
+   {
+    "name": "Aura of Wind",
+    "text": "Ranged attacks against you have disadvantage. At the end of your turn, push adjacent creatures 2 spaces away."
+   },
+   {
+    "name": "Wither",
+    "text": "Resistant to necrotic damage, but it suppresses Aura of Wind until the end of the next hero’s turn."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Gust",
+    "text": "(Reach 8) Move a target 1d10 spaces."
+   },
+   {
+    "name": "Rend",
+    "text": "Fly 10. (Reach 2, up to 2 targets) 1d10+10. On hit, gain Thornblight."
+   },
+   {
+    "name": "Thornblight",
+    "text": "Suffer 2 damage for each space you are forcibly moved. Healing ends this effect."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Enemies within Reach 12 gain Thornblight. Gain: Petal Storm. (1 use, Reach 8, AoE) 2d10+10, half on a DC 13 DEX save."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Florindris regains 23/hero HP, and Aura of Wind and Gust move creatures twice as far."
+   }
+  ],
+  "notes": "Legendary Floral Dragon. HP is per hero in the party.",
+  "page": 47,
+  "source": "GM's Guide",
+  "id": "florindris-bane-of-the-forest"
+ },
+ {
+  "name": "General Flameheart",
+  "level": "8",
+  "size": "huge",
+  "minion": false,
+  "legendary": true,
+  "hp": "64/hero",
+  "armor": "M",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR++ WIL+",
+  "abilities": [
+   {
+    "name": "Cinder Armor",
+    "text": "Resistant to fire. When damaged, deal 5 fire damage to all adjacent creatures."
+   },
+   {
+    "name": "Extinguish Flame",
+    "text": "Cold or radiant crits extinguish all areas ignited by Molten Fury and suppress Cinder Armor until the end of the next hero’s turn."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Inferno Cleave",
+    "text": "Move 6 then strike a 3×2 square area for 2d10+10 fire damage."
+   },
+   {
+    "name": "Molten Fury",
+    "text": "Lob a molten fireball at the furthest hero not already in the flames, igniting a 2×2 square area. Creatures there take 2d10+10 damage; and another 10 damage at the end of each of their turns if they remain in the area."
+   },
+   {
+    "name": "BLOODIED: Flamespawn",
+    "text": "Each Molten Fury spawns an Elemental Fireling minion."
+   },
+   {
+    "name": "Elemental Fireling (minion)",
+    "text": "Follows minion rules."
+   },
+   {
+    "name": "Flameburst",
+    "text": "(Reach 1, AoE) 1d10.*"
+   },
+   {
+    "name": "Explode",
+    "text": "On death, (Reach 1, AoE) 1d10."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Flameheart regains 19/hero HP, his attacks increase to a 3×3 area. Spawn a Fireling on each of his turns."
+   }
+  ],
+  "notes": "Legendary Flame Titan. HP is per hero in the party.",
+  "page": 48,
+  "source": "GM's Guide",
+  "id": "general-flameheart"
+ },
+ {
+  "name": "Vael, Undying Necromancer",
+  "level": "9",
+  "size": "medium",
+  "minion": false,
+  "legendary": true,
+  "hp": "64/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "INT++ WIL++",
+  "abilities": [
+   {
+    "name": "Protect Master!",
+    "text": "Whenever Vael would fail a save or take 20 or more damage, he may sacrifice his Lifebinding Spirit, Bane, instead."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, Bane attacks for 1d12+6 then Vael chooses one:"
+   },
+   {
+    "name": "DOOM",
+    "text": "(Range 12, undamaged target) DC 14 WIL save or 2d12+20. Half on save."
+   },
+   {
+    "name": "Veilwalker’s Rebuke",
+    "text": "(Range 8) 2d12+6. Double damage against those behind Cover. (1/round) You may swap places with them."
+   },
+   {
+    "name": "Cruelty’s Edge",
+    "text": "1d4+2. On hit, DC 14 WIL save or Dazed and Frightened. Then move 6."
+   },
+   {
+    "name": "Resummon Bane",
+    "text": "(1/round) Move 6 and resummon Bane."
+   },
+   {
+    "name": "BLOODIED: Shield of Cruelty",
+    "text": "(Reaction, 1 use) If Vael would be damaged, instead he may reflect that much radiant damage back at the attacker."
+   },
+   {
+    "name": "LAST STAND: DEATH, AN OLD FRIEND",
+    "text": "Vael regains 24/hero HP. The hero that most recently damaged him is reduced to 0 HP, and Bane is sacrificed into a Vengeful Spirit and can’t be resummoned: (Reach 3, AoE) 1d12+6 at the end of each of Vael’s turns."
+   }
+  ],
+  "notes": "Legendary Luminary of Malice. HP is per hero in the party.",
+  "page": 49,
+  "source": "GM's Guide",
+  "id": "vael-undying-necromancer"
+ },
+ {
+  "name": "Titan of the Deep Woods",
+  "level": "10",
+  "size": "gargantuan",
+  "minion": false,
+  "legendary": true,
+  "hp": "64/hero",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "STR+++",
+  "abilities": [
+   {
+    "name": "Splintering Legions",
+    "text": "Bludgeoning damage or any crit causes bones to splinter off and animate, forming a skeletal minion (size:d10)."
+   },
+   {
+    "name": "Brittle Bones",
+    "text": "Resistant to piercing, vulnerable to bludgeoning."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose 1 (rec. alternate):"
+   },
+   {
+    "name": "Devastating Strike",
+    "text": "(Reach 4) 1d4+30 damage. On hit, Knockback 6."
+   },
+   {
+    "name": "Crushing Stomp",
+    "text": "Move 10. Deal 1d4+20 damage to up to 2 targets along the path. On hit, Prone."
+   },
+   {
+    "name": "Beckoning Doom",
+    "text": "The 2 furthest heroes make a DC 16 WIL save or are moved adjacent to Titan (disadvantage if any skeleton is adjacent)."
+   },
+   {
+    "name": "LAST STAND: Shattered Legion",
+    "text": "At 0 HP the Titan collapses into 4 skeleton minions/hero (size:d10). If any remain, they reassemble into the Titan the next evening."
+   }
+  ],
+  "notes": "Legendary Skeleton. HP is per hero in the party.",
+  "page": 50,
+  "source": "GM's Guide",
+  "id": "titan-of-the-deep-woods"
+ },
+ {
+  "name": "Ul’vek, Psionic Despot",
+  "level": "11",
+  "size": "medium",
+  "minion": false,
+  "legendary": true,
+  "hp": "84/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "INT++ WIL++",
+  "abilities": [
+   {
+    "name": "Mind Shield",
+    "text": "Whenever Ul’vek would fail a save or take more than 30 damage while he has any creatures Dominated, he may avoid the attack instead, but all Dominated creatures come to their senses."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one (rec. alternate):"
+   },
+   {
+    "name": "Dominate",
+    "text": "(If no creatures are Dominated) Choose half of the heroes to suffer 2d12 psychic damage (ignoring Defense). DC 15 WIL save or Dominated as well."
+   },
+   {
+    "name": "Dominated",
+    "text": "Your rolls are disadvantaged. Ul’vek spends your first action on each of your turns: moving, making a weapon attack, or casting a cantrip. Damage ends."
+   },
+   {
+    "name": "Consume",
+    "text": "(Dominated creature) DC 15 DEX save or 6d12 and Grappled (escape DC 15), half on save. Cannot be Defended or Interposed against."
+   },
+   {
+    "name": "Control",
+    "text": "Teleport 8. (Reach 8) DC 15 STR save, force an enemy to spend one Action to move, make a weapon attack, or cast a cantrip. On save, they move half as far or attack with disadvantage."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Gain: Illusory Shift (1 use). Reaction (when attacked): Swap places with a Dominated creature, making them the new target of the attack."
+   },
+   {
+    "name": "LAST STAND: DOMINATION!",
+    "text": "Ul’vek regains 30/hero HP, and every hero makes a DC 15 WIL save or becomes Dominated. Dominated no longer ends on taking damage."
+   }
+  ],
+  "notes": "Legendary Brain-Eating Aberration. HP is per hero in the party.",
+  "page": 51,
+  "source": "GM's Guide",
+  "id": "ul-vek-psionic-despot"
+ },
+ {
+  "name": "Dravok, All-Seeing Tyrant",
+  "level": "12",
+  "size": "large",
+  "minion": false,
+  "legendary": true,
+  "hp": "90/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "INT++ WIL++",
+  "abilities": [
+   {
+    "name": "My plans, FLAWLESS!",
+    "text": "Attacks against Dravok are Disadvantaged, Dravok makes all saves with +1 advantage."
+   },
+   {
+    "name": "Weakness",
+    "text": "Taking 20 or more piercing or slashing damage at a time: Dravok’s plans are FLAWED! (until the end of the next hero’s turn.)"
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, move 6 then either use Eye Ray (Range 10, choose, perform in order, or roll randomly) OR Terrible Maw. 4d4. +10 damage for ANY 4 rolled."
+   },
+   {
+    "name": "1. Warping Ray",
+    "text": "2d6+10. Exchange places with target and knock Prone."
+   },
+   {
+    "name": "2. Petrification Ray",
+    "text": "2d6+10. Permanently Dazed (Can stack, healing ends; 3 stacks: Petrified)."
+   },
+   {
+    "name": "3. Terror Ray",
+    "text": "2d6+10 psychic damage & TERRIFIED: Frightened, and your screams give allies within Reach 6 disadvantage on rolls. Ends when Dravok’s plans are FLAWED."
+   },
+   {
+    "name": "4. Gravitation Ray",
+    "text": "2d6, move target that many spaces. Forced movement deals +5 damage instead of rolling additional dice."
+   },
+   {
+    "name": "5. Charm Ray",
+    "text": "Spend 3 Actions for an enemy (you cannot spend any limited resources, they regain any spent actions afterward)."
+   },
+   {
+    "name": "6. Death Ray",
+    "text": "d66, gain 1 Wound."
+   },
+   {
+    "name": "BLOODIED: To Dust!",
+    "text": "Petrification Ray every enemy. His save DC increases to 18."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Dravok regains 32/hero HP. Each turn he uses Warping Ray then another attack. Gain: Devastation Beam. (1 use, Line 10×2, AoE) d66, gain 1 Wound."
+   }
+  ],
+  "notes": "Legendary Aberration, all TEETH & EYES. HP is per hero in the party.",
+  "page": 52,
+  "source": "GM's Guide",
+  "id": "dravok-all-seeing-tyrant"
+ },
+ {
+  "name": "Azriel, Lord of Pain & Flame",
+  "level": "14",
+  "size": "huge",
+  "minion": false,
+  "legendary": true,
+  "hp": "120/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL+",
+  "abilities": [
+   {
+    "name": "PAIN!",
+    "text": "ALL Primary Dice rolled against Azriel crit on 1 less than the max. When crit, the attacker takes the exploding damage instead of Azriel."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose 1 (rec. alternate):"
+   },
+   {
+    "name": "Crackling Whip",
+    "text": "Move 6. (Reach 6) 2d12+10, pull adjacent to Azriel."
+   },
+   {
+    "name": "Doom Sword",
+    "text": "(Reach 2, AoE) 2d12+20."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Gain: Rending Winds. (Reach 12, AoE) DC 17 STR save or Rended: take 2 damage/space moved (healing ends). Azriel can use Crackling Whip twice each turn."
+   },
+   {
+    "name": "LAST STAND: YES, MORE PAIN!",
+    "text": "Azriel regains 50/hero HP, EVERY hit against him is a crit."
+   }
+  ],
+  "notes": "Legendary Balor Cruelty Incarnate. HP is per hero in the party.",
+  "page": 53,
+  "source": "GM's Guide",
+  "id": "azriel-lord-of-pain-flame"
+ },
+ {
+  "name": "Gloomwing the Cruel",
+  "level": "15",
+  "size": "huge",
+  "minion": false,
+  "legendary": true,
+  "hp": "100/hero",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL++",
+  "abilities": [
+   {
+    "name": "Aura of Rot",
+    "text": "(Reach 6) enemies suffer 5 necrotic damage at the end of their turns."
+   },
+   {
+    "name": "Light Sensitivity",
+    "text": "Radiant damage suppresses Aura of Rot until the end of the next hero’s turn."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, choose one:"
+   },
+   {
+    "name": "Claws",
+    "text": "Move 6, then (Reach 2) 2d10+10. On damage, Cruelty’s Gift."
+   },
+   {
+    "name": "Cruelty’s Gift",
+    "text": "Healing is halved and Vulnerable to necrotic damage. Healing ends."
+   },
+   {
+    "name": "Bite",
+    "text": "(Reach 2) 2d20+10 necrotic."
+   },
+   {
+    "name": "Tail",
+    "text": "(Cone 4, AoE) 1d10+10, Knockback Primary Die spaces."
+   },
+   {
+    "name": "BLOODIED",
+    "text": "Gain: Rot Breath (1 use). Fly 10, then (Cone 8, AoE) DC 17 DEX save or 8d10 necrotic, half on save."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Gloomwing regains 30/hero HP, Light Sensitivity ends, and the damage and Reach of Aura of Rot is doubled."
+   }
+  ],
+  "notes": "Legendary Rot Dragon. HP is per hero in the party.",
+  "page": 54,
+  "source": "GM's Guide",
+  "id": "gloomwing-the-cruel"
+ },
+ {
+  "name": "Alaric Draegoth, the Crimson Count",
+  "level": "16",
+  "size": "medium",
+  "minion": false,
+  "legendary": true,
+  "hp": "90/hero",
+  "armor": "",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL++",
+  "abilities": [
+   {
+    "name": "Sanguine Cloak",
+    "text": "The 1st time you are attacked each turn, deal 1d10 and reduce the Primary Die by this amount."
+   },
+   {
+    "name": "Sunscorn",
+    "text": "Vulnerable to radiant. After taking radiant damage, use Beguile as a Reaction, they roll with disadvantage."
+   },
+   {
+    "name": "LEGENDARY",
+    "text": "After each hero’s turn, summon 1 blood bat minion (d10) within 8 spaces, then choose 1 (rec. alternate):"
+   },
+   {
+    "name": "Ebonfang",
+    "text": "1d10+10, target is considered Bloodied for 1 round. Fly 8 before or afterward."
+   },
+   {
+    "name": "Beguile",
+    "text": "(If no creature is Beguiled) Beguile a target on a failed DC 18 WIL save (w/ disadvantage if Bloodied)."
+   },
+   {
+    "name": "Beguiled",
+    "text": "Dazed. Cannot Defend or allow anyone to Interpose for you. Damage ends."
+   },
+   {
+    "name": "Beckon & Feast",
+    "text": "Move a Beguiled creature adjacent to you and bite them: 1d10+30 damage and 1 Wound."
+   },
+   {
+    "name": "BLOODIED: Mistform",
+    "text": "No longer vulnerable to radiant, gain: Bat Decoy (1/round). Whenever Alaric would take damage, instead first swap places with a bat minion."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Regains 25/hero HP. Sanguine Cloak, attacks, and bats roll d20s instead of d10s."
+   }
+  ],
+  "notes": "Legendary Vampire Lord. HP is per hero in the party.",
+  "page": 55,
+  "source": "GM's Guide",
+  "id": "alaric-draegoth-the-crimson-count"
+ },
+ {
+  "name": "She Who Is Our Desire & End · Caerys, the Hollow Star",
+  "level": "20",
+  "size": "medium",
+  "minion": false,
+  "legendary": true,
+  "hp": "125/hero",
+  "armor": "H",
+  "speed": "",
+  "fly": "",
+  "swim": "",
+  "climb": "",
+  "burrow": "",
+  "saves": "ALL+++",
+  "abilities": [
+   {
+    "name": "Ravages of Time",
+    "text": "At the beginning of each round, enemies suffer 1 Wound."
+   },
+   {
+    "name": "Slipstream",
+    "text": "3/encounter when she would suffer any negative effect she can swap places with a creature of her choice making them the target instead. All heroes recover 1 Wound."
+   },
+   {
+    "name": "ACTIONS",
+    "text": "After each hero’s turn, choose 1 not yet chosen (reset when all have been chosen):"
+   },
+   {
+    "name": "Wormhole",
+    "text": "Teleport 12. 3d20 to a creature adjacent to where you began or ended."
+   },
+   {
+    "name": "Immensity",
+    "text": "(Reach 12) 3d20, Prone on failed DC 20 STR save (disadvantage if within Reach 4). Half on save."
+   },
+   {
+    "name": "Glimpse Your End",
+    "text": "DC 20 WIL save or DOOMED: Concentration ends, the next damage roll against you is maximized."
+   },
+   {
+    "name": "Plasma Storm",
+    "text": "(Reach 6, AoE) DC 20 DEX save or 2d20 lightning and 2d20 fire damage. Half on save."
+   },
+   {
+    "name": "Singularity",
+    "text": "(Reach 2) 2d20+40 bludgeoning damage."
+   },
+   {
+    "name": "Desire & End",
+    "text": "(Reach 12) DC 20 INT save or 2d20+20 damage and choose an ally to suffer the same damage. Half on save."
+   },
+   {
+    "name": "BLOODIED: Gravitational Mastery",
+    "text": "(Reach 16) Move ALL objects and creatures anywhere within the area. Gravitational Lensing. The hero with the most HP is marked by Caerys. She takes half damage from all sources and her mark takes the other half, until the mark drops to 0 HP."
+   },
+   {
+    "name": "LAST STAND",
+    "text": "Lose Heavy armor. Use Gravitational Mastery again, then Caerys regains 60/hero HP and she chooses twice each turn. If still alive after 1 round: Reset Time: she resets back to full HP."
+   }
+  ],
+  "notes": "Legendary World-Ending Cataclysm. HP is per hero in the party.",
+  "page": 57,
+  "source": "GM's Guide",
+  "id": "caerys-the-hollow-star"
+ }
+]

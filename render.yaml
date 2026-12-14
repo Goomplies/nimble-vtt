@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: nimble-vtt
+    runtime: node
+    plan: starter            # a persistent disk needs a paid plan; on "free" campaigns reset when the service restarts
+    buildCommand: npm install --omit=dev
+    startCommand: node server/index.js
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: nimble-data
+      mountPath: /var/data
+      sizeGB: 1

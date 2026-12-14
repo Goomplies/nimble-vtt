@@ -1,0 +1,1167 @@
+[
+ {
+  "school": "Fire",
+  "name": "Flame Dart",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 10. Damage: 1d10. On crit: Smoldering.",
+  "upcast": "",
+  "highLevels": "+5 damage every 5th level.",
+  "page": 46,
+  "id": "flame-dart",
+  "shape": {
+   "type": "range",
+   "range": 10
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Heart’s Fire",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 4. (1/round) Give an ally 1 action. Cast as a Reaction for 1 mana.",
+  "upcast": "",
+  "highLevels": "+2 Range every 5th level.",
+  "page": 46,
+  "id": "heart-s-fire",
+  "shape": {
+   "type": "range",
+   "range": 4
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Ignite",
+  "tier": 1,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Range: 10. Damage: 4d10 to a Smoldering target.",
+  "upcast": "+10 damage.",
+  "highLevels": "",
+  "page": 46,
+  "id": "ignite",
+  "shape": {
+   "type": "range",
+   "range": 10
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Enchant Weapon",
+  "tier": 2,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Concentration: 1 min. Reach: 8. A weapon you choose inflicts Smoldering on crit and gains (1/turn) +KEY damage.",
+  "upcast": "+KEY damage.",
+  "highLevels": "",
+  "page": 46,
+  "id": "enchant-weapon",
+  "shape": {
+   "type": "reach",
+   "range": 8
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Flame Barrier",
+  "tier": 3,
+  "aoe": true,
+  "actions": "0 Actions",
+  "text": "Castable only while Defending. Reach: 1, AoE. Damage: 10+KEY and Smoldering. Triggers whenever you are attacked this round.",
+  "upcast": "+KEY damage OR +1 Reach.",
+  "highLevels": "",
+  "page": 46,
+  "id": "flame-barrier",
+  "shape": {
+   "type": "burst",
+   "size": 1
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Pyroclasm",
+  "tier": 4,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: 3, AoE. Damage: 2d20+10, half on DEX save (Smoldering creatures fail).",
+  "upcast": "Advantage 1 and +1 Reach.",
+  "highLevels": "",
+  "page": 46,
+  "id": "pyroclasm",
+  "shape": {
+   "type": "burst",
+   "size": 3
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Fiery Embrace",
+  "tier": 5,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Concentration: 1 min. Reach: 10, AoE. An ally gains the effects of Enchant Weapon. Enemies gain Smoldering, and effects that would end it, don’t.",
+  "upcast": "+1 ally and +2 Reach.",
+  "highLevels": "",
+  "page": 46,
+  "id": "fiery-embrace",
+  "shape": {
+   "type": "burst",
+   "size": 10
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Living Inferno",
+  "tier": 7,
+  "aoe": false,
+  "actions": "3 Actions",
+  "text": "Gain the effects of Flame Barrier until your next turn. At the end of this turn and your next turn, cast Pyroclasm for free.",
+  "upcast": "Upcast Flame Barrier and Pyroclasm.",
+  "highLevels": "",
+  "page": 46,
+  "id": "living-inferno",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Fire",
+  "name": "Dragonform",
+  "tier": 9,
+  "aoe": false,
+  "actions": "5 Actions",
+  "text": "Transform into a Huge dragon. Gain 3 actions, a flying Speed of 12, LVL Defense, 10×LVL temp HP, and:\n• Tooth & Claw. 1 Action: (Reach 2) 1d20+LVL damage (ignoring Defense). Inflicts Smoldering.\n• Immolating Breath. 2 Actions: (Cone 10, AoE) KEY d20 damage, half on DEX save (Smoldering targets fail).",
+  "upcast": "",
+  "highLevels": "",
+  "page": 46,
+  "id": "dragonform",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Ice Lance",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 12. Damage: 1d6 ice/piercing, Slowed.",
+  "upcast": "",
+  "highLevels": "+3 damage every 5th level.",
+  "page": 47,
+  "id": "ice-lance",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Snowblind",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 1. Damage: 1d6, Blind until the end of their next turn.",
+  "upcast": "",
+  "highLevels": "+3 damage every 5th level.",
+  "page": 47,
+  "id": "snowblind",
+  "shape": {
+   "type": "reach",
+   "range": 1
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Frost Shield",
+  "tier": 1,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "Castable only while Defending. Gain 2×KEY temp HP until the start of your next turn.",
+  "upcast": "+5 temp HP.",
+  "highLevels": "",
+  "page": 47,
+  "id": "frost-shield",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Shatter",
+  "tier": 2,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Range: 12. Damage: 3d6. ANY die can crit vs a Hampered target. On crit: +20 damage once (instead of rolling any additional dice).",
+  "upcast": "Increase a die roll by 1 and +5 damage on crit.",
+  "highLevels": "",
+  "page": 47,
+  "id": "shatter",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Omenrime",
+  "tier": 3,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 6. Roll 1d6; you may replace any single die rolled within Reach with that die (it expires at the end of the encounter if unused).",
+  "upcast": "+1 Reach and roll +1d6 (keep only 1).",
+  "highLevels": "",
+  "page": 47,
+  "id": "omenrime",
+  "shape": {
+   "type": "reach",
+   "range": 6
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Rimeblades",
+  "tier": 4,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Concentration: 1 min. Reach: 12, AoE. Conjure icy blades in 5 contiguous spaces; this area is Difficult Terrain. Creatures there (or who enter later) suffer 2d6 damage for each space they touch.",
+  "upcast": "+1 space and +1 damage.",
+  "highLevels": "",
+  "page": 47,
+  "id": "rimeblades",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Arctic Blast",
+  "tier": 5,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: Cone 4, AoE. Damage: 4d6+10. This area is Difficult Terrain for 1 round. Any already Hampered creatures there are Restrained (frozen in place).",
+  "upcast": "+1 Reach.",
+  "highLevels": "",
+  "page": 47,
+  "id": "arctic-blast",
+  "shape": {
+   "type": "cone",
+   "size": 4
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Glacier Strike",
+  "tier": 8,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Range: 12, 3×3 AoE. Damage: d66 bludgeoning. Creatures adjacent to that area take half as much. The entire area permanently becomes Difficult Terrain.",
+  "upcast": "+1 initial area.",
+  "highLevels": "",
+  "page": 47,
+  "id": "glacier-strike",
+  "shape": {
+   "type": "square",
+   "size": 3,
+   "range": 12
+  }
+ },
+ {
+  "school": "Ice",
+  "name": "Arctic Annihilation",
+  "tier": 9,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Reach: 12, AoE. Any targets you choose are encased in ice and immune to damage and negative effects until the start of their next turn. All others take d66 damage, then make a STR save or be Incapacitated until the end of their next turn.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 47,
+  "id": "arctic-annihilation",
+  "shape": {
+   "type": "burst",
+   "size": 12
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Zap",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 8. Damage: 1d8+4. On miss: you take half the damage instead.",
+  "upcast": "",
+  "highLevels": "+6 damage every 5th level.",
+  "page": 48,
+  "id": "zap",
+  "shape": {
+   "type": "range",
+   "range": 8
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Overload",
+  "tier": 0,
+  "aoe": true,
+  "actions": "1 Action",
+  "text": "Castable only if Charged, ending the condition. Reach: 2, AoE. Damage: 2d8.",
+  "upcast": "",
+  "highLevels": "+4 damage every 5th level.",
+  "page": 48,
+  "id": "overload",
+  "shape": {
+   "type": "burst",
+   "size": 2
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Arc Lightning",
+  "tier": 1,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Range: 12. Damage: 3d8. Also hits the next closest creature.",
+  "upcast": "+4 damage.",
+  "highLevels": "",
+  "page": 48,
+  "id": "arc-lightning",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Alacrity",
+  "tier": 2,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "(1/turn) Teleport up to your Speed, gain Charged (can be cast while Defending, after damage).",
+  "upcast": "+4 spaces.",
+  "highLevels": "",
+  "page": 48,
+  "id": "alacrity",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Stormlash",
+  "tier": 3,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Line: 12, AoE. Damage: 3d8+4 and Prone on a failed STR save. Creatures with a large amount of metal (e.g., armor or a longsword) roll with disadvantage and suffer +10 damage.",
+  "upcast": "+4 damage.",
+  "highLevels": "",
+  "page": 48,
+  "id": "stormlash",
+  "shape": {
+   "type": "line",
+   "size": 12
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Electrickery",
+  "tier": 4,
+  "aoe": false,
+  "actions": "3 Actions",
+  "text": "Castable when an ally is attacked. Range: 8. Teleport an ally away. Teleport another creature there on a failed WIL save (making them the target). Costs 1 action if Charged, ending the condition.",
+  "upcast": "+2 Range.",
+  "highLevels": "",
+  "page": 48,
+  "id": "electrickery",
+  "shape": {
+   "type": "range",
+   "range": 8
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Electrocharge",
+  "tier": 5,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Concentration: 1 min. Reach: 4. Give a creature Charged, +1 max action, +5 Defense, 2× Speed, and advantage on DEX saves.",
+  "upcast": "+4 Reach.",
+  "highLevels": "",
+  "page": 48,
+  "id": "electrocharge",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Ride the Lightning",
+  "tier": 6,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Reach: 12, AoE. Teleport to a spot you can see (if a willing creature is there, swap places with them). Adjacent creatures take d88 damage and Knockback 2. Creatures moved 2+ spaces are also knocked Prone, Dazed, and deafened for 1 day.",
+  "upcast": "+1 Knockback.",
+  "highLevels": "",
+  "page": 48,
+  "id": "ride-the-lightning",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Lightning",
+  "name": "Seething Storm",
+  "tier": 9,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Concentration: 1 min. Become a cloud of tempestuous storm. You can fly, move for free 1/round, and attacks against you are disadvantaged. At the end of each of your turns, strike up to 4 creatures within Reach 4 with a bolt of lightning for d88 damage (a creature can only be struck 1/round). Costs 3 actions each round to maintain.",
+  "upcast": "+2 Reach and +2 lightning bolts each round.",
+  "highLevels": "",
+  "page": 48,
+  "id": "seething-storm",
+  "shape": {
+   "type": "burst",
+   "size": 4
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Razor Wind",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 12. Damage: 2d4 slashing, with advantage OR include a 2nd creature adjacent to your target.",
+  "upcast": "",
+  "highLevels": "+3 damage every 5th level.",
+  "page": 49,
+  "id": "razor-wind",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Breath of Life",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Range: 6. Restore 1d4 HP to a Dying creature. If healed for 4+: they also regain 1 action.",
+  "upcast": "",
+  "highLevels": "+2 Range and healing every 5th level.",
+  "page": 49,
+  "id": "breath-of-life",
+  "shape": {
+   "type": "range",
+   "range": 6
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Blustery Gale",
+  "tier": 1,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Range: 12. Damage: 3d4 bludgeoning (advantage vs flying/Small/Tiny). Hit or miss, Knockback 2.",
+  "upcast": "+1 Knockback.",
+  "highLevels": "",
+  "page": 49,
+  "id": "blustery-gale",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Barrier of Wind",
+  "tier": 2,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "Castable only while Defending vs Ranged. Reduce the Primary Die by 3. If it misses, redirect the original attack to another space within Reach 1.",
+  "upcast": "+1 Reduction and +1 Reach.",
+  "highLevels": "",
+  "page": 49,
+  "id": "barrier-of-wind",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Echoburst",
+  "tier": 3,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Reach: 1. Damage: d44 bludgeoning (ignoring Defense). Any creature in the targeted space at the beginning of your next turn takes this damage again.",
+  "upcast": "Roll with advantage OR +1 Reach.",
+  "highLevels": "",
+  "page": 49,
+  "id": "echoburst",
+  "shape": {
+   "type": "reach",
+   "range": 1
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Eye of the Storm",
+  "tier": 4,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: 3, AoE. Damage: 4d4+10 bludgeoning to enemies. Place surviving creatures anywhere within 1 space of the storm’s Reach on a failed STR save.",
+  "upcast": "+1 Reach.",
+  "highLevels": "",
+  "page": 49,
+  "id": "eye-of-the-storm",
+  "shape": {
+   "type": "burst",
+   "size": 3
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Updraft",
+  "tier": 5,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: 12, 5×5 AoE. Damage: 20 bludgeoning minus a DEX save. On 10+ damage, they land Prone and Dazed.",
+  "upcast": "+2 damage.",
+  "highLevels": "",
+  "page": 49,
+  "id": "updraft",
+  "shape": {
+   "type": "square",
+   "size": 5,
+   "range": 12
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Thousand Cuts",
+  "tier": 6,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Range: 12. Damage: d44 slashing with advantage. Also damages enemies within Reach 1 of your target.",
+  "upcast": "+1 Reach.",
+  "highLevels": "",
+  "page": 49,
+  "id": "thousand-cuts",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Wind",
+  "name": "Boisterous Winds",
+  "tier": 7,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Reach: 12. Gently move all creatures up to 6 spaces, each in a straight line in a direction of your choice. At the beginning of your subsequent turns, do so again but 2 fewer spaces.",
+  "upcast": "+2 spaces.",
+  "highLevels": "",
+  "page": 49,
+  "id": "boisterous-winds",
+  "shape": {
+   "type": "reach",
+   "range": 12
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Rebuke",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 4. Damage: 1d8 (ignoring Defense). 2× damage against undead or cowardly (those Frightened or behind Cover).",
+  "upcast": "",
+  "highLevels": "+3 damage every 5th level.",
+  "page": 50,
+  "id": "rebuke",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "True Strike",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 4. A target gains advantage (ignoring all sources of disadvantage) and +1 Reach on their next attack this encounter.",
+  "upcast": "",
+  "highLevels": "+1 Reach every 5th level.",
+  "page": 50,
+  "id": "true-strike",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Heal",
+  "tier": 1,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 1. Heal a target 1d8+KEY HP.",
+  "upcast": "(Choose 1) +1d8, +1 target, OR +4 Reach.",
+  "highLevels": "",
+  "page": 50,
+  "id": "heal",
+  "shape": {
+   "type": "reach",
+   "range": 1
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Warding Bond",
+  "tier": 2,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "Concentration: 1 min. Reach: 4. Make an ally your ward: they take 2 less damage from all sources. (1/ round) When they are attacked, you may be attacked for some or all of the damage instead.",
+  "upcast": "+2 Reach and +2 damage reduction.",
+  "highLevels": "",
+  "page": 50,
+  "id": "warding-bond",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Condemn",
+  "tier": 3,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 4. Damage: 30 to a Guilty target, can’t be reduced by any means. The next attack against that enemy gains advantage.",
+  "upcast": "+2 Reach and +1 advantage.",
+  "highLevels": "",
+  "page": 50,
+  "id": "condemn",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Redeem",
+  "tier": 9,
+  "aoe": true,
+  "actions": "1 Day",
+  "text": "Requires (and consumes) a diamond worth 10,000 gp. Reach: 1 mile. Revive any number of creatures that have died in the past year, provided they have not died of old age or been revived with this spell before.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 50,
+  "id": "redeem",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Shield of Justice",
+  "tier": 4,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "Castable only while Defending. Creatures who attack you are Blinded until the end of their next turn. Deal damage back to each (ignoring Defense) equal to damage they deal to you this round.",
+  "upcast": "+5 damage OR +5 Defense.",
+  "highLevels": "",
+  "page": 50,
+  "id": "shield-of-justice",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Vengeance",
+  "tier": 5,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Reach: 1. Damage: 1d100 to a target that has caused any Wounds since your last turn.",
+  "upcast": "+1 Reach and +1 advantage.",
+  "highLevels": "",
+  "page": 50,
+  "id": "vengeance",
+  "shape": {
+   "type": "reach",
+   "range": 1
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Sacrifice",
+  "tier": 6,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 4. Reduce yourself to 0 HP and you can’t have more than 0 HP until you Safe Rest. Heal HP equal to your max HP, divided as you choose among any other creatures.",
+  "upcast": "+4 Reach. Dead? You may revive a creature that has died in the past minute if you give them at least 20 HP (also healing 2 Wounds from them), provided they have not been revived with this spell before.",
+  "highLevels": "",
+  "page": 50,
+  "id": "sacrifice",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Radiant",
+  "name": "Celestial Legion",
+  "tier": 7,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "(1/turn) Any friendly creature may use 1 of 3 charges to call upon higher powers for aid this encounter:\n• Reckoning. When you attack, gain advantage (ignoring all disadvantage) and add 1d20 damage to the attack; with advantage too, if Bloodied.\n• Trembling. When attacked, the enemy becomes Frightened of you until the end of their next turn. Reduce the incoming damage by 1d20 if Bloodied.",
+  "upcast": "+1 charge.",
+  "highLevels": "",
+  "page": 50,
+  "id": "celestial-legion",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Entice",
+  "tier": 0,
+  "aoe": false,
+  "actions": "(1/round) 1 Action",
+  "text": "Range: 12. Damage: 1d12 (ignoring Defense). Target moves Primary Die spaces closer to you and gains 1d12 on their next attack.",
+  "upcast": "",
+  "highLevels": "You may add 1d12 to both every 5th level.",
+  "page": 51,
+  "id": "entice",
+  "shape": {
+   "type": "range",
+   "range": 12
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Withering Touch",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 1. Damage: 1d12. On damage, target is considered undead for 1 round.",
+  "upcast": "",
+  "highLevels": "+6 damage every 5th level.",
+  "page": 51,
+  "id": "withering-touch",
+  "shape": {
+   "type": "reach",
+   "range": 1
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Shadow Trap",
+  "tier": 1,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reaction: When an enemy moves next to an ally within Reach 8. Damage: 2d12. If Small/Tiny, the enemy is also Restrained until they escape.",
+  "upcast": "+1 size category and +1d12 damage on escape.",
+  "highLevels": "",
+  "page": 51,
+  "id": "shadow-trap",
+  "shape": {
+   "type": "range",
+   "range": 8
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Dread Visage",
+  "tier": 2,
+  "aoe": false,
+  "actions": "0 Actions",
+  "text": "Castable only while Defending. Damage: 1d12 and Frighten all creatures attacking you in melee this round. Costs 2 mana less while Dying.",
+  "upcast": "+2 damage and +2 Defense.",
+  "highLevels": "",
+  "page": 51,
+  "id": "dread-visage",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Vampiric Greed",
+  "tier": 3,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: 1, AoE. Damage: 4d12. Heal HP equal to the damage dealt then gain 1 Wound. Gain 1 additional Wound for each creature that survived this damage.",
+  "upcast": "+1 Reach OR +10 damage.",
+  "highLevels": "",
+  "page": 51,
+  "id": "vampiric-greed",
+  "shape": {
+   "type": "burst",
+   "size": 1
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Vigor Mortis",
+  "tier": 4,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Castable only when an ally drops to 0 HP. Concentration: 1 min. Reach: 8. Their max actions do not change, they skip STR saves to act, and taking damage while Dying causes 1 fewer Wound (min 1).",
+  "upcast": "+10 temp HP.",
+  "highLevels": "",
+  "page": 51,
+  "id": "vigor-mortis",
+  "shape": {
+   "type": "reach",
+   "range": 8
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Gangrenous Burst",
+  "tier": 5,
+  "aoe": true,
+  "actions": "2 Actions",
+  "text": "Reach: Up to 8, AoE. Damage: 3d20 (ignoring Defense) to damaged creatures, half on STR save (targets have disadvantage if Bloodied).",
+  "upcast": "+10 damage.",
+  "highLevels": "",
+  "page": 51,
+  "id": "gangrenous-burst",
+  "shape": {
+   "type": "burst",
+   "size": 8
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Unspeakable Word",
+  "tier": 6,
+  "aoe": false,
+  "actions": "2 Actions",
+  "text": "Reach: 8. Damage: d66 with advantage (ignoring Defense). On a failed INT save (disadvantage if Bloodied or Frightened) the target is Weakened 10, and you are Empowered 10 on your next attack. On save, the opposite happens instead.",
+  "upcast": "+1 DC and +10 damage.",
+  "highLevels": "",
+  "page": 51,
+  "id": "unspeakable-word",
+  "shape": {
+   "type": "reach",
+   "range": 8
+  }
+ },
+ {
+  "school": "Necrotic",
+  "name": "Creeping Death",
+  "tier": 7,
+  "aoe": true,
+  "actions": "3 Actions",
+  "text": "Reach: 8, AoE. Damage: 4d20. If this kills the creature, repeat the damage to another creature within Reach 8 of it not yet damaged by this effect. Repeat until a target survives or no others are within Reach.",
+  "upcast": "+10 damage.",
+  "highLevels": "",
+  "page": 51,
+  "id": "creeping-death",
+  "shape": {
+   "type": "burst",
+   "size": 8
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Firebrand",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Touch a surface and secretly mark it with a symbol or brief message. Speaking a chosen command word while nearby reveals it.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "firebrand",
+  "element": "Fire",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Fire Step",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Minute",
+  "text": "Teleport to a fire source you can see.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "fire-step",
+  "element": "Fire",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Kindle",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Conjure a minor visual illusion. OR: Ignite a small, unheld item within Reach 6.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "kindle",
+  "element": "Fire",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Chillcraft",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Chill. Harmlessly freeze, thaw, or move a bathsized amount of water near you. OR: Craft. Conjure a sheet of opaque, mirror-like, or transparent ice the size of a window or door.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "chillcraft",
+  "element": "Ice",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Ice Disk",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Minute",
+  "text": "Conjure a floating disk of ice that follows you. It can carry moderately heavy weight for 1 hour or until you cast this spell again.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "ice-disk",
+  "element": "Ice",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Wintry Scrying",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Minute",
+  "text": "Turn a small patch of water into a reflective icy mirror. Looking through it grants you vision of any desired location near this body of water for 10 min.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "wintry-scrying",
+  "element": "Ice",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Spark Buddy",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Minute",
+  "text": "Conjure a Tiny (squirrel-sized) helper for up to 1 hour. It can fetch Tiny objects, open unlocked doors, illuminate a small area, or deliver a harmless shock. If it takes damage or moves further than 6 spaces away from you, it dissipates into sparks.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "spark-buddy",
+  "element": "Lightning",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Spark Step",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 4. Teleport to a metal object.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "spark-step",
+  "element": "Lightning",
+  "shape": {
+   "type": "reach",
+   "range": 4
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Tempest’s Command",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Dispel a minor magical effect, or temporarily suppress a stronger one (the more powerful an enchantment, the shorter the duration). OR: Your eyes glow and your voice is amplified to a thunder-like volume for 1 min.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "tempest-s-command",
+  "element": "Lightning",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Wind Whisper",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "You whisper a message into the wind and it will be secretly carried to a specified target anywhere wind could reach.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "wind-whisper",
+  "element": "Wind",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Helpful Gust",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 6. Gently move a Tiny unheld item in any direction. OR: Generate an illusory scent.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "helpful-gust",
+  "element": "Wind",
+  "shape": {
+   "type": "reach",
+   "range": 6
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Feather Fall",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 6. Reaction: When a creature falls, cause them to gently float to the ground.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 52,
+  "id": "feather-fall",
+  "element": "Wind",
+  "shape": {
+   "type": "reach",
+   "range": 6
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Light",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Cause an item to brightly glow as a torch with radiant light for as long as you hold it.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "light",
+  "element": "Radiant",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Beautify",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Clean stains or repair a small tear/break in a non-magical item, or conjure tiny beautiful things: flowers, butterflies, etc.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "beautify",
+  "element": "Radiant",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Bond of Peace",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Bond. Telepathically communicate simple thoughts or feelings with a friendly creature you can see. OR: Peace. Imbue your spoken words with calming magic, granting advantage on any check made to soothe anger or fear in creatures who can hear you.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "bond-of-peace",
+  "element": "Radiant",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Gravecraft",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Gravemark. Magically soil a surface with blood, filth, or other disgusting things (1 Action). Gravework. Shape/move a body-sized plot of earth (1 Minute).",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "gravecraft",
+  "element": "Necrotic",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "False Face",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Minute",
+  "text": "Change your appearance to look like someone else for 10 min. Requires a piece of them.",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "false-face",
+  "element": "Necrotic",
+  "shape": {
+   "type": "self"
+  }
+ },
+ {
+  "school": "Utility",
+  "name": "Thought Leech",
+  "tier": 0,
+  "aoe": false,
+  "actions": "1 Action",
+  "text": "Reach: 6. Read the surface thoughts of a creature. They can sense you doing this and may not like it. 53",
+  "upcast": "",
+  "highLevels": "",
+  "page": 53,
+  "id": "thought-leech",
+  "element": "Necrotic",
+  "shape": {
+   "type": "reach",
+   "range": 6
+  }
+ }
+]

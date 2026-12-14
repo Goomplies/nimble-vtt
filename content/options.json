@@ -1,0 +1,2721 @@
+{
+ "ancestries": [
+  {
+   "name": "Human",
+   "size": "Med",
+   "text": "Found in every terrain and environment, their curiosity and ambition drive them to explore every corner of the world, making them a ubiquitous and versatile race. Tenacious. +1 to all skills.",
+   "category": "Common"
+  },
+  {
+   "name": "Dwarf",
+   "size": "Med",
+   "text": "Dwarf, in the old language, means “stone.” You are resilient, solid, stout. Even when driven to exhaustion, you will not falter. Forgoing speed, you are gifted with physical vitality and a belly that can handle the finest (and worst) consumables this world has to offer. Stout. +2 max Hit Dice, +1 max Wounds, –1 Speed. You know Dwarvish if your INT isn’t negative.",
+   "category": "Common"
+  },
+  {
+   "name": "Elf",
+   "size": "Med",
+   "text": "Elves epitomize swiftness and grace. Their tall, slender forms belie their innate speed, grace, and wit. Formidable in both diplomacy and combat, elves strike swiftly, often preventing the worst by acting first. Lithe. Advantage on Initiative, +1 Speed. You know Elvish if your INT isn’t negative.",
+   "category": "Common"
+  },
+  {
+   "name": "Halfling",
+   "size": "Small",
+   "text": "Kind of like a human, but smaller (except for the feet). Where does our luck come from? Well… you know what they say about rabbit feet? Well, we’ve got feet for days compared to them. Imagine the amount of luck you could fit into these bad boys! Elusive. +1 to Stealth. (1/Safe Rest) If you fail a save, you can succeed instead.",
+   "category": "Common"
+  },
+  {
+   "name": "Gnome",
+   "size": "Small",
+   "text": "Eccentric, curious, and perpetually optimistic, gnomes are cheerful—especially when compared to their typically grumpier and larger kin, the dwarves. Known for their tinkering, spreading cheer, and playful antics, gnomes pursue their passions with a scatterbrained enthusiasm. Optimistic. (Free Reaction, Reach 6) Allow an ally to reroll any 1 die; resets when healed to max HP. –1 Speed. You know Dwarvish if your INT isn’t negative (but you call it Gnomish, of course).",
+   "category": "Common"
+  },
+  {
+   "name": "Dragonborn",
+   "size": "Med",
+   "text": "The soul of a dragon burns within you, the scales of your body are like forged steel. You are a kiln and your heritage the coals that stoke your flames. Call upon your wrath to speak in the tongue of your ancestors and imbue unbridled fury into your attacks. Draconic Heritage. +1 Defense. (1/Safe Rest) Deal an additional LVL+KEY damage on an attack divided as you choose among any of the attack’s targets (recharges whenever you gain a Wound). You know Draconic if your INT isn’t negative.",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Goblin",
+   "size": "Small",
+   "text": "Green, cunning, and perpetually vilified, Goblins thrive on the edge of chaos. For a Goblin, vanishing into the shadows is not just a skill—it’s an identity. After all, what kind of Goblin would you be if you couldn’t slip away unnoticed? Skedaddle. Can move 2 spaces for free after you become the target of an attack or negative effect (after damage, ignoring Difficult Terrain). You know Goblin if your INT isn’t negative.",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Orc",
+   "size": "Med",
+   "text": "Just when you think you’ve bested a mighty Orc, you’ve merely succeeded in rousing their anger. Engaging in combat with an Orc is no endeavor for the weak-willed. While others may cower before death’s approach, Orcs boldly defy its grasp. Relentless. (1/Safe Rest) When you would drop to 0 HP, you may set your HP to LVL instead. +1 Might. You know Goblin if your INT isn’t negative (but you call it Orcish, of course).",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Kobold",
+   "size": "Small",
+   "text": "Small, often maniacal, and dragon-obsessed. Kobolds thrive in familial groups, working together and finding ingenious ways to survive despite their diminutive size. Underestimated by many, Kobolds prove time and again that even the smallest among us can wield great power. Wily. Advantage on skill checks related to dragons and to Influence friendly creatures. (1/encounter) Force an enemy to reroll a non-critical attack against you. You know Draconic if your INT isn’t negative.",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Fiendkin",
+   "size": "Med",
+   "text": "Said to have been born from a cursed bloodline or from the union of man and fiend, Fiendkin often find themselves outcasts in society. Yet, they embody determination in the face of adversity. Their ancestors didn’t emerge from the depths of the Everflame to succumb to minor setbacks! Flameborn. 1 neutral save is advantaged instead. You know Infernal if your INT isn’t negative.",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Bunbun",
+   "size": "Small",
+   "text": "Bunbun are agile and unpredictable, using their powerful legs to leap great distances and catch foes off guard. Facing a Bunbun means contending with an opponent who can strike from unexpected angles and swiftly reposition themselves in the heat of battle. Bunny Legs. (1/encounter) Before Interposing or after Defending (after damage), hop up to your Speed in any direction for free.",
+   "category": "Uncommon"
+  },
+  {
+   "name": "Birdfolk",
+   "size": "Small or Med",
+   "text": "Birdfolk find sanctuary not in stone or chains, but within the boundless expanse of the sky. However, the gift of flight comes at a cost—hollow bones, and commensurate frailty. Hollow Bones. You can fly as long as you are wearing armor no heavier than Leather. Crits against you are Vicious (the attacker rolls 1 additional die).",
+   "category": "Exotic"
+  },
+  {
+   "name": "Celestial",
+   "size": "Med",
+   "text": "Descendants of divine beings, Celestials carry an aura of nobility and grace. Their innate connection to the higher planes allows them to resist the effects of misfortune, standing strong where others may falter. Highborn. Your disadvantaged save is neutral instead. You know Celestial if your INT isn’t negative.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Changeling",
+   "size": "Med",
+   "text": "Often hunted for their silver blood, Changelings are natural survivors, slipping into new identities with ease. Changelings that shift too often typically aren’t long for the world—they can struggle to remember who they once were, becoming little more than reflections of the faces they wear. New Place, New Face. +2 Shifting Skill Points. You take on the appearance of any ancestry (transformation time 10 min). When you do, you may move your 2 Shifting Skill Points into any 1 skill.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Crystalborn",
+   "size": "Med",
+   "text": "Formed from living crystal, the Crystalborn are beings of dazzling beauty and otherworldly toughness. Their translucent bodies refract light and sound, granting them unique abilities in combat. Reflective Aura. (1/encounter) When you Defend, gain KEY Defense and deal KEY damage back to the attacker (ignoring their Defense).",
+   "category": "Exotic"
+  },
+  {
+   "name": "Dryad/Shroomling",
+   "size": "Small or Med",
+   "text": "Tied to the natural world, Dryads and Shroomlings embody the balance between flora and fauna. Their unique physiology releases toxic spores when harmed, providing a natural defense against those who dare to harm them. Danger Pollen/Spores. Whenever you gain one or more Wounds, you excrete soporific spores: all adjacent enemies are Dazed. You know Elvish if your INT isn’t negative.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Half-Giant",
+   "size": "Large",
+   "text": "Towering beings whose strength is as immovable as the mountains they call home. Their sheer size and resilience make them fearsome opponents, capable of surviving even devastating blows. Strength of Stone. (1/encounter) Force an enemy to reroll a crit against you. +2 Might. You know Dwarvish if your INT isn’t negative (but you call it Giant, of course).",
+   "category": "Exotic"
+  },
+  {
+   "name": "Minotaur/Beastfolk",
+   "size": "Med",
+   "text": "Minotaur and other Beastfolk embody a primal connection to The Wild, combining strength with natural agility. Their powerful build allows them to move swiftly, whether repositioning to outflank foes or charging in with unstoppable force. Charge. When you move at least 4 spaces, you can Knockback a creature in your path 1 space.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Oozeling/Construct",
+   "size": "Small or Med",
+   "text": "What even is a “PeOpLe” anyway? So what if your heart pumps oil instead of blood, so what if you don’t even have a heart!? If you can squish yourself into a pair of pants, or swing a sword like everyone else, who’s to say you can’t be a pEOpLe, too?! Odd Constitution. Increment your Hit Dice one step (d4 » d6 » d8 » d10 » d12 » d20); they always heal you for the maximum amount. Magical healing always heals you for the minimum amount.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Planarbeing",
+   "size": "Med",
+   "text": "You are not from this plane of existence—your soul is not as strongly tethered to it as others. But with this vulnerability comes power, the ability to temporarily shift from one plane to another in times of dire need. Planeshift. –2 max Wounds. Whenever you Defend, you can gain 1 Wound to temporarily phase out of the material plane and ignore all effects of the attack.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Ratfolk",
+   "size": "Small",
+   "text": "Ratfolk are survivors, thriving in the shadows of society where others fear to tread. Agile, resourceful, and fiercely loyal to their own, they have a knack for turning scraps into solutions. Scurry. Gain +2 Defense if you moved on your last turn. +1 Speed.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Stoatling",
+   "size": "Small",
+   "text": "Stoatlings may be small, but they’re far from weak. With fierce determination and warrior hearts, they can capably take down foes many times their size. Their agility and tenacity let them exploit larger enemies’ weaknesses, turning their size into a lethal advantage. Small But Ferocious. Whenever you make a single-target attack against a creature larger than you, roll 1 additional d6 for each size category it is larger. They do the same.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Turtle/Stonefolk",
+   "size": "Small or Med",
+   "text": "Turtlefolk and Stonefolk take their time in everything they do; they are patient, sturdy, and slow to anger. They rely on their thick shells for protection, making them difficult to harm, but their cautious movements come at the cost of Speed. Slow & Steady. +4 Defense, –2 Speed.",
+   "category": "Exotic"
+  },
+  {
+   "name": "Wyrdling",
+   "size": "Small",
+   "text": "Unpredictable and chaotic, Wyrdlings are the result of magic gone awry. Their bodies pulse with raw arcane energy, and their mere presence often disturbs the balance of magic around them. Chaotic Surge. (1/encounter) Whenever you or a willing ally within Reach 6 casts a Tiered spell, you may allow them to roll on the Chaos Table.",
+   "category": "Exotic"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "Back Out of Retirement",
+   "text": "You’ve forgotten more than most adventurers these days know! Talk with your GM: what made you come out of retirement? • Let’s see if I remember how to do this… Gain 1 Wound to use an ability or cast a spell as if you were 1 level higher. • These old bones… Your age has long since started to show. –1 max Wounds."
+  },
+  {
+   "name": "Wild One",
+   "text": "Whether it is the sticks or flowers in your hair, your smell, or the way you carry yourself, wild creatures are less frightened of you and more willing to aid you. +1 Naturecraft. While Field Resting in the wild, your Hit Dice recover +KEY HP."
+  },
+  {
+   "name": "Devoted Protector",
+   "text": "Choose 1 ally in your party. You can survive +3 max Wounds as long as they are nearby. Whenever they take a Wound, you do too."
+  },
+  {
+   "name": "Fey Touched",
+   "text": "You are Resistant to magical damage (–10 damage) and Vulnerable to metal weapons (+10 damage)."
+  },
+  {
+   "name": "Academy Dropout",
+   "text": "School just isn’t for everyone! You learn by experience in the real world (or at least that’s what you tell yourself). Learn any 1 Utility Spell."
+  },
+  {
+   "name": "Survivalist",
+   "text": "You never run out of your own personal rations. Anything can be food if you try hard enough! (1/Safe Rest) End poison on yourself. Advantage against poison saves. +1 max Hit Die."
+  },
+  {
+   "name": "Made a BAD Choice",
+   "text": "Start with 500 or 1,000 extra gold, or an uncommon/rare magical item (that your GM allows). Gain an equally powerful curse or enemy who wants it back. If you choose this background, your GM may allow you to choose another."
+  },
+  {
+   "name": "Haunted Past",
+   "text": "You are haunted by voices that occasionally give you cryptic advice. The voices are sometimes VERY helpful. Other times they only want to see you suffer. Advantage against fear."
+  },
+  {
+   "name": "Ear to the Ground",
+   "text": "Advantage on checks to know or obtain gossip for events that will soon happen or have happened less than 1 year ago."
+  },
+  {
+   "name": "What? I’ve Been Around",
+   "text": "(1/location; or at the GM’s discretion). You happen to know JUST the person who has the information you’re looking for, or could get you out of a jam, and… Roll 1d20: • 1–5. They want you DEAD. • 6–12. You owe them money. • 13–19. They can be convinced to help you. • 20. They are your biggest fan, or are madly in love with you."
+  },
+  {
+   "name": "Acrobat",
+   "text": "Can be thrown by a larger ally, REALLY far. Resistant to falling and forced movement damage."
+  },
+  {
+   "name": "Home at Sea",
+   "text": "Recover twice as many Wounds and HP while Resting on a ship or near water. You can fill in for a first mate or captain in a pinch. Advantage on water-related skill checks."
+  },
+  {
+   "name": "At Home Underground",
+   "text": "You can dig twice as fast as others. Safe Resting locations underground always count as Lavish lodging for you. You struggle to rest (INT save) while it’s raining. “Water… from the SKY?!”"
+  },
+  {
+   "name": "Raised by Goblins",
+   "text": "You speak Goblin natively (much better than one who has learned it later in life). You automatically notice and can avoid crudely made traps and have advantage to notice and disarm more sophisticated traps. Change It Up! You can choose any other ancestry to be raised by instead, and exchange the known language and get 1 helpful/iconic ability those people would inculcate (e.g., Dwarves know Dwarvish and are very good with smithing or stonecraft)."
+  },
+  {
+   "name": "History Buff",
+   "text": "Advantage on all Lore checks about items, facts, or events that happened more than 100 years ago."
+  },
+  {
+   "name": "(Secretly) Undead",
+   "text": "Unnatural Resilience: You are immune to disease and do not need to eat, drink, or breathe. Children, animals, and Celestials are uneasy in your presence; many will be horrified to discover your true nature."
+  },
+  {
+   "name": "Taste for the Finer Things",
+   "text": "You always have up-to-date knowledge of the customs and dress of the upper classes and may even know many of their secrets. Advantage on Influence checks with the upper class. advantage. You also retain special knowledge related to your profession. to ensure any changes align with your game’s setting and are balanced with other backgrounds. These are here to inspire creativity—what you build with them is entirely up to you!"
+  },
+  {
+   "name": "Fearless",
+   "text": "You are immune to being Frightened. +1 Initiative. –1 Defense."
+  },
+  {
+   "name": "So Dumb I’m Smart Sometimes",
+   "text": "Req. 0 or negative INT at character creation. (2/Safe Rest) Reroll a failed INT-related skill or save with advantage."
+  },
+  {
+   "name": "Wily Underdog",
+   "text": "Req. 0 or negative STR at character creation. (2/Safe Rest) Reroll a failed STR attack, STR save, or Might check and use another stat instead."
+  },
+  {
+   "name": "Bumblewise",
+   "text": "Req. 0 or negative WIL at character creation. A total of 1 or less on any WIL-related roll counts as a natural 20 (WIL save, Naturecraft, Perception, Influence, or Insight check)."
+  },
+  {
+   "name": "Accidental Acrobat",
+   "text": "Req. 0 or negative DEX at character creation. Whenever you fail a DEX-related roll (e.g., DEX attack, DEX save, Stealth check, Finesse check), you may roll again. If you still fail, the consequences are BAD."
+  },
+  {
+   "name": "Tradesman/Artisan",
+   "text": "Choose a profession (Baker/Cook, Smith, Stonemason, Weaver, Leatherworker, etc.). Checks you make related to that profession have"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Dagger",
+   "damage": "1d4+DEX",
+   "type": "piercing",
+   "properties": "Light, Thrown 4",
+   "cost": "3 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Sickle",
+   "damage": "1d4+DEX",
+   "type": "slashing",
+   "properties": "Vicious",
+   "cost": "10 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Club/Mace",
+   "damage": "1d6+STR",
+   "type": "bludgeoning",
+   "properties": "—",
+   "cost": "2 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Hand Axe",
+   "damage": "1d6+STR",
+   "type": "slashing",
+   "properties": "Thrown 4",
+   "cost": "8 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Spear",
+   "damage": "1d6+STR",
+   "type": "piercing",
+   "properties": "2-handed (1-handed: Req. 2 STR), Reach 2",
+   "cost": "10 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Short Sword",
+   "damage": "1d6+STR/DEX",
+   "type": "piercing",
+   "properties": "Light",
+   "cost": "15 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Rapier",
+   "damage": "2d4+DEX",
+   "type": "piercing",
+   "properties": "—",
+   "cost": "60 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Staff",
+   "damage": "1d8+STR",
+   "type": "bludgeoning",
+   "properties": "2-handed",
+   "cost": "8 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Longsword",
+   "damage": "1d8+STR",
+   "type": "slashing",
+   "properties": "2-handed (1-handed: Req. 2 STR)",
+   "cost": "60 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Battleaxe",
+   "damage": "1d10+STR",
+   "type": "slashing",
+   "properties": "2-handed",
+   "cost": "30 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Pole Hammer",
+   "damage": "1d10+STR",
+   "type": "bludgeoning",
+   "properties": "2-handed, Reach 2",
+   "cost": "60 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Glaive",
+   "damage": "1d10+STR",
+   "type": "slashing",
+   "properties": "2-handed, Reach 2",
+   "cost": "60 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Great Spear",
+   "damage": "1d10+STR",
+   "type": "piercing",
+   "properties": "2-handed, Reach 2",
+   "cost": "60 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Greatmaul",
+   "damage": "3d4+STR",
+   "type": "bludgeoning",
+   "properties": "2-handed (Req. 2 STR)",
+   "cost": "80 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Greataxe",
+   "damage": "2d6+STR",
+   "type": "slashing",
+   "properties": "2-handed (Req. 2 STR)",
+   "cost": "100 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Greatsword",
+   "damage": "1d12+STR",
+   "type": "slashing/piercing",
+   "properties": "2-handed (Req. 2 STR)",
+   "cost": "120 gp",
+   "kind": "melee"
+  },
+  {
+   "name": "Sling",
+   "damage": "1d4+DEX",
+   "type": "bludgeoning",
+   "properties": "2-handed, Range 12, Vicious",
+   "cost": "4 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Javelins",
+   "damage": "1d6+STR",
+   "type": "piercing",
+   "properties": "Range 8, Stack of 4",
+   "cost": "20 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Throwing Hammers",
+   "damage": "1d8+STR",
+   "type": "bludgeoning",
+   "properties": "Range 4, Stack of 3",
+   "cost": "25 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Shortbow",
+   "damage": "1d6+DEX",
+   "type": "piercing",
+   "properties": "2-handed, Range 12",
+   "cost": "25 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Longbow",
+   "damage": "1d8+DEX",
+   "type": "piercing",
+   "properties": "2-handed, Range 16 (Req. 1 STR)",
+   "cost": "30 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Crossbow",
+   "damage": "4d4+DEX",
+   "type": "piercing",
+   "properties": "2-handed, Load: 1 action, Range 8",
+   "cost": "60 gp",
+   "kind": "ranged"
+  },
+  {
+   "name": "Handheld Ballista",
+   "damage": "1d20+DEX",
+   "type": "piercing",
+   "properties": "2-handed, Load: 2 actions, Range 8 (Req. 2 STR)",
+   "cost": "120 gp",
+   "kind": "ranged"
+  }
+ ],
+ "classes": {
+  "Berserker": {
+   "name": "Berserker",
+   "key": [
+    "STR",
+    "DEX"
+   ],
+   "hitDie": "d12",
+   "startHp": 20,
+   "adv": "STR",
+   "dis": "INT",
+   "armor": "None",
+   "weapons": "all STR weapons",
+   "gear": "Battleaxe, Rations (meat), Rope (50 ft.)",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Rage",
+      "text": "(1/turn) Action: Roll a Fury Die (1d4) and set it aside. Add it to every STR attack you make. You can have a max of KEY Fury Dice; they are lost when your Rage ends."
+     },
+     {
+      "name": "That all you got?!",
+      "text": "When you are attacked, you may expend 1 or more Fury Dice to reduce the damage taken by STR+DEX for each die spent. Your Rage Ends... If you leave combat, drop to 0 HP, or go 1 round without attacking or Raging."
+     },
+     {
+      "name": "Yes!",
+      "text": "You can Rage and gain another Fury Die even if you are already Raging. If you are already at your max, roll as normal and decide which ones to keep."
+     }
+    ],
+    "2": [
+     {
+      "name": "Intensifying Fury",
+      "text": "If you are Raging at the start of your turn, roll 1 Fury Die for free."
+     },
+     {
+      "name": "One with the Ancients",
+      "text": "(1/Safe Rest) When faced with a decision about which direction or course of action to take, you can call upon your ancestors to guide you toward the most dangerous or challenging path."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Berserker subclass."
+     },
+     {
+      "name": "Bloodlust",
+      "text": "Expend 1 or more Fury Dice on your turn, move DEX spaces per die spent for free."
+     }
+    ],
+    "4": [
+     {
+      "name": "Enduring Rage",
+      "text": "While Dying, you Rage automatically for free at the beginning of your turn, have a max of 2 actions instead of 1, and ignore the STR saves to make attacks."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or DEX."
+     },
+     {
+      "name": "Savage Arsenal",
+      "text": "Choose 1 ability from the Savage Arsenal."
+     },
+     {
+      "name": "Wrath & Ruin",
+      "text": "Whenever you perform a notable act of destruction or feat of strength during a Safe Rest, you may choose different Berserker options available to you."
+     }
+    ],
+    "5": [
+     {
+      "name": "Rage (2)",
+      "text": "Whenever you Rage, gain 2 Fury Dice instead."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "6": [
+     {
+      "name": "Savage Arsenal (2)",
+      "text": "Choose a 2nd Savage Arsenal ability."
+     },
+     {
+      "name": "Intensifying Fury (2)",
+      "text": "Your Fury Dice are now d6s."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Berserker subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Savage Arsenal (3)",
+      "text": "Choose a 3rd Savage Arsenal ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "9": [
+     {
+      "name": "Intensifying Fury (3)",
+      "text": "Your Fury Dice are now d8s."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "10": [
+     {
+      "name": "Savage Arsenal (4)",
+      "text": "Choose a 4th Savage Arsenal ability."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Berserker subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Savage Arsenal (5)",
+      "text": "Choose a 5th Savage Arsenal ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "13": [
+     {
+      "name": "Intensifying Fury (4)",
+      "text": "Your Fury Dice are now d10s."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "14": [
+     {
+      "name": "Savage Arsenal (6)",
+      "text": "Choose a 6th Savage Arsenal ability."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Berserker subclass feature."
+     }
+    ],
+    "16": [
+     {
+      "name": "Savage Arsenal (7)",
+      "text": "Choose a 7th Savage Arsenal ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "17": [
+     {
+      "name": "Intensifying Fury (5)",
+      "text": "Your Fury Dice are now d12s."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "18": [
+     {
+      "name": "Deep Rage",
+      "text": "Dropping to 0 HP does not cause your Rage to end."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Boundless Rage",
+      "text": "+1 to any 2 of your stats. Anytime you roll less than 5 on a Fury Die, change it to 5 instead."
+     }
+    ]
+   }
+  },
+  "Commander": {
+   "name": "Commander",
+   "key": [
+    "STR",
+    "INT"
+   ],
+   "hitDie": "d10",
+   "startHp": 17,
+   "adv": "STR",
+   "dis": "DEX",
+   "armor": "Mail Armor, Shields",
+   "weapons": "All Martial Weapons",
+   "gear": "Short Sword, Javelins (4), Rusty Mail",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Coordinated Strike!",
+      "text": "(1/encounter) You and an ally within Reach 6 both immediately make a weapon/Unarmed Strike or cast a cantrip for free."
+     }
+    ],
+    "2": [
+     {
+      "name": "Fit for Any Battlefield",
+      "text": "Choose a Combat Tactic. When you roll Initiative, gain STR Combat Dice (each a d6), they are lost when combat ends if unspent."
+     },
+     {
+      "name": "Field Medic",
+      "text": "Roll 1 additional die for any Healing Potion you administer. Whenever you or an ally spends any number of Hit Dice to recover HP, if you spent at least ten minutes examining their wounds, they can add your Examination bonus to the HP recovered."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Commander subclass."
+     }
+    ],
+    "4": [
+     {
+      "name": "Commander’s Orders",
+      "text": "Choose 2 Commander’s Orders."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or INT."
+     },
+     {
+      "name": "Rigorous Training",
+      "text": "Whenever you train with your party or other soldiers during a Safe Rest, you may choose different Commander options available to you."
+     }
+    ],
+    "5": [
+     {
+      "name": "Master Commander",
+      "text": "Your Combat Dice are now d8s. You gain an additional pool of INT uses of Coordinated Strike to use per Safe Rest (you may use Coordinated Strike only 1/ round). Attacks made from your Coordinated Strikes also now ignore disadvantage."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "6": [
+     {
+      "name": "Fit for Any Battlefield (2)",
+      "text": "Choose another Combat Ability or gain +1 max Combat Dice."
+     },
+     {
+      "name": "Weapon Mastery",
+      "text": "You may sheathe a weapon and draw a different one 2×/round for free. Choose a Weapon Mastery."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Commander subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Fit for Any Battlefield (3)",
+      "text": "Choose another Combat Ability or gain +1 max Combat Dice."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "9": [
+     {
+      "name": "Master Commander (2)",
+      "text": "Your Combat Dice are now d10s. +1 use of Coordinated Strike."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "10": [
+     {
+      "name": "Fit for Any Battlefield (4)",
+      "text": "Choose another Combat Ability or gain +1 max Combat Dice."
+     },
+     {
+      "name": "Weapon Mastery (2)",
+      "text": "Choose a 2nd Weapon Mastery."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Commander subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Fit for Any Battlefield (5)",
+      "text": "Choose another Combat Ability or gain +1 max Combat Dice."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "13": [
+     {
+      "name": "Master Commander (3)",
+      "text": "Your Combat Dice are now d12s. +1 use of Coordinated Strike."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "14": [
+     {
+      "name": "Weapon Mastery (3)",
+      "text": "You have complete mastery of all weapon types."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Commander subclass feature."
+     }
+    ],
+    "16": [
+     {
+      "name": "Fit for Any Battlefield (6)",
+      "text": "Choose another Combat Ability or gain +1 max Combat Dice."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "17": [
+     {
+      "name": "Master Commander (4)",
+      "text": "Your Combat Dice are now d20s. +1 use of Coordinated Strike."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "18": [
+     {
+      "name": "Unparalleled Tactics",
+      "text": "The first time each encounter you use Coordinated Strike, an ally who can hear you also gains 1 action to use on their next turn."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Captain of Legions",
+      "text": "+1 to any 2 of your stats. The 1st time each encounter you use Coordinated Strike, INT allies gain +1 action (replaces Unparalleled Tactics)."
+     }
+    ]
+   }
+  },
+  "Hunter": {
+   "name": "Hunter",
+   "key": [
+    "DEX",
+    "WIL"
+   ],
+   "hitDie": "d8",
+   "startHp": 13,
+   "adv": "DEX",
+   "dis": "INT",
+   "armor": "Leather Armor",
+   "weapons": "DEX Weapons",
+   "gear": "Shortbow, Cheap Hides, Dagger, Hunting Trap",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Hunter’s Mark",
+      "text": "Action: A creature you can see is marked as your Quarry for 1 day (or until you mark another creature). It can’t be hidden from you, and your attacks against it gain your choice of advantage OR +LVL damage (choose before each attack)."
+     },
+     {
+      "name": "Forager",
+      "text": "Gain advantage on skill checks to find food and water in the wild."
+     }
+    ],
+    "2": [
+     {
+      "name": "Thrill of the Hunt",
+      "text": "Choose 2 Thrill of the Hunt (TotH) abilities. Gain a charge to use these abilities during that encounter whenever: • You HIT your Quarry in melee. • You CRIT your Quarry at Range. • Your Quarry dies."
+     },
+     {
+      "name": "Roll & Strike",
+      "text": "Action: If you have no Thrill of the Hunt charges, move up to your Speed toward your Quarry. If you end adjacent to them, make a melee attack against them for free."
+     },
+     {
+      "name": "Remember the Wild",
+      "text": "Whenever you spend a day in the wilderness during a Safe Rest, you may choose different Hunter options available to you."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Hunter subclass."
+     },
+     {
+      "name": "Tracker’s Intuition",
+      "text": "You can discern the events of a past encounter by studying tracks and other subtle environmental clues, accurately determining the kind and amount of creatures, their direction, key actions, and passage of time."
+     }
+    ],
+    "4": [
+     {
+      "name": "Thrill of the Hunt (2)",
+      "text": "Choose a 3rd Thrill of the Hunt ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or WIL."
+     },
+     {
+      "name": "Explorer of the Wilds",
+      "text": "+2 Speed; gain a climbing Speed."
+     }
+    ],
+    "5": [
+     {
+      "name": "Hunter’s Resolve",
+      "text": "Whenever you have no Thrill of the Hunt charges, gain Hunter’s Resolve until the end of your turn: treat all creatures as your Quarry for the purposes of movement and melee attacks."
+     },
+     {
+      "name": "Final Takedown",
+      "text": "(1 Action, 1 TotH charge) Crit your Bloodied Quarry in melee and double the damage of your Hunter’s Mark. If they survive, they crit you back."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "6": [
+     {
+      "name": "Versatile Bowmaster",
+      "text": "Whenever you attack with a Longbow, you may roll 2d4 instead of 1d8; or with a Crossbow, 2d8 instead of 4d4."
+     },
+     {
+      "name": "Thrill of the Hunt (3)",
+      "text": "Choose a 4th Thrill of the Hunt ability."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Hunter subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Thrill of the Hunt (4)",
+      "text": "Choose a 5th Thrill of the Hunt ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "9": [
+     {
+      "name": "No Escape",
+      "text": "Whenever you see one or more allies make an Opportunity Attack, you may also make a Ranged Opportunity Attack against the same target."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "10": [
+     {
+      "name": "Veteran Stalker",
+      "text": "Gain a Thrill of the Hunt charge whenever you are first Bloodied in an encounter and for every Wound you gain. Keen Eye, Steady Hand. Add WIL to your Ranged weapon damage."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Hunter subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Thrill of the Hunt (5)",
+      "text": "Choose a 6th Thrill of the Hunt ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "13": [
+     {
+      "name": "Keen Sight",
+      "text": "Advantage on Perception checks."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "14": [
+     {
+      "name": "Thrill of the Hunt (6)",
+      "text": "Choose a 7th Thrill of the Hunt ability."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Hunter subclass feature."
+     }
+    ],
+    "16": [
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or WIL."
+     }
+    ],
+    "17": [
+     {
+      "name": "Peerless Hunter",
+      "text": "You can Defend against your Quarry for free."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "18": [
+     {
+      "name": "Wild Endurance",
+      "text": "Gain 1 Thrill of the Hunt charge at the start of your turns."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Nemesis",
+      "text": "+1 to any 2 of your stats. Your Hunter’s Mark can target any number of creatures simultaneously."
+     }
+    ]
+   }
+  },
+  "Mage": {
+   "name": "Mage",
+   "key": [
+    "INT",
+    "WIL"
+   ],
+   "hitDie": "d6",
+   "startHp": 10,
+   "adv": "INT",
+   "dis": "STR",
+   "armor": "Cloth Armor",
+   "weapons": "Blades, Staves, Wands",
+   "gear": "Adventurer’s Garb, Staff, Soap",
+   "mana": "(INT×3)+LVL",
+   "levels": {
+    "1": [
+     {
+      "name": "Elemental Spellcasting",
+      "text": "You know the Fire, Ice, and Lightning spell schools and can cast cantrips from them."
+     }
+    ],
+    "2": [
+     {
+      "name": "Mana and Unlock Tier 1 Spells",
+      "text": "You may now cast tier 1 spells and gain a mana pool to cast them. This mana pool’s max is always equal to (INT×3)+LVL and recharges on a Safe Rest."
+     },
+     {
+      "name": "Talented Researcher",
+      "text": "Gain advantage on Arcana or Lore checks when you have access to a large amount of books and time to study them."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Mage subclass."
+     },
+     {
+      "name": "Elemental Mastery",
+      "text": "Learn the Utility Spells from 1 spell school you know."
+     },
+     {
+      "name": "Study!",
+      "text": "Whenever you study arcane books or are tutored by a higher-level Mage during a Safe Rest, you may choose different Mage options available to you."
+     }
+    ],
+    "4": [
+     {
+      "name": "Spellshaper",
+      "text": "You gain the ability to enhance your spells with powerful effects by spending additional mana. Choose 2 Spellshaper abilities."
+     },
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast spells up to tier 2."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "5": [
+     {
+      "name": "Elemental Surge",
+      "text": "A surge of adrenaline and your attunement with the elements grants you additional power as combat begins. When you roll Initiative, regain WIL mana (this expires at the end of combat if unused)."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "6": [
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast spells up to tier 3."
+     },
+     {
+      "name": "Elemental Mastery (2)",
+      "text": "Learn the Utility Spells from a 2nd spell school you know."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Mage subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast spells up to tier 4."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "9": [
+     {
+      "name": "Spellshaper (2)",
+      "text": "Choose 1 additional Spellshaper ability."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "10": [
+     {
+      "name": "Elemental Surge (2)",
+      "text": "Your Elemental Surge ability now regains WIL+1d4 mana."
+     },
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast spells up to tier 5."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Mage subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast spells up to tier 6."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "13": [
+     {
+      "name": "Spellshaper (3)",
+      "text": "Choose 1 additional Spellshaper ability."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "14": [
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast spells up to tier 7."
+     },
+     {
+      "name": "Elemental Mastery (3)",
+      "text": "Learn the Utility Spells from a 3rd spell school you know."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Mage subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Tier 8 Spells",
+      "text": "You may now cast spells up to tier 8."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "17": [
+     {
+      "name": "Elemental Surge (3)",
+      "text": "Your Elemental Surge ability now regains WIL+2d4 mana."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "18": [
+     {
+      "name": "Tier 9 Spells",
+      "text": "You may now cast spells up to tier 9."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Archmage",
+      "text": "+1 to any 2 of your stats. The first tiered spell you cast each encounter costs 1 action less and 5 fewer mana."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "Oathsworn": {
+   "name": "Oathsworn",
+   "key": [
+    "STR",
+    "WIL"
+   ],
+   "hitDie": "d10",
+   "startHp": 17,
+   "adv": "STR",
+   "dis": "DEX",
+   "armor": "All Armor",
+   "weapons": "Melee STR Weapons",
+   "gear": "Mace, Rusty Mail, Wooden Buckler, Manacles",
+   "mana": "WIL+LVL",
+   "levels": {
+    "1": [
+     {
+      "name": "Radiant Judgment",
+      "text": "Whenever an enemy attacks you, roll and set aside 2d6 Judgment Dice (if you currently have none). They are expended on your next Reach attack this encounter, dealing their total as extra radiant damage (they are lost on a miss)."
+     },
+     {
+      "name": "Lay on Hands",
+      "text": "Gain a magical pool of healing power. This pool’s maximum is always equal to 5×LVL and recharges on a Safe Rest. Action: Touch a target and spend any amount of remaining healing power to restore that many HP."
+     }
+    ],
+    "2": [
+     {
+      "name": "Mana and Radiant Spellcasting",
+      "text": "You know Radiant cantrips and tier 1 spells, and gain a mana pool. Your mana pool is equal to WIL+LVL and recharges on a Safe Rest."
+     },
+     {
+      "name": "Zealot",
+      "text": "Whenever you hit with a melee weapon, you may spend mana to deal +5 damage for each mana spent (up to the spell tier you’ve unlocked)."
+     },
+     {
+      "name": "Paragon of Virtue",
+      "text": "Advantage on Influence checks to convince someone when you are forthrightly telling the truth, disadvantage when misleading."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Commit yourself to an Oath and gain its benefits."
+     },
+     {
+      "name": "Radiant Judgment (2)",
+      "text": "Your Judgment Dice are d8s."
+     },
+     {
+      "name": "Sacred Decree",
+      "text": "Learn 1 Sacred Decree."
+     }
+    ],
+    "4": [
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast spells up to tier 2."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "5": [
+     {
+      "name": "Radiant Judgment (3)",
+      "text": "Your Judgment Dice are d10s."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "6": [
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast spells up to tier 3."
+     },
+     {
+      "name": "Sacred Decree (2)",
+      "text": "Learn a 2nd Sacred Decree."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Oathsworn subclass feature."
+     },
+     {
+      "name": "Master of Radiance",
+      "text": "Choose 1 Radiant Utility Spell."
+     }
+    ],
+    "8": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast spells up to tier 4."
+     },
+     {
+      "name": "Radiant Judgment (4)",
+      "text": "Your Judgment Dice are d12s."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "9": [
+     {
+      "name": "Sacred Decree (3)",
+      "text": "Learn a 3rd Sacred Decree."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "10": [
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast spells up to tier 5."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Radiant Judgment (5)",
+      "text": "Your Judgment Dice are d20s."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Oathsworn subclass feature."
+     },
+     {
+      "name": "Master of Radiance (2)",
+      "text": "Choose a 2nd Radiant Utility Spell."
+     }
+    ],
+    "12": [
+     {
+      "name": "Sacred Decree (4)",
+      "text": "Learn a 4th Sacred Decree."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "13": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast spells up to tier 6."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "14": [
+     {
+      "name": "Sacred Decree (5)",
+      "text": "Learn a 5th Sacred Decree."
+     },
+     {
+      "name": "Radiant Judgment (6)",
+      "text": "Whenever you roll Judgment Dice, roll 1 more."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Oathsworn subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Sacred Decree (6)",
+      "text": "Learn a 6th Sacred Decree."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "17": [
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast spells up to tier 7."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "18": [
+     {
+      "name": "Unending Judgment",
+      "text": "+5 damage to melee attacks while you have no Judgment Dice."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Glorious Paragon",
+      "text": "+1 to any 2 of your stats. Defend for free whenever you Interpose."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "Shadowmancer": {
+   "name": "Shadowmancer",
+   "key": [
+    "INT",
+    "DEX"
+   ],
+   "hitDie": "d8",
+   "startHp": 13,
+   "adv": "INT",
+   "dis": "WIL",
+   "armor": "Cloth Armor",
+   "weapons": "Blades, Wands",
+   "gear": "Adventurer’s Garb, Sickle, Shovel",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Conduit of Shadow",
+      "text": "Learn the Shadowmancer cantrips."
+     }
+    ],
+    "2": [
+     {
+      "name": "Master of Darkness",
+      "text": "Learn all Necrotic cantrips and tier 1 Necrotic spells."
+     },
+     {
+      "name": "Pilfered Power",
+      "text": "You can steal power from your Patron to cast tiered spells (DEX times before they notice). If you exceed this limit, your Patron damages you for half your max HP as recompense. This resets as you commune with your Patron during a Safe Rest."
+     }
+    ],
+    "3": [
+     {
+      "name": "THE PACT IS SEALED",
+      "text": "Choose a Shadowmancer subclass and 1 Lesser Shadow Invocation."
+     },
+     {
+      "name": "Supplicate",
+      "text": "Whenever you commune with your Patron on a Safe Rest, you may beg them to allow you to choose different Shadowmancer options (they may ask for something in return)."
+     }
+    ],
+    "4": [
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or DEX."
+     },
+     {
+      "name": "A Gift from the Master",
+      "text": "Choose 1 Greater Shadow Invocation."
+     }
+    ],
+    "5": [
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast tier 2 spells; all of your spells are cast at this tier."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "6": [
+     {
+      "name": "A Gift from the Master (2)",
+      "text": "Choose a 2nd Greater Shadow Invocation."
+     },
+     {
+      "name": "Shadowmastery",
+      "text": "Choose 1 Necrotic Utility Spell."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shadowmancer subclass feature."
+     },
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast tier 3 spells; all of your spells are cast at this tier."
+     }
+    ],
+    "8": [
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or DEX."
+     },
+     {
+      "name": "Lesser Invocation",
+      "text": "Choose a 2nd Lesser Shadow Invocation."
+     },
+     {
+      "name": "Shadowmastery (2)",
+      "text": "Choose a 2nd Necrotic Utility Spell."
+     }
+    ],
+    "9": [
+     {
+      "name": "A Gift from the Master (3)",
+      "text": "Choose a 3rd Greater Shadow Invocation."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "10": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast tier 4 spells; all of your spells are cast at this tier."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shadowmancer subclass feature."
+     },
+     {
+      "name": "Lesser Invocation (2)",
+      "text": "Choose a 3rd Lesser Shadow Invocation."
+     }
+    ],
+    "12": [
+     {
+      "name": "Greedy Pact",
+      "text": "When you would take damage from Pilfered Power, make a STR save: • 1–9: Suffer damage as normal. • 10–19: Suffer only 10 HP of damage. • 20+: Suffer no damage and cast the spell as if it were 1 tier higher."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or DEX."
+     }
+    ],
+    "13": [
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast tier 5 spells; all of your spells are cast at this tier."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "14": [
+     {
+      "name": "A Gift from the Master (4)",
+      "text": "Choose a 4th Greater Shadow Invocation."
+     },
+     {
+      "name": "Shadowmastery (3)",
+      "text": "You know all Necrotic Utility Spells."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shadowmancer subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast tier 6 spells; all of your spells are cast at this tier."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 INT or DEX."
+     }
+    ],
+    "17": [
+     {
+      "name": "Dire Shadows",
+      "text": "Attacks against your Shadows are made with disadvantage. They take no damage from successful saves."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or WIL."
+     }
+    ],
+    "18": [
+     {
+      "name": "A Gift from the Master (5)",
+      "text": "Choose a 5th Greater Shadow Invocation."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     },
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast tier 7 spells; all of your spells are cast at this tier."
+     }
+    ],
+    "20": [
+     {
+      "name": "Eldritch Usurper",
+      "text": "+1 to any 2 of your stats. (1/encounter) When you cast Summon Shadow you may summon a Greater Shadow instead."
+     },
+     {
+      "name": "Greater Shadow",
+      "text": "A 5d12 minion. When it dies, it explodes into 5 Shadows (ignoring your Shadow Limit). Place them anywhere within Reach 6."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "Shepherd": {
+   "name": "Shepherd",
+   "key": [
+    "WIL",
+    "STR"
+   ],
+   "hitDie": "d10",
+   "startHp": 17,
+   "adv": "WIL",
+   "dis": "DEX",
+   "armor": "Mail Armor, Shields",
+   "weapons": "STR Weapons, Wands",
+   "gear": "Rusty Mail, Mace, Wooden Buckler, Bell",
+   "mana": "(WIL×3)+LVL",
+   "levels": {
+    "1": [
+     {
+      "name": "Keeper of Life & Death",
+      "text": "You know the Radiant & Necrotic cantrips."
+     },
+     {
+      "name": "My Buddy!",
+      "text": "Learn the Lifebinding Spirit cantrip."
+     }
+    ],
+    "2": [
+     {
+      "name": "Mana and Unlock Tier 1 Spells",
+      "text": "You unlock tier 1 Radiant & Necrotic spells and gain a mana pool to cast them. This mana pool’s max is always equal to (WIL×3)+LVL and recharges on a Safe Rest."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Shepherd subclass."
+     },
+     {
+      "name": "Master of Twilight",
+      "text": "Choose 1 Necrotic and 1 Radiant Utility Spell."
+     }
+    ],
+    "4": [
+     {
+      "name": "Sacred Grace",
+      "text": "Choose 1 Sacred Grace."
+     },
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast spells up to tier 2."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "5": [
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or DEX."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Serve",
+      "text": "After spending a day tending to a sacred place or serving others during a Safe Rest, you may choose different Shepherd options available to you."
+     }
+    ],
+    "6": [
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast spells up to tier 3."
+     },
+     {
+      "name": "Master of Twilight (2)",
+      "text": "Choose a 2nd Necrotic and a 2nd Radiant Utility Spell."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shepherd subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast spells up to tier 4."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "9": [
+     {
+      "name": "Sacred Grace (2)",
+      "text": "Choose a 2nd Sacred Grace."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or DEX."
+     }
+    ],
+    "10": [
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast spells up to tier 5."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shepherd subclass feature."
+     },
+     {
+      "name": "Master of Twilight (3)",
+      "text": "You know all Necrotic and Radiant Utility Spells."
+     }
+    ],
+    "12": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast spells up to tier 6."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "13": [
+     {
+      "name": "Sacred Grace (3)",
+      "text": "Choose a 3rd Sacred Grace."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or DEX."
+     }
+    ],
+    "14": [
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast spells up to tier 7."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Shepherd subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Tier 8 Spells",
+      "text": "You may now cast spells up to tier 8."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "17": [
+     {
+      "name": "Revitalizing Blessing",
+      "text": "(1/round) Whenever you roll a 6+ on one or more healing dice, the target may recover one Wound."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or DEX."
+     }
+    ],
+    "18": [
+     {
+      "name": "Tier 9 Spells",
+      "text": "You may now cast spells up to tier 9."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Twilight Sage",
+      "text": "+1 to any 2 of your stats. Your Lifebinding Spirit rolls twice as many dice."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "Songweaver": {
+   "name": "Songweaver",
+   "key": [
+    "WIL",
+    "INT"
+   ],
+   "hitDie": "d8",
+   "startHp": 13,
+   "adv": "WIL",
+   "dis": "STR",
+   "armor": "Cloth, Leather",
+   "weapons": "DEX, Wands",
+   "gear": "Adventurer’s Garb, Instrument, Dagger, Mirror",
+   "mana": "(INT×3)+LVL",
+   "levels": {
+    "1": [
+     {
+      "name": "Windbag",
+      "text": "You know Wind cantrips and the Vicious Mockery spell."
+     },
+     {
+      "name": "Songweaver’s Inspiration",
+      "text": "(2×WIL times/Safe Rest) Free Reaction: Allow an ally to reroll any single die or increase the result rolled by 1."
+     }
+    ],
+    "2": [
+     {
+      "name": "Mana and Unlock Tier 1 Spells",
+      "text": "You unlock tier 1 spells and gain a mana pool to cast them. The mana pool’s max is always equal to (INT×3)+LVL and recharges on a Safe Rest."
+     },
+     {
+      "name": "Jack of All Trades",
+      "text": "Whenever you Safe Rest, you may move a skill point as if you just Leveled up."
+     },
+     {
+      "name": "Song of Rest",
+      "text": "Whenever you Field Rest, friendly creatures gain +1 healing for each Hit Die spent."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Songweaver subclass."
+     },
+     {
+      "name": "Quick Wit",
+      "text": "When you roll Initiative, regain 2 spent uses of your Songweaver’s Inspiration (these expire when combat ends if unspent)."
+     },
+     {
+      "name": "I Know Just the Song",
+      "text": "Choose 1 Utility Spell from each spell school you know."
+     }
+    ],
+    "4": [
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast spells up to tier 2."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or INT."
+     },
+     {
+      "name": "Lyrical Weaponry",
+      "text": "Choose 1 ability from the Lyrical Weaponry list."
+     },
+     {
+      "name": "Perform!",
+      "text": "Whenever you perform in a place that inspires you, or exchange barbs with another competent wordsmith during a Safe Rest, you may choose different Songweaver options available to you."
+     }
+    ],
+    "5": [
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "6": [
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast spells up to tier 3."
+     },
+     {
+      "name": "I Know Just the Song (2)",
+      "text": "Choose a 2nd Utility Spell from each spell school you know."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Songweaver subclass feature."
+     }
+    ],
+    "8": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast spells up to tier 4."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or INT."
+     }
+    ],
+    "9": [
+     {
+      "name": "Lyrical Weaponry (2)",
+      "text": "Choose a 2nd ability from the Lyrical Weaponry list."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "10": [
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast spells up to tier 5."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Songweaver subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast spells up to tier 6."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or INT."
+     }
+    ],
+    "13": [
+     {
+      "name": "Lyrical Weaponry (3)",
+      "text": "Choose a 3rd ability from the Lyrical Weaponry list."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "14": [
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast spells up to tier 7."
+     },
+     {
+      "name": "I Know Just the Song (3)",
+      "text": "You know all Utility Spells from the spell schools you know."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Songweaver subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Tier 8 Spells",
+      "text": "You may now cast spells up to tier 8."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or INT."
+     }
+    ],
+    "17": [
+     {
+      "name": "Lyrical Weaponry (4)",
+      "text": "Choose a 4th ability from the Lyrical Weaponry list."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or DEX."
+     }
+    ],
+    "18": [
+     {
+      "name": "Tier 9 Spells",
+      "text": "You may now cast spells up to tier 9."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "I’m So Famous!",
+      "text": "+1 to any 2 of your stats. Your Songweaver’s Inspiration also grants that ally advantage on all subsequent rolls this round."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "Stormshifter": {
+   "name": "Stormshifter",
+   "key": [
+    "WIL",
+    "DEX"
+   ],
+   "hitDie": "d8",
+   "startHp": 13,
+   "adv": "WIL",
+   "dis": "STR",
+   "armor": "Cloth or Leather Armor",
+   "weapons": "Staves, Wands",
+   "gear": "Cheap Hides, Staff, Strange Plant",
+   "mana": "(WIL×3)+LVL",
+   "levels": {
+    "1": [
+     {
+      "name": "Master of Storms",
+      "text": "You know the Lightning & Wind schools, and can cast those cantrips."
+     },
+     {
+      "name": "Beastshift",
+      "text": "Action: Transform into a harmless beast (squirrel, pigeon, etc.). While transformed, you can speak with animals. Beastshift lasts until you drop to 0 HP, cast a spell, or if you end it on your turn for free."
+     },
+     {
+      "name": "Direbeast Form",
+      "text": "You can Beastshift into a Direbeast form DEX times/encounter (for up to 1 min). You know the Fearsome Beast form."
+     }
+    ],
+    "2": [
+     {
+      "name": "Mana and Unlock Tier 1 Spells",
+      "text": "You unlock tier 1 spells and gain a mana pool to cast them. This mana pool’s max is always equal to (WIL×3)+LVL and recharges on a Safe Rest."
+     },
+     {
+      "name": "Direbeast Form (2)",
+      "text": "You can Beastshift into a Beast of the Pack."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Stormshifter subclass."
+     }
+    ],
+    "4": [
+     {
+      "name": "Tier 2 Spells",
+      "text": "You may now cast spells up to tier 2."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or DEX."
+     },
+     {
+      "name": "Stormcaller",
+      "text": "Learn a Utility Spell from each spell school you know."
+     },
+     {
+      "name": "Be Wild",
+      "text": "Whenever you spend a day with wild animals during a Safe Rest, you may choose different Stormshifter options available to you."
+     }
+    ],
+    "5": [
+     {
+      "name": "Direbeast Form (3)",
+      "text": "You can Beastshift into a Beast of Nightmares."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "6": [
+     {
+      "name": "Chimeric Boon",
+      "text": "Choose 2 Chimeric Boons. Whenever you Beastshift into a Direbeast form, you may modify it with 1 Chimeric Boon you know."
+     },
+     {
+      "name": "Tier 3 Spells",
+      "text": "You may now cast spells up to tier 3."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Stormshifter subclass feature."
+     },
+     {
+      "name": "Stormcaller (2)",
+      "text": "Learn a 2nd Utility Spell from each spell school you know."
+     }
+    ],
+    "8": [
+     {
+      "name": "Tier 4 Spells",
+      "text": "You may now cast spells up to tier 4."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or DEX."
+     },
+     {
+      "name": "Stormborn",
+      "text": "Gain Charged whenever you roll Initiative. Advantage on Naturecraft checks and Concentration saves."
+     }
+    ],
+    "9": [
+     {
+      "name": "Chimeric Boon (2)",
+      "text": "Choose a 3rd Chimeric Boon."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "10": [
+     {
+      "name": "Tier 5 Spells",
+      "text": "You may now cast spells up to tier 5."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Stormshifter subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Tier 6 Spells",
+      "text": "You may now cast spells up to tier 6."
+     },
+     {
+      "name": "Chimeric Boon (3)",
+      "text": "Choose a 4th Chimeric Boon."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or DEX."
+     }
+    ],
+    "13": [
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     },
+     {
+      "name": "Stormborn (2)",
+      "text": "Whenever you end a Direbeast form, you may cast a cantrip for free."
+     }
+    ],
+    "14": [
+     {
+      "name": "Tier 7 Spells",
+      "text": "You may now cast spells up to tier 7."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Stormshifter subclass feature."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ],
+    "16": [
+     {
+      "name": "Tier 8 Spells",
+      "text": "You may now cast spells up to tier 8."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 WIL or DEX."
+     }
+    ],
+    "17": [
+     {
+      "name": "Chimeric Boon (4)",
+      "text": "Choose a 5th Chimeric Boon."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 STR or INT."
+     }
+    ],
+    "18": [
+     {
+      "name": "Tier 9 Spells",
+      "text": "You may now cast spells up to tier 9."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Archdruid",
+      "text": "+1 to any 2 of your stats. After you cast a tiered spell, you may Beastshift for 0 Actions."
+     },
+     {
+      "name": "Upgraded Cantrips",
+      "text": "Your cantrips grow stronger."
+     }
+    ]
+   }
+  },
+  "The Cheat": {
+   "name": "The Cheat",
+   "key": [
+    "DEX",
+    "INT"
+   ],
+   "hitDie": "d6",
+   "startHp": 10,
+   "adv": "DEX",
+   "dis": "WIL",
+   "armor": "Leather Armor",
+   "weapons": "DEX Weapons",
+   "gear": "2 Daggers, Sling, Cheap Hides, Chalk",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Sneak Attack",
+      "text": "(1/turn) When you crit, deal +1d6 damage."
+     },
+     {
+      "name": "Vicious Opportunist",
+      "text": "(1/turn) When you HIT a Distracted target with a melee attack, you may change the Primary Die roll to whatever you like (changing it to the max value counts as a crit)."
+     },
+     {
+      "name": "Distracted",
+      "text": "A target is Distracted if it is adjacent to (or Taunted by) an ally, or if it cannot see you. Yes! If you can figure out how to attack on someone else’s turn, you can use this again in the same round!"
+     }
+    ],
+    "2": [
+     {
+      "name": "Cheat",
+      "text": "You’re a well-rounded cheater. Gain the following abilities: • (1/round) You may either Move or Hide for free. • (1/Safe Rest) You may change any of your skill checks to 10+INT. • If you roll less than 10 on Initiative, you may change it to 10 instead. • You may gain advantage on skill checks while playing any games, competitions, or placing wagers. If you’re caught though… Magic? The Cheat has some abilities that look magical—they might be, but don’t have to be. You have your ways, okay? No need to explain how you did that, not even to the GM!"
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Cheat subclass."
+     },
+     {
+      "name": "Sneak Attack (2)",
+      "text": "Your Sneak Attack becomes 1d8."
+     },
+     {
+      "name": "Thieves’ Cant",
+      "text": "You learn the secret language of rogues and scoundrels."
+     }
+    ],
+    "4": [
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or INT."
+     },
+     {
+      "name": "Underhanded Ability",
+      "text": "Choose an Underhanded Ability."
+     }
+    ],
+    "5": [
+     {
+      "name": "Twist the Blade",
+      "text": "Action: Change a Sneak Attack die to whatever you like."
+     },
+     {
+      "name": "Quick Read",
+      "text": "(1/encounter) Gain advantage on an Assess check."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "6": [
+     {
+      "name": "Underhanded Ability (2)",
+      "text": "Choose a 2nd Underhanded Ability."
+     },
+     {
+      "name": "THAT’S Not What Happened!",
+      "text": "(1/Safe Rest) Reaction (when a Distracted enemy attacks you): You may change the Primary Die roll to whatever you like (changing the die to the minimum value counts as a miss)."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Cheat subclass feature."
+     },
+     {
+      "name": "Sneak Attack (3)",
+      "text": "Your Sneak Attack becomes 2d8."
+     }
+    ],
+    "8": [
+     {
+      "name": "Underhanded Ability (3)",
+      "text": "Choose a 3rd Underhanded Ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "9": [
+     {
+      "name": "Sneak Attack (4)",
+      "text": "Your Sneak Attack becomes 2d10."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "10": [
+     {
+      "name": "Underhanded Ability (4)",
+      "text": "Choose a 4th Underhanded Ability."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Cheat subclass feature."
+     },
+     {
+      "name": "Sneak Attack (5)",
+      "text": "Your Sneak Attack becomes 2d12."
+     }
+    ],
+    "12": [
+     {
+      "name": "Underhanded Ability (5)",
+      "text": "Choose a 5th Underhanded Ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "13": [
+     {
+      "name": "Twist the Blade (2)",
+      "text": "(1/turn) You can Twist the Blade for free."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "14": [
+     {
+      "name": "Underhanded Ability (6)",
+      "text": "Choose a 6th Underhanded Ability."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Cheat subclass feature."
+     },
+     {
+      "name": "Sneak Attack (6)",
+      "text": "Your Sneak Attack becomes 2d20."
+     }
+    ],
+    "16": [
+     {
+      "name": "Underhanded Ability (7)",
+      "text": "Choose a 7th Underhanded Ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or INT."
+     }
+    ],
+    "17": [
+     {
+      "name": "Sneak Attack (7)",
+      "text": "Your Sneak Attack becomes 3d20."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 WIL or STR."
+     }
+    ],
+    "18": [
+     {
+      "name": "Underhanded Ability (8)",
+      "text": "Choose an 8th Underhanded Ability."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Supreme Execution",
+      "text": "+1 to any 2 of your stats. When you attack with a blade, you do not require targets to be Distracted to trigger Vicious Opportunist."
+     }
+    ]
+   }
+  },
+  "Zephyr": {
+   "name": "Zephyr",
+   "key": [
+    "DEX",
+    "STR"
+   ],
+   "hitDie": "d8",
+   "startHp": 13,
+   "adv": "DEX",
+   "dis": "INT",
+   "armor": "None",
+   "weapons": "Melee, Unarmed Strikes",
+   "gear": "Staff, Traveling Robes & Sandals",
+   "mana": "",
+   "levels": {
+    "1": [
+     {
+      "name": "Iron Defense",
+      "text": "Your Defense is DEX+STR as long as you are unarmored."
+     },
+     {
+      "name": "Momentum",
+      "text": "Gain 1 Momentum for every space you move. You may expend 1 Momentum to add 1 damage to any melee attack. All Momentum is lost if you take damage, or at the end of combat."
+     }
+    ],
+    "2": [
+     {
+      "name": "Burst of Speed",
+      "text": "When you roll Initiative, gain DEX Bursts of Speed for this encounter. You may spend 1 Burst of Speed to use one of the following maneuvers: • Slipstream. Whenever you Defend: Apply your Defense to every attack against you this round OR you may first move 1 space. • Galeforce Strike. Roll 1d12 for an unarmed attack instead of 1d4. • Windstep. Move for free, ignoring enemy spaces this turn."
+     }
+    ],
+    "3": [
+     {
+      "name": "Subclass",
+      "text": "Choose a Zephyr subclass."
+     },
+     {
+      "name": "Piercing Blows",
+      "text": "You may spend Momentum before you make an Unarmed Strike to gain advantage for every 2 spent."
+     }
+    ],
+    "4": [
+     {
+      "name": "Reactive Force",
+      "text": "Whenever you gain a Wound, gain a Burst of Speed."
+     },
+     {
+      "name": "Martial Master",
+      "text": "Choose a Martial Arts Ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or STR."
+     },
+     {
+      "name": "Focus",
+      "text": "Whenever you spend time meditating alone in a windy place during a Safe Rest, you may choose different Zephyr options available to you."
+     }
+    ],
+    "5": [
+     {
+      "name": "Supernatural Speed",
+      "text": "While unarmored, you may use Momentum to treat a Primary Die rolled against you as if it rolled 1 lower for every 2 Momentum spent."
+     },
+     {
+      "name": "Iron Defense (2)",
+      "text": "Your Defense is (3×STR)+DEX as long as you are unarmored."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "6": [
+     {
+      "name": "Martial Master (2)",
+      "text": "Choose a 2nd Martial Arts Ability."
+     },
+     {
+      "name": "Swift Fists",
+      "text": "If you have no actions and haven’t attacked this turn, your Galeforce Strike costs 0 actions."
+     },
+     {
+      "name": "Infuse Strength",
+      "text": "Whenever you make an Unarmed Strike, you may expend 1 or more Hit Dice and add them to the strike’s total. Instead of dealing damage, heal the target for that amount (you can use Momentum or other abilities as normal)."
+     }
+    ],
+    "7": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Zephyr subclass feature."
+     },
+     {
+      "name": "Galeforce Strike (2)",
+      "text": "Your Galeforce Strike increases to 1d20."
+     }
+    ],
+    "8": [
+     {
+      "name": "Martial Master (3)",
+      "text": "Choose a 3rd Martial Arts Ability."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or STR."
+     }
+    ],
+    "9": [
+     {
+      "name": "Swift Feet",
+      "text": "Gain +2 to your Speed and Initiative as long as you are unarmored."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "10": [
+     {
+      "name": "Martial Master (4)",
+      "text": "Choose a 4th Martial Arts Ability."
+     },
+     {
+      "name": "Unyielding Resolve",
+      "text": "Ignore the first Wound you would suffer each encounter (when-Wounded abilities, such as Reactive Force, still trigger)."
+     }
+    ],
+    "11": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Zephyr subclass feature."
+     }
+    ],
+    "12": [
+     {
+      "name": "Kinetic Marvel",
+      "text": "Double the damage granted by Momentum."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or STR."
+     }
+    ],
+    "13": [
+     {
+      "name": "Unyielding Resolve (2)",
+      "text": "Ignore the first 2 Wounds you would suffer each encounter."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "14": [
+     {
+      "name": "Blur",
+      "text": "Gain 10 Momentum when you roll Initiative."
+     }
+    ],
+    "15": [
+     {
+      "name": "Subclass",
+      "text": "Gain your Zephyr subclass feature."
+     }
+    ],
+    "16": [
+     {
+      "name": "Swift Feet (2)",
+      "text": "Gain another +2 to your Speed and Initiative as long as you are unarmored."
+     },
+     {
+      "name": "Key Stat Increase",
+      "text": "+1 DEX or STR."
+     }
+    ],
+    "17": [
+     {
+      "name": "Unyielding Resolve (3)",
+      "text": "Ignore the first 3 Wounds you would suffer each encounter. You have advantage on STR saves while Dying."
+     },
+     {
+      "name": "Secondary Stat Increase",
+      "text": "+1 INT or WIL."
+     }
+    ],
+    "18": [
+     {
+      "name": "Martial Master (5)",
+      "text": "Choose a 5th Martial Arts Ability."
+     }
+    ],
+    "19": [
+     {
+      "name": "Epic Boon",
+      "text": "Choose an Epic Boon (see pg. 75 of the GM’s Guide)."
+     }
+    ],
+    "20": [
+     {
+      "name": "Windborne",
+      "text": "+1 to any 2 of your stats. +1 additional Burst of Speed when you roll Initiative. Permanently gain 1 action (while Dying, you have a max of 2 actions)."
+     }
+    ]
+   }
+  }
+ }
+}
