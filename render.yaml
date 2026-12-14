@@ -2,12 +2,17 @@ services:
   - type: web
     name: nimble-vtt
     runtime: node
-    plan: starter            # a persistent disk needs a paid plan; on "free" campaigns reset when the service restarts
+    plan: starter            # a persistent disk needs a paid plan; for the free plan use render-free.yaml + Drive backup
     buildCommand: npm install --omit=dev
     startCommand: node server/index.js
+    healthCheckPath: /healthz
     envVars:
       - key: DATA_DIR
         value: /var/data
+      - key: BACKUP_URL      # optional: Google Drive backup (see README → Drive backup). Leave empty to skip.
+        sync: false
+      - key: BACKUP_TOKEN
+        sync: false
     disk:
       name: nimble-data
       mountPath: /var/data

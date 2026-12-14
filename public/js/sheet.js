@@ -3,6 +3,7 @@ import { h, toast, modal, field, linkify, debounce } from './ui.js';
 import { STATS, SKILLS, STAT_ARRAYS, heroDerived, newHeroSheet, resolveFormula } from './nimble.js';
 import { classResources, resValue, usageLimit } from './classes.js';
 import { pickPhoto } from './photo.js';
+import { exportHero, importHero } from './herofile.js';
 import { initials } from './ui.js';
 
 const SCHOOLS = ['Fire', 'Ice', 'Lightning', 'Wind', 'Radiant', 'Necrotic'];
@@ -61,7 +62,9 @@ function heroPicker(app, el, a) {
     row.append(h('select', { onchange: (e) => { app.heroId = e.target.value; app.rerender(); } },
       ...all.filter((x) => app.isGM() || mine.includes(x) || x.id === a?.id).map((x) => h('option', { value: x.id, selected: x.id === a?.id }, x.name))));
   }
-  row.append(h('button', { onclick: () => newHeroWizard(app) }, '+ New hero'));
+  row.append(h('button', { onclick: () => newHeroWizard(app) }, '+ New hero'),
+    h('button', { title: 'Load a hero saved from any Nimble VTT table', onclick: () => importHero(app).then((id) => id && app.rerender()) }, '⤒ Import'));
+  if (a && canEdit(app, a)) row.append(h('button', { title: 'Save this hero to a file you can load on another table', onclick: () => exportHero(app, a) }, '⤓ Export'));
   if (!app.isGM()) {
     const unclaimed = all.filter((x) => !x.owner || !app.state.players.some((p) => p.id === x.owner));
     if (unclaimed.length) row.append(h('select', { onchange: (e) => { if (e.target.value) app.send('actor.claim', { id: e.target.value }).then(() => { app.heroId = e.target.value; }).catch(() => {}); } },
@@ -75,7 +78,8 @@ export function renderSheet(app, el) {
   const a = currentHero(app);
   heroPicker(app, el, a);
   if (!a) {
-    el.append(h('div', { class: 'empty' }, h('p', null, 'You have no hero yet.'), h('button', { class: 'primary big', onclick: () => newHeroWizard(app) }, 'Create a hero')));
+    el.append(h('div', { class: 'empty' }, h('p', null, 'You have no hero yet.'), h('button', { class: 'primary big', onclick: () => newHeroWizard(app) }, 'Create a hero'),
+      h('p', { class: 'muted small' }, 'Already have one from another table? Use ⤒ Import above.')));
     return;
   }
   const sh = a.sheet;

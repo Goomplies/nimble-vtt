@@ -3,7 +3,7 @@
 import { uid } from './store.js';
 import {
   rollAttack, rollCheck, rollPlain, rollInitiative, resolveFormula, heroDerived, newHeroSheet,
-  applyArmor, SIZES, levelValue,
+  applyArmor, SIZES, levelValue, monsterSaves,
 } from '../public/js/nimble.js';
 import { isOpaque, key } from '../public/js/los.js';
 import { classResources, resValue, usageLimit } from '../public/js/classes.js';
@@ -452,7 +452,13 @@ function castSpell(c, ctx, d) {
       out.rollKind = 'heal';
     }
   } catch { /* text-only spell */ }
-  if (/save/i.test(spell.text)) out.dc = 10 + v.KEY;
+  if (/save/i.test(spell.text)) {
+    out.dc = 10 + v.KEY;
+    const sv = spell.text.match(/\b(STR|DEX|INT|WIL) save/);
+    if (sv) out.saveStat = sv[1];
+    out.halfOnSave = /half[^.]*save|minus a [A-Z]{3} save/i.test(spell.text);
+  }
+  out.actorId = actor.id;
   if (d.template) {
     const tpl = sanitizeTemplate(d.template);
     out.template = tpl;
@@ -466,6 +472,72 @@ function sanitizeTemplate(t) {
     type: ['cone', 'line', 'square', 'burst', 'range', 'reach', 'self'].includes(t.type) ? t.type : 'burst',
     ox: num(t.ox), oy: num(t.oy), tx: num(t.tx), ty: num(t.ty), size: clamp(num(t.size, 1), 0, 60), range: clamp(num(t.range), 0, 200),
   };
+}
+
+// ------------------------------------------------------------------------------- music & ambience
+export const AMBIENCE = ['rain', 'wind', 'fire', 'cave', 'night'];
+function music(c) {
+  if (!c.music) c.music = { ambience: {}, tracks: [], playing: null, startedAt: 0, loop: true, volume: 0.7 };
+  return c.music;
+}
+function audioUrl(c, v) {
+  const u = str(v, 600).trim();
+  if (new RegExp(`^/uploads/${c.id}/[A-Za-z0-9_-]+\\.(mp3|ogg|m4a|wav|webm)$`).test(u)) return u;
+  if (/^https:\/\/[^\s"'<>]+$/.test(u)) return u;
+  throw new Error('Use an uploaded audio file or an https:// link to an audio file');
+}
+function setMusic(c, ctx, d) {
+  gm(ctx);
+  const m = music(c);
+  if (d.ambience && typeof d.ambience === 'object') {
+    for (const k of AMBIENCE) if (k in d.ambience) m.ambience[k] = clamp(Number(d.ambience[k]) || 0, 0, 1);
+  }
+  if (d.addTrack) {
+    need(m.tracks.length < 40, 'Up to 40 tracks');
+    m.tracks.push({ id: uid(6), name: str(d.addTrack.name, 80) || 'Track', url: audioUrl(c, d.addTrack.url) });
+  }
+  if (d.removeTrack) {
+    m.tracks = m.tracks.filter((t) => t.id !== d.removeTrack);
+    if (m.playing === d.removeTrack) m.playing = null;
+  }
+  if ('play' in d) {
+    need(!d.play || m.tracks.some((t) => t.id === d.play), 'No such track');
+    m.playing = d.play || null;
+    m.startedAt = Date.now();
+  }
+  if ('loop' in d) m.loop = !!d.loop;
+  if ('volume' in d) m.volume = clamp(Number(d.volume) || 0, 0, 1);
+  return m;
+}
+
+// ------------------------------------------------------------------------------- area saves
+/** Roll a save for each token: heroes d20+stat (▲/▼ from the sheet), monsters d20 with [sv] advantage, minions plain. */
+function rollSaves(c, ctx, d) {
+  gm(ctx);
+  const s = scene(c, d.sceneId);
+  const stat = ['STR', 'DEX', 'INT', 'WIL'].includes(d.stat) ? d.stat : 'DEX';
+  const dc = clamp(num(d.dc, 10), 1, 40);
+  const results = [];
+  let secret = false;
+  for (const id of (d.ids || []).slice(0, 60)) {
+    const t = s.tokens[id];
+    if (!t) continue;
+    const a = c.actors[t.actorId];
+    let mod = 0, adv = 0;
+    if (a?.type === 'hero') {
+      mod = num(a.sheet.stats?.[stat]);
+      adv = a.sheet.saves?.[stat] === 'adv' ? 1 : a.sheet.saves?.[stat] === 'dis' ? -1 : 0;
+    } else if (a && !a.stat?.minion) {
+      adv = monsterSaves(a.stat?.saves)[stat];
+    }
+    adv = clamp(adv + num(d.adv?.[id]), -6, 6);
+    const r = rollCheck(mod, { adv, dc });
+    if (t.hidden) secret = true;
+    results.push({ tokenId: id, name: t.name, total: r.total, success: r.success, nat20: r.nat20, nat1: r.nat1, adv, dice: r.dice.filter((x) => !x.drop).map((x) => x.v) });
+  }
+  need(results.length, 'No targets');
+  postChat(c, ctx, { type: 'saves', label: str(d.label, 80) || 'Area', stat, dc, results: results.map(({ tokenId, ...r }) => r), whisper: secret || d.mode === 'gm' ? 'gm' : null });
+  return results;
 }
 
 // ------------------------------------------------------------------------------- the op table
@@ -658,7 +730,7 @@ const OPS = {
     const type = ['hero', 'npc', 'monster'].includes(d.type) ? d.type : 'hero';
     need(ctx.isGM || type === 'hero', 'GM only');
     const a = { id: uid(8), type, name: str(d.name, 60) || (type === 'hero' ? 'New Hero' : 'New Creature'), img: '', owner: ctx.isGM ? (d.owner || null) : ctx.playerId, conditions: [] };
-    if (type === 'hero') a.sheet = { ...newHeroSheet(), ...(d.sheet || {}) };
+    if (type === 'hero') a.sheet = sanitizeSheet({ ...newHeroSheet(), ...(d.sheet && typeof d.sheet === 'object' ? d.sheet : {}) });
     else a.stat = { level: '1', size: 'medium', hp: '21', armor: '', speed: '', saves: '', minion: false, abilities: [], notes: '', ...(d.stat || {}) };
     if (type !== 'hero') { a.custom = true; a.owner = null; }
     c.actors[a.id] = a;
@@ -781,13 +853,55 @@ const OPS = {
       if (!r.miss) r.total = Math.max(0, r.total + add);
     }
     const mode = ['public', 'gm', 'blind'].includes(d.mode) ? d.mode : 'public';
-    return postChat(c, ctx, {
+    const msg = postChat(c, ctx, {
       type: 'roll', label: str(d.label, 120), roll: r, actorName: actor?.name || str(d.who, 60) || '',
       whisper: mode === 'public' ? null : 'gm', blind: mode === 'blind', armor: str(d.armor, 4),
       sneak: actor?.type === 'hero' && r.crit ? resList(actor).find((x) => x.id === 'sneak')?.formula : undefined,
       actorId: actor?.type === 'hero' ? actor.id : undefined,
-    }).id;
+    });
+    return d.wantTotal ? { id: msg.id, total: r.miss ? 0 : r.total, crit: !!r.crit } : msg.id;
   },
+  'saves.roll': (c, d, ctx) => rollSaves(c, ctx, d),
+  // ---- drawings & notes on the map: anyone can draw; the GM's can be hidden from players
+  'draw.add': (c, d, ctx) => {
+    const s = scene(c, d.sceneId);
+    need(ctx.isGM || c.players[ctx.playerId], 'Join the table first');
+    s.drawings = s.drawings || [];
+    need(s.drawings.length < 400, 'The map is full of drawings: erase some first');
+    const pts = (Array.isArray(d.pts) ? d.pts : []).slice(0, 1600).map((v) => Math.round(clamp(num(v), -5, 1000) * 20) / 20);
+    need(pts.length >= 2 && pts.length % 2 === 0, 'Empty drawing');
+    const text = str(d.text, 200).trim();
+    const dr = {
+      id: uid(8), by: ctx.isGM ? 'gm' : ctx.playerId, color: /^#[0-9a-f]{6}$/i.test(d.color) ? d.color : '#e8c26a',
+      w: clamp(num(d.w, 3), 1, 12), pts, hidden: ctx.isGM ? !!d.hidden : false,
+    };
+    if (text) { dr.text = text; dr.pts = pts.slice(0, 2); }
+    s.drawings.push(dr);
+    s.rev++;
+    return dr.id;
+  },
+  'draw.remove': (c, d, ctx) => {
+    const s = scene(c, d.sceneId);
+    const ids = new Set((d.ids || []).slice(0, 400));
+    const before = (s.drawings || []).length;
+    s.drawings = (s.drawings || []).filter((x) => !ids.has(x.id) || !(ctx.isGM || x.by === ctx.playerId));
+    if (s.drawings.length !== before) s.rev++;
+  },
+  'draw.update': (c, d, ctx) => {
+    gm(ctx);
+    const s = scene(c, d.sceneId);
+    const dr = (s.drawings || []).find((x) => x.id === d.id);
+    need(dr, 'No such drawing');
+    if ('hidden' in d) dr.hidden = !!d.hidden;
+    s.rev++;
+  },
+  'draw.clear': (c, d, ctx) => {
+    gm(ctx);
+    const s = scene(c, d.sceneId);
+    s.drawings = d.which === 'players' ? (s.drawings || []).filter((x) => x.by === 'gm') : [];
+    s.rev++;
+  },
+  'music.set': (c, d, ctx) => { setMusic(c, ctx, d); },
   'spell.cast': (c, d, ctx) => castSpell(c, ctx, d),
   'resource.use': (c, d, ctx) => useResource(c, ctx, d),
   'ability.use': (c, d, ctx) => useAbility(c, ctx, d),
@@ -928,13 +1042,29 @@ function pathClear(s, t, x, y) {
   return true;
 }
 
+const SHEET_KEYS = Object.keys(newHeroSheet()).concat(['customSpells', 'hotbar', 'res']);
+function cleanItem(x) {
+  if (typeof x === 'string') return str(x, 400);
+  if (typeof x === 'number') return num(x);
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const o = {};
+  for (const [k, v] of Object.entries(x).slice(0, 24)) {
+    if (k.length > 40) continue;
+    if (typeof v === 'string') o[k] = str(v, 4000);
+    else if (typeof v === 'number' || typeof v === 'boolean') o[k] = v;
+    else if (v && typeof v === 'object' && JSON.stringify(v).length < 600) o[k] = v; // small nested bits, e.g. a spell shape
+  }
+  return o;
+}
 function sanitizeSheet(sh) {
-  const out = { ...sh };
+  const out = Object.fromEntries(Object.entries(sh || {}).filter(([k]) => SHEET_KEYS.includes(k)));
   out.stats = Object.fromEntries(['STR', 'DEX', 'INT', 'WIL'].map((k) => [k, clamp(num(sh.stats?.[k]), -5, 10)]));
   for (const k of ['level', 'hp', 'maxHp', 'tempHp', 'wounds', 'maxWounds', 'hitDice', 'maxHitDice', 'mana', 'maxMana', 'defense', 'speed', 'gold']) out[k] = num(sh[k]);
   for (const k of ['class', 'subclass', 'ancestry', 'background', 'hitDie', 'armor', 'size', 'languages', 'notes', 'initiativeBonus']) out[k] = str(sh[k], k === 'notes' ? 20000 : 200);
   out.keyStats = (sh.keyStats || []).filter((k) => ['STR', 'DEX', 'INT', 'WIL'].includes(k)).slice(0, 2);
-  for (const k of ['attacks', 'inventory', 'abilities', 'spells', 'schools']) out[k] = Array.isArray(sh[k]) ? sh[k].slice(0, 200) : [];
+  for (const k of ['attacks', 'inventory', 'abilities', 'spells', 'schools', 'customSpells']) out[k] = Array.isArray(sh[k]) ? sh[k].slice(0, 200).map(cleanItem).filter((x) => x != null) : [];
+  out.saves = Object.fromEntries(['STR', 'DEX', 'INT', 'WIL'].map((k) => [k, ['adv', 'dis'].includes(sh.saves?.[k]) ? sh.saves[k] : '']));
+  out.skills = Object.fromEntries(Object.entries(sh.skills && typeof sh.skills === 'object' ? sh.skills : {}).slice(0, 30).map(([k, v]) => [str(k, 40), clamp(num(v), -10, 20)]));
   out.hotbar = sanitizeHotbar(sh.hotbar);
   out.res = sh.res && typeof sh.res === 'object' && JSON.stringify(sh.res).length < 8000 ? sh.res : {};
   return out;

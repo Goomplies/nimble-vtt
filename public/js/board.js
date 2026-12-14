@@ -1,5 +1,6 @@
 // Battle map canvas: rendering + pointer tools (select/move, measure, paint, walls, fog, place, spell templates).
 import { key } from './los.js';
+import { templateCells, tokensInCells } from './geometry.js';
 import { initials } from './ui.js';
 
 const TILE = {
@@ -8,54 +9,7 @@ const TILE = {
 const DISP = { hero: '#6fb3e0', ally: '#8fd18a', neutral: '#c9c9c9', enemy: '#e0736f' };
 const COND_COLOR = { Dying: '#e0736f', Dead: '#777', Bloodied: '#c0504d', Prone: '#d9a441', Poisoned: '#7fbf4d', Frightened: '#b48ad9', Dazed: '#e6d06a', Slowed: '#6fa8dc', Restrained: '#a67c52', Grappled: '#a67c52', Smoldering: '#ff8a3d', Charged: '#7fd4ff', Blind: '#999', Invisible: '#ddd', Hidden: '#555', Concentrating: '#c99be8', Taunted: '#ff6f91', Incapacitated: '#888' };
 
-// ----------------------------------------------------------------------------- template geometry
-export function templateCells(tpl, scene) {
-  const light = new Set(), hit = new Set();
-  const { ox, oy } = tpl;
-  const cols = scene.cols, rows = scene.rows;
-  const caster = tpl.casterSize || 1;
-  const cx0 = Math.floor(ox - caster / 2), cy0 = Math.floor(oy - caster / 2);
-  const inCaster = (x, y) => x >= cx0 && x < cx0 + caster && y >= cy0 && y < cy0 + caster;
-  const cheb = (x, y) => Math.max(Math.max(cx0 - x, 0, x - (cx0 + caster - 1)), Math.max(cy0 - y, 0, y - (cy0 + caster - 1)));
-  const R = Math.max(tpl.size || 0, tpl.range || 0) + 2;
-  const xa = Math.max(0, Math.floor(ox - R - caster)), xb = Math.min(cols - 1, Math.ceil(ox + R + caster));
-  const ya = Math.max(0, Math.floor(oy - R - caster)), yb = Math.min(rows - 1, Math.ceil(oy + R + caster));
-  const dx = tpl.tx - ox, dy = tpl.ty - oy;
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len, uy = dy / len;
-  for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
-    if (inCaster(x, y)) continue;
-    const vx = x + 0.5 - ox, vy = y + 0.5 - oy;
-    const along = vx * ux + vy * uy, perp = Math.abs(vx * uy - vy * ux);
-    const edge = caster / 2;
-    switch (tpl.type) {
-      case 'burst': if (cheb(x, y) <= tpl.size) hit.add(key(x, y)); break;
-      case 'cone': if (along > edge - 0.2 && along <= edge + tpl.size + 0.01 && perp <= (along - edge) / 2 + 0.5) hit.add(key(x, y)); break;
-      case 'line': if (along > edge - 0.2 && along <= edge + tpl.size + 0.01 && perp <= 0.5) hit.add(key(x, y)); break;
-      case 'range': case 'reach': case 'square':
-        if (cheb(x, y) <= tpl.range) light.add(key(x, y));
-        break;
-      default: break;
-    }
-  }
-  if (tpl.type === 'range' || tpl.type === 'reach') {
-    const tx = Math.floor(tpl.tx), ty = Math.floor(tpl.ty);
-    if (cheb(tx, ty) <= tpl.range && !inCaster(tx, ty)) hit.add(key(tx, ty));
-  }
-  if (tpl.type === 'square') {
-    const n = tpl.size, half = Math.floor(n / 2);
-    const tx = Math.floor(tpl.tx) - half, ty = Math.floor(tpl.ty) - half;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (tx + i >= 0 && ty + j >= 0 && tx + i < cols && ty + j < rows) hit.add(key(tx + i, ty + j));
-  }
-  return { light, hit };
-}
-
-export function tokensInCells(scene, cells) {
-  return Object.values(scene.tokens || {}).filter((t) => {
-    for (let i = 0; i < t.size; i++) for (let j = 0; j < t.size; j++) if (cells.has(key(t.x + i, t.y + j))) return true;
-    return false;
-  });
-}
+export { templateCells, tokensInCells } from './geometry.js';
 
 // ----------------------------------------------------------------------------- board
 export function createBoard(canvas, app) {
@@ -208,6 +162,9 @@ export function createBoard(canvas, app) {
 
     // fog
     drawFog(s, g);
+
+    // drawings & notes (above the fog, like pencil on the map)
+    drawDrawings(s, g);
 
     // overlays: measure ruler, drag ruler, paint preview, wall preview
     if (drag?.kind === 'token' && (drag.dx || drag.dy)) {
@@ -405,6 +362,57 @@ export function createBoard(canvas, app) {
     return { x: Math.round(gx), y: Math.round(gy) };
   }
   function rectOf(d) { return [Math.min(d.sx, d.ex), Math.min(d.sy, d.ey), Math.max(d.sx, d.ex), Math.max(d.sy, d.ey)]; }
+  function drawDrawings(s, g) {
+    const list = [...(s.drawings || [])];
+    if (drag?.kind === 'draw') list.push({ pts: drag.pts, color: app.draw.color, w: app.draw.w, hidden: app.isGM() && !app.draw.show });
+    const gmView = app.isGM() && !app.viewAs;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const d of list) {
+      if (d.hidden && !gmView) continue;
+      ctx.globalAlpha = d.hidden ? 0.55 : 0.95;
+      if (d.hidden) ctx.setLineDash([6 / cam.z, 5 / cam.z]);
+      if (d.text) {
+        const fs = Math.max(10, 0.42 * g);
+        ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 4 / cam.z; ctx.strokeStyle = 'rgba(10,10,12,.85)';
+        ctx.strokeText(d.text, d.pts[0] * g, d.pts[1] * g);
+        ctx.fillStyle = d.color; ctx.fillText(d.text, d.pts[0] * g, d.pts[1] * g);
+        if (d.hidden) { ctx.fillStyle = '#aaa'; ctx.fillText('👁‍🗨', d.pts[0] * g - fs * 1.2, d.pts[1] * g); }
+      } else {
+        ctx.strokeStyle = d.color; ctx.lineWidth = d.w * 1.2 / Math.max(0.6, cam.z) * Math.min(1, cam.z * 1.5);
+        ctx.beginPath();
+        ctx.moveTo(d.pts[0] * g, d.pts[1] * g);
+        for (let i = 2; i < d.pts.length; i += 2) ctx.lineTo(d.pts[i] * g, d.pts[i + 1] * g);
+        if (d.pts.length === 2) ctx.lineTo(d.pts[0] * g + 0.1, d.pts[1] * g);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+  }
+  /** The drawing under a point (grid units), if any; `mineOnly` limits it to what you may erase. */
+  function drawingNear(gx, gy, mineOnly) {
+    const s = S();
+    let best = null, bd = 0.45;
+    for (const d of s.drawings || []) {
+      if (mineOnly && !app.isGM() && d.by !== app.state.you.playerId) continue;
+      if (d.text) {
+        const w = d.text.length * 0.25 + 0.3;
+        if (gx >= d.pts[0] - 0.6 && gx <= d.pts[0] + w && Math.abs(gy - d.pts[1]) < 0.4) return d;
+        continue;
+      }
+      for (let i = 0; i + 1 < d.pts.length; i += 2) {
+        const x1 = d.pts[i], y1 = d.pts[i + 1], x2 = d.pts[i + 2] ?? x1, y2 = d.pts[i + 3] ?? y1;
+        const vx = x2 - x1, vy = y2 - y1, l2 = vx * vx + vy * vy || 1;
+        const t = Math.max(0, Math.min(1, ((gx - x1) * vx + (gy - y1) * vy) / l2));
+        const dist = Math.hypot(gx - (x1 + t * vx), gy - (y1 + t * vy));
+        if (dist < bd) { bd = dist; best = d; }
+      }
+    }
+    return best;
+  }
+
   function wallNear(gx, gy) {
     const s = S();
     let best = null, bd = 0.3;
@@ -536,6 +544,17 @@ export function createBoard(canvas, app) {
         break;
       }
       case 'fog': drag = { kind: 'fog', cells: new Map() }; fogPaint(c.cx, c.cy); break;
+      case 'draw': {
+        const mode = app.draw.mode;
+        if (mode === 'pen') drag = { kind: 'draw', pts: [round2(c.gx), round2(c.gy)] };
+        else if (mode === 'text') app.drawText(c.gx, c.gy);
+        else if (mode === 'erase') { drag = { kind: 'erase' }; eraseAt(c.gx, c.gy); }
+        else if (mode === 'eye') {
+          const d = drawingNear(c.gx, c.gy);
+          if (d) app.send('draw.update', { sceneId: s.id, id: d.id, hidden: !d.hidden }).catch(() => {});
+        }
+        break;
+      }
       default: {
         const t = tokenAt(c.cx, c.cy);
         // doors: click a door tile or door segment
@@ -559,6 +578,15 @@ export function createBoard(canvas, app) {
     dirty = true;
   });
 
+  const round2 = (v) => Math.round(v * 20) / 20;
+  function eraseAt(gx, gy) {
+    const s = S();
+    const d = drawingNear(gx, gy, true);
+    if (!d || d.erasing) return;
+    d.erasing = true;
+    app.send('draw.remove', { sceneId: s.id, ids: [d.id] }).catch(() => {});
+    s.drawings = s.drawings.filter((x) => x !== d);
+  }
   function fogPaint(cx, cy) {
     const r = app.fogBrush.size - 1;
     for (let x = cx - r; x <= cx + r; x++) for (let y = cy - r; y <= cy + r; y++) drag.cells.set(key(x, y), [x, y]);
@@ -586,6 +614,12 @@ export function createBoard(canvas, app) {
       case 'rect': drag.ex = c.cx; drag.ey = c.cy; dirty = true; break;
       case 'paint': if (moved) { paintCell(c.cx, c.cy, drag.brush === 'erase' ? null : drag.brush); dirty = true; } break;
       case 'fog': if (moved) { fogPaint(c.cx, c.cy); dirty = true; } break;
+      case 'draw': {
+        const lx = drag.pts[drag.pts.length - 2], ly = drag.pts[drag.pts.length - 1];
+        if (Math.hypot(c.gx - lx, c.gy - ly) > 0.12 && drag.pts.length < 1600) { drag.pts.push(round2(c.gx), round2(c.gy)); dirty = true; }
+        break;
+      }
+      case 'erase': eraseAt(c.gx, c.gy); dirty = true; break;
       default: break;
     }
   });
@@ -607,6 +641,11 @@ export function createBoard(canvas, app) {
     if ((d.kind === 'rect' || d.kind === 'paint') && painted?.size) {
       app.send('tiles.paint', { sceneId: s.id, cells: [...painted.values()] });
       painted = null;
+    }
+    if (d.kind === 'draw') {
+      const hidden = app.isGM() && !app.draw.show;
+      app.send('draw.add', { sceneId: s.id, pts: d.pts, color: app.draw.color, w: app.draw.w, hidden }).catch(() => {});
+      s.drawings = [...(s.drawings || []), { id: 'tmp', pts: d.pts, color: app.draw.color, w: app.draw.w, hidden, by: app.isGM() ? 'gm' : app.state.you.playerId }];
     }
     if (d.kind === 'fog' && d.cells.size) app.send('fog.reveal', { sceneId: s.id, cells: [...d.cells.values()], on: app.fogBrush.reveal });
     dirty = true;
@@ -643,6 +682,8 @@ export function createBoard(canvas, app) {
   return {
     invalidate() { dirty = true; },
     fit, centerOn,
+    /** grid point → CSS pixels relative to the canvas */
+    toScreen(gx, gy) { return { x: (gx * G() - cam.x) * cam.z + W / 2, y: (gy * G() - cam.y) * cam.z + H / 2 }; },
     centerOnToken(t) { if (t) { cam.x = (t.x + t.size / 2) * G(); cam.y = (t.y + t.size / 2) * G(); dirty = true; } },
     addPing(p) { pings.push({ ...p, t: performance.now() }); dirty = true; },
     resetWallChain() { wallChain = null; dirty = true; },

@@ -4,6 +4,9 @@ import { CONDITIONS } from './nimble.js';
 import { renderSheet, renderSpells, newHeroWizard } from './sheet.js';
 import { createHotbar } from './hotbar.js';
 import { pickPhoto } from './photo.js';
+import { openAreaResolver } from './area.js';
+import { startTour, tourSeen } from './tour.js';
+import { createMusic } from './music.js';
 import { renderRules, openRule } from './rules.js';
 import { renderScenes, renderBestiary, renderEncounters, renderNotes, statBlock } from './gm.js';
 
@@ -95,8 +98,9 @@ window.addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select')) return;
   if (e.code === 'Space') { app.spaceDown = true; }
   const k = e.key.toLowerCase();
-  const map = { v: 'select', m: 'measure', p: 'paint', w: 'walls', f: 'fog' };
-  if (map[k] && !e.ctrlKey && !e.metaKey && (app.isGM() || ['select', 'measure'].includes(map[k]))) setTool(map[k]);
+  const map = { v: 'select', m: 'measure', p: 'paint', w: 'walls', f: 'fog', d: 'draw' };
+  if (k === 'a' && app.isGM() && !e.ctrlKey && !e.metaKey) { app.areaTool(); return; }
+  if (map[k] && !e.ctrlKey && !e.metaKey && (app.isGM() || ['select', 'measure', 'draw'].includes(map[k]))) setTool(map[k]);
   if (k === 'escape') { cancelTemplate(); app.placing = null; setTool(app.tool); }
   if ((k === 'delete' || k === 'backspace') && app.tool === 'select' && app.isGM() && app.selected.size) {
     sendQuiet('token.delete', { sceneId: app.state.scene.id, ids: [...app.selected] }); app.select([]);
@@ -111,6 +115,7 @@ const TOOLS = [
   ['paint', '▦', 'Dungeon painter (P) — GM'],
   ['walls', '╱', 'Draw walls & doors (W) — GM'],
   ['fog', '◐', 'Fog brush (F) — GM'],
+  ['draw', '✎', 'Draw & write notes on the map (D)'],
 ];
 function renderRail() {
   rail.innerHTML = '';
@@ -118,6 +123,7 @@ function renderRail() {
     if (['paint', 'walls', 'fog'].includes(id) && !app.isGM()) continue;
     rail.append(h('button', { class: `tool ${app.tool === id ? 'on' : ''}`, title, onclick: () => setTool(id) }, icon));
   }
+  if (app.isGM()) rail.append(h('button', { class: 'tool', title: 'Area of effect (A): select the source token, aim, then roll everyone’s saves and apply damage', onclick: () => app.areaTool() }, '✸'));
   rail.append(h('div', { class: 'grow' }));
   rail.append(h('button', { class: 'tool', title: 'Fit map to screen', onclick: () => board.fit() }, '⤢'));
   rail.append(h('button', { class: 'tool', title: 'Ping (or Alt+click on the map)', onclick: () => { const c = board.screenCenterCell(); app.ping(c.gx, c.gy); } }, '◎'));
@@ -127,7 +133,7 @@ function setTool(t) {
   board.resetWallChain();
   renderRail();
   toolOpts.innerHTML = '';
-  toolOpts.hidden = !['paint', 'walls', 'fog'].includes(t);
+  toolOpts.hidden = !['paint', 'walls', 'fog', 'draw'].includes(t);
   if (t === 'paint') {
     const brushes = [['room', 'Room'], ['floor', 'Floor'], ['wall', 'Wall'], ['door', 'Door'], ['difficult', 'Difficult'], ['water', 'Water'], ['pit', 'Pit'], ['erase', 'Erase']];
     toolOpts.append(...brushes.map(([b, l]) => h('button', { class: app.paint.brush === b ? 'on' : '', onclick: () => { app.paint.brush = b; setTool('paint'); } }, l)),
@@ -144,18 +150,45 @@ function setTool(t) {
       ...[1, 2, 3, 5].map((n) => h('button', { class: app.fogBrush.size === n ? 'on' : '', onclick: () => { app.fogBrush.size = n; setTool('fog'); } }, `${2 * n - 1}×${2 * n - 1}`)),
       h('span', { class: 'hint' }, 'Revealed areas stay visible to players regardless of line of sight.'));
   }
+  if (t === 'draw') {
+    const d = app.draw;
+    const modes = [['pen', '✎ Pen'], ['text', 'T Note'], ['erase', '⌫ Erase'], ...(app.isGM() ? [['eye', '👁 Show/hide']] : [])];
+    toolOpts.append(...modes.map(([m, l]) => h('button', { class: d.mode === m ? 'on' : '', onclick: () => { d.mode = m; setTool('draw'); } }, l)),
+      h('span', { class: 'sep' }),
+      ...DRAW_COLORS.map((col) => h('button', { class: `swatch ${d.color === col ? 'on' : ''}`, style: { '--c': col }, title: col, onclick: () => { d.color = col; setTool('draw'); } })),
+      ...[[2, 'thin'], [4, 'thick']].map(([w, l]) => h('button', { class: d.w === w ? 'on' : '', onclick: () => { d.w = w; setTool('draw'); } }, l)),
+      app.isGM() ? h('label', { class: 'chk', title: 'Off: your new drawings are GM-only notes (dashed). Use 👁 to show or hide one later.' },
+        h('input', { type: 'checkbox', checked: d.show, onchange: (e) => { d.show = e.target.checked; } }), 'Players see new drawings') : null,
+      app.isGM() ? h('button', { class: 'danger', onclick: () => { if (confirm('Erase every drawing on this map?')) sendQuiet('draw.clear', { sceneId: app.state.scene.id }); } }, 'Clear all') : null,
+      h('span', { class: 'hint' }, d.mode === 'text' ? 'Click where the note goes.' : d.mode === 'erase' ? (app.isGM() ? 'Drag over drawings to erase.' : 'Drag over your own drawings to erase them.') : d.mode === 'eye' ? 'Click a drawing to show it to players or hide it again.' : 'Drag to draw.'));
+  }
   board.invalidate();
 }
+const DRAW_COLORS = ['#e8c26a', '#e0736f', '#7fcf86', '#6fb3e0', '#f2f2f2'];
+app.draw = { mode: 'pen', color: '#e8c26a', w: 2, show: false };
+app.drawText = (gx, gy) => {
+  const inp = h('input', { maxlength: 200, placeholder: 'e.g. Trap! · Secret door? · Camp' });
+  modal('Note on the map', h('div', { class: 'stack' }, inp,
+    app.isGM() ? h('p', { class: 'muted small' }, app.draw.show ? 'Players will see this note.' : 'Only you will see this note (tick “Players see new drawings” to share).') : null), [
+    { label: 'Cancel', onClick: () => {} },
+    { label: 'Place note', primary: true, onClick: () => {
+      if (!inp.value.trim()) return false;
+      sendQuiet('draw.add', { sceneId: app.state.scene.id, pts: [gx, gy], text: inp.value.trim(), color: app.draw.color, hidden: app.isGM() && !app.draw.show });
+      return undefined;
+    } },
+  ]);
+  setTimeout(() => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.querySelector('.modal-foot button.primary')?.click(); }), 0);
+};
 
 // ------------------------------------------------------------------------------ spell templates
-app.startTemplate = (spell, actor) => {
+app.startTemplate = (spell, actor, opts = {}) => {
   const s = app.state.scene;
-  const tok = Object.values(s.tokens).find((t) => t.actorId === actor.id);
+  const tok = opts.tok || Object.values(s.tokens).find((t) => t.actorId === actor.id);
   if (!tok) { toast('Put your hero on the map first.', 'bad'); return; }
   const shape = spell.shape || { type: 'self' };
   if (shape.type === 'self') { app.castSpell(spell, actor, null); return; }
   app.template = {
-    spell, actor, tok,
+    spell, actor, tok, onConfirm: opts.onConfirm,
     tpl: { type: shape.type, size: shape.size || 0, range: shape.range || 0, ox: tok.x + tok.size / 2, oy: tok.y + tok.size / 2, tx: tok.x + tok.size / 2 + 1, ty: tok.y + tok.size / 2, casterSize: tok.size },
   };
   canvas.classList.add('targeting');
@@ -168,7 +201,30 @@ app.updateTemplate = (gx, gy) => {
   t.tpl.tx = gx; t.tpl.ty = gy;
   updateTemplateBar();
 };
-app.confirmTemplate = () => { const t = app.template; if (!t) return; app.castSpell(t.spell, t.actor, t.tpl); };
+app.confirmTemplate = () => {
+  const t = app.template; if (!t) return;
+  if (t.onConfirm) { const tpl = { ...t.tpl }; cancelTemplate(); t.onConfirm(tpl); return; }
+  app.castSpell(t.spell, t.actor, t.tpl);
+};
+// GM: area of effect from the selected token (monster breath, explosions, traps…), then resolve saves & damage
+app.areaTool = () => {
+  const s = app.state.scene;
+  const tok = s && [...app.selected].map((id) => s.tokens[id]).find(Boolean);
+  if (!tok) { toast('Select the token the area comes from first (e.g. the dragon).', 'bad'); return; }
+  const type = h('select', null, ...[['burst', 'Reach X (all around)'], ['cone', 'Cone X'], ['line', 'Line X'], ['square', 'X×X square within range']].map(([v, l]) => h('option', { value: v, selected: v === (app.lastArea?.type || 'burst') }, l)));
+  const size = h('input', { type: 'number', min: 1, max: 30, value: app.lastArea?.size || 3, style: { width: '64px' } });
+  const range = h('input', { type: 'number', min: 1, max: 60, value: app.lastArea?.range || 8, style: { width: '64px' } });
+  const label = h('input', { value: app.lastArea?.label || `${tok.name}'s attack` });
+  modal('Area of effect', h('div', { class: 'stack' }, field('Name', label), h('div', { class: 'row' }, field('Shape', type), field('X (spaces)', size), field('Range (square)', range)),
+    h('p', { class: 'muted small' }, 'Aim on the map and click. Then everyone inside rolls their save and you apply the damage.')), [
+    { label: 'Cancel', onClick: () => {} },
+    { label: 'Aim', primary: true, onClick: () => {
+      app.lastArea = { type: type.value, size: Number(size.value) || 1, range: Number(range.value) || 1, label: label.value };
+      const spell = { name: label.value || 'Area', shape: { type: type.value, size: Number(size.value) || 1, range: Number(range.value) || 1 } };
+      app.startTemplate(spell, null, { tok, onConfirm: (tpl) => openAreaResolver(app, { label: spell.name, template: tpl, excludeTokenId: tok.id }) });
+    } },
+  ]);
+};
 function cancelTemplate() { app.template = null; canvas.classList.remove('targeting'); templateBar?.remove(); templateBar = null; board.invalidate(); }
 let templateBar = null;
 function showTemplateBar() {
@@ -187,7 +243,7 @@ function updateTemplateBar() {
     h('b', null, `Preview: ${spell.name}`),
     h('span', null, describeShape(spell.shape)),
     h('span', { class: 'muted' }, hit.length ? `Targets: ${hit.map((t) => t.name).join(', ')}` : 'Move the mouse to aim'),
-    h('button', { class: 'primary', onclick: () => app.confirmTemplate() }, 'Cast (click map)'),
+    h('button', { class: 'primary', onclick: () => app.confirmTemplate() }, app.template.onConfirm ? 'Place (click map)' : 'Cast (click map)'),
     h('button', { onclick: cancelTemplate }, 'Cancel (Esc)'));
 }
 export function describeShape(sh = {}) {
@@ -269,7 +325,14 @@ function rollCard(m, compact) {
   const title = m.type === 'spell' ? `${m.actorName} casts ${m.spell.name}${m.upcast ? ` (+${m.upcast})` : ''}` : `${m.actorName ? m.actorName + ': ' : ''}${m.label || (r?.formula ?? 'Roll')}`;
   el.append(h('div', { class: 'roll-title' }, title, m.whisper ? h('span', { class: 'tag' }, m.blind ? 'blind' : 'to GM') : null));
   if (m.type === 'spell') {
-    el.append(h('div', { class: 'muted small' }, `${m.spell.tier ? `Tier ${m.spell.tier}` : 'Cantrip'} ${m.spell.school} · ${m.cost ? `${m.cost} mana` : 'no mana'}${m.dc ? ` · Save DC ${m.dc}` : ''}`));
+    el.append(h('div', { class: 'muted small' }, `${m.spell.tier ? `Tier ${m.spell.tier}` : 'Cantrip'} ${m.spell.school} · ${m.cost ? `${m.cost} mana` : 'no mana'}${m.dc ? ` · Save DC ${m.dc}${m.saveStat ? ` (${m.saveStat})` : ''}` : ''}`));
+    if (app.isGM() && !compact && m.template && ['burst', 'cone', 'line', 'square'].includes(m.template.type)) {
+      const casterTok = Object.values(app.state.scene?.tokens || {}).find((t) => t.actorId === m.actorId);
+      el.append(h('div', { class: 'apply' }, h('button', { class: 'primary', onclick: () => openAreaResolver(app, {
+        label: m.spell.name, template: m.template, amount: m.roll && !m.roll.miss ? m.roll.total : undefined, crit: m.roll?.crit,
+        stat: m.saveStat, dc: m.dc, halfOnSave: m.halfOnSave, excludeTokenId: casterTok?.id,
+      }) }, '✸ Resolve area: saves & damage')));
+    }
   }
   if (r) {
     const dice = h('div', { class: 'dice' });
@@ -316,6 +379,13 @@ function personAvatar(id, name, size = 'sm') {
 function chatMessage(m) {
   const who = h('span', { class: 'who', style: { color: m.from.gm ? '#e8c26a' : (app.state.players.find((p) => p.id === m.from.id)?.color || '#ccc') } }, personAvatar(m.from.id, m.from.name), m.from.name);
   if (m.type === 'roll' || m.type === 'spell') return h('div', { class: 'msg' }, who, rollCard(m));
+  if (m.type === 'saves') {
+    return h('div', { class: 'msg' }, who, h('div', { class: 'roll' },
+      h('div', { class: 'roll-title' }, `${m.label}: ${m.stat} save vs DC ${m.dc}`, m.whisper ? h('span', { class: 'tag' }, 'to GM') : null),
+      h('div', { class: 'save-list' }, ...m.results.map((r) => h('div', { class: `save-row ${r.success ? 'ok' : 'bad'}` },
+        h('span', { class: 'grow' }, r.name), h('span', { class: 'muted small' }, r.dice.length < 2 ? '' : r.dice.join(' / ') + (r.adv ? ` (${r.adv > 0 ? 'adv' : 'dis'}${Math.abs(r.adv) > 1 ? ' ' + Math.abs(r.adv) : ''})` : '')),
+        h('b', null, r.total), h('span', { class: 'badge' }, r.success ? 'saved' : 'failed'))))));
+  }
   if (m.type === 'ability') {
     return h('div', { class: 'msg' }, who, m.whisper ? h('span', { class: 'tag' }, 'to GM') : null,
       h('div', { class: 'ability-card', 'data-label': `${m.actorName}: ${m.name}` }, h('div', { class: 'roll-title' }, `${m.actorName} uses ${m.name}`,
@@ -506,6 +576,8 @@ function damageRow(ids) {
 }
 
 // ------------------------------------------------------------------------------ top bar
+app.music = createMusic(app);
+app.music.onChange(() => renderTop());
 function renderTop() {
   const st = app.state;
   topbar.innerHTML = '';
@@ -513,6 +585,7 @@ function renderTop() {
     h('div', { class: 'tb-title' }, st.name, st.scene ? h('span', { class: 'muted' }, ` · ${st.scene.name}`) : null),
     h('div', { class: 'grow' }),
     st.session?.active ? h('span', { class: 'tag live', title: 'Session running' }, `Session ${st.session.n}`) : null,
+    app.music.button(),
     st.settings.voiceUrl ? h('a', { class: 'btn voice', href: st.settings.voiceUrl, target: '_blank', rel: 'noopener', title: 'Open the voice / video call' }, '🎙 Join voice') : null,
     h('div', { class: 'people' },
       h('span', { class: `person ${st.gmOnline ? 'on' : ''}`, style: { '--c': '#e8c26a' }, title: st.gmOnline ? 'GM online' : 'GM offline' }, personAvatar('gm', 'GM', 'xs'), 'GM'),
@@ -520,7 +593,8 @@ function renderTop() {
     h('button', { class: 'me', title: 'Your name and picture', onclick: profile }, personAvatar(st.you.isGM ? 'gm' : st.you.playerId, st.you.isGM ? 'GM' : (st.players.find((p) => p.id === st.you.playerId)?.name || 'Me'), 'xs'), '▾'),
     app.isGM() ? h('label', { class: 'chk view-as', title: 'See the map exactly as your players do (fog & line of sight)' },
       h('input', { type: 'checkbox', checked: app.viewAs, onchange: (e) => { app.viewAs = e.target.checked; board.invalidate(); } }), 'View as players') : null,
-    app.isGM() ? h('button', { onclick: shareLinks }, 'Invite') : null,
+    app.isGM() ? h('button', { class: 'invite-btn', onclick: shareLinks }, 'Invite') : null,
+    h('button', { class: 'icon tour-btn', title: 'Quick tour of the screen', onclick: () => startTour(app.isGM()) }, '?'),
     h('button', { class: 'icon', title: 'About & license', onclick: about }, 'i'));
 }
 function profile() {
@@ -568,10 +642,12 @@ function onState(st) {
     if (st.you.isGM) loadMonsters();
     fetch(`/api/content/rules?c=${cid}&key=${encodeURIComponent(gmKey)}`).then((r) => r.json()).then((rules) => { app.content.rules = rules; if (app.tab === 'rules') renderPanel(true); });
     if (!st.you.isGM && !Object.values(st.actors).some((a) => a.type === 'hero' && a.owner === st.you.playerId)) app.tab = 'hero';
+    if (!tourSeen()) setTimeout(() => { if (!document.querySelector('.modal-wrap')) startTour(app.isGM()); }, 700);
   }
   if (prevScene !== st.scene?.id) { app.select([]); }
   for (const id of [...app.selected]) if (!st.scene?.tokens[id]) app.selected.delete(id);
   app.revTick++;
+  app.music.update(app.state);
   renderTop(); renderTabs(); renderPanel(); renderInspector(); hotbar.render();
   board.invalidate();
   // show new rolls in the floating feed when the chat tab is not open

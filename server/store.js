@@ -24,8 +24,13 @@ export function loadCampaign(id) {
   return c;
 }
 
+let saveHook = null;
+/** Called after every change (used by the Drive backup). */
+export function onSave(fn) { saveHook = fn; }
+
 export function saveCampaign(c, now = false) {
   cache.set(c.id, c);
+  saveHook?.(c.id);
   clearTimeout(timers.get(c.id));
   const write = () => {
     const file = path.join(CAMPAIGN_DIR, `${c.id}.json`);

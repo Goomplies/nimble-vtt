@@ -3,7 +3,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { loadCampaign, saveCampaign, uid, UPLOAD_DIR, flushAll } from './store.js';
+import { loadCampaign, saveCampaign, uid, UPLOAD_DIR, flushAll, onSave } from './store.js';
+import { scheduleBackup, backupNow, restoreFromDrive, flushBackups, backupStatus } from './backup.js';
 import { applyOp, newCampaign, ensureCombat } from './ops.js';
 import { viewFor } from './visibility.js';
 import { seedDemo } from './demo.js';
@@ -12,7 +13,8 @@ const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '2mb' }));
+const smallJson = express.json({ limit: '2mb' });
+app.use((req, res, next) => (req.path.endsWith('/restore') ? next() : smallJson(req, res, next)));
 
 // ---------------------------------------------------------------- content
 const content = {};
@@ -40,11 +42,13 @@ app.get('/api/content/monsters', (req, res) => {
   res.json(content.monsters);
 });
 
+app.get('/healthz', (req, res) => res.json({ ok: true, backup: backupStatus().enabled }));
+
 // ---------------------------------------------------------------- campaigns
 app.post('/api/campaigns', (req, res) => {
   const name = String(req.body?.name || 'New Campaign').slice(0, 80);
   const c = newCampaign(uid(10), uid(18), name);
-  if (req.body?.demo) seedDemo(c, content);
+  if (req.body?.demo) { seedDemo(c, content); c.demo = true; } // demo tables are not backed up to Drive
   saveCampaign(c, true);
   res.json({ id: c.id, gmKey: c.gmKey });
 });
@@ -66,14 +70,16 @@ function playerOf(req, c) {
   const p = pid && c?.players[pid];
   return p && p.secret && req.get('x-player-secret') === p.secret ? p : null;
 }
-app.post('/api/campaigns/:cid/upload', express.raw({ type: 'image/*', limit: '25mb' }), (req, res) => {
+const AUDIO = { 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'm4a', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/webm': 'webm' };
+app.post('/api/campaigns/:cid/upload', express.raw({ type: (r) => /^(image|audio)\//.test(r.headers['content-type'] || ''), limit: '25mb' }), (req, res) => {
   const c = loadCampaign(req.params.cid);
   if (!c) return res.status(404).json({ error: 'No such campaign' });
   const gm = isGM(req);
   const player = gm ? null : playerOf(req, c);
   if (!gm && !player) return res.status(403).json({ error: 'Join the table first' });
-  const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[req.get('content-type')];
-  if (!ext || !Buffer.isBuffer(req.body)) return res.status(400).json({ error: 'PNG, JPEG, WebP or GIF only' });
+  const type = req.get('content-type');
+  const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[type] || (gm ? AUDIO[type] : null);
+  if (!ext || !Buffer.isBuffer(req.body)) return res.status(400).json({ error: gm ? 'Images (PNG, JPEG, WebP, GIF) or audio (MP3, OGG, M4A, WAV) only' : 'PNG, JPEG, WebP or GIF only' });
   if (player) {
     if (req.body.length > PLAYER_UPLOAD_MAX) return res.status(413).json({ error: 'Photos must be under 2 MB' });
     if ((player.uploads || 0) >= PLAYER_UPLOAD_QUOTA) return res.status(429).json({ error: 'Upload limit reached — ask your GM' });
@@ -84,6 +90,7 @@ app.post('/api/campaigns/:cid/upload', express.raw({ type: 'image/*', limit: '25
   fs.mkdirSync(dir, { recursive: true });
   const file = `${uid(16)}.${ext}`;
   fs.writeFileSync(path.join(dir, file), req.body);
+  if (!c.demo) scheduleBackup(c.id);
   res.json({ url: `/uploads/${c.id}/${file}` });
 });
 
@@ -92,6 +99,29 @@ app.get('/api/campaigns/:cid/export', (req, res) => {
   if (!isGM(req)) return res.status(403).json({ error: 'GM only' });
   res.set('Content-Disposition', `attachment; filename="nimble-${req.params.cid}.json"`);
   res.json(loadCampaign(req.params.cid));
+});
+
+// Restore a downloaded backup (or a daily copy from Drive's History folder) into this table (GM only).
+// The table keeps its own links: id and GM key never come from the file.
+app.post('/api/campaigns/:cid/restore', express.json({ limit: '25mb' }), (req, res) => {
+  if (!isGM(req)) return res.status(403).json({ error: 'GM only' });
+  const cur = loadCampaign(req.params.cid);
+  const d = req.body;
+  if (!d || typeof d !== 'object' || typeof d.actors !== 'object' || typeof d.scenes !== 'object' || !d.gmKey) {
+    return res.status(400).json({ error: 'That is not a Nimble VTT table backup.' });
+  }
+  const c = { ...newCampaign(cur.id, cur.gmKey, cur.name), ...d, id: cur.id, gmKey: cur.gmKey, demo: cur.demo };
+  ensureCombat(c);
+  saveCampaign(c, true);
+  broadcast(c.id);
+  res.json({ ok: true, name: c.name });
+});
+
+// Google Drive backup: status and "back up now" (GM only)
+app.post('/api/campaigns/:cid/backup', async (req, res) => {
+  if (!isGM(req)) return res.status(403).json({ error: 'GM only' });
+  if (!backupStatus().enabled) return res.status(400).json({ error: 'Drive backup is not set up on this server (see README)' });
+  try { await backupNow(req.params.cid); broadcast(req.params.cid); res.json(backupStatus()); } catch (e) { res.status(502).json({ error: e.message }); }
 });
 
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', fallthrough: false }));
@@ -165,6 +195,7 @@ wss.on('connection', (ws) => {
         const result = applyOp(c, msg.op, msg.data || {}, ctx);
         ensureCombat(c);
         saveCampaign(c);
+        if (msg.op === 'session.end') backupNow(c.id).then(() => broadcast(c.id), () => broadcast(c.id));
         broadcast(c.id);
         for (const ev of ctx.events) sendEvent(c.id, ev.msg, ev.to ? (cl) => ev.to(cl) : null);
         if (msg.rid) ws.send(JSON.stringify({ t: 'ack', rid: msg.rid, result }));
@@ -189,7 +220,14 @@ function pickColor(c) {
   return COLORS.find((x) => !used.has(x)) || COLORS[Object.keys(c.players).length % COLORS.length];
 }
 
-process.on('SIGINT', () => { flushAll(); process.exit(0); });
-process.on('SIGTERM', () => { flushAll(); process.exit(0); });
+async function shutdown() {
+  flushAll();
+  await flushBackups(8000).catch(() => {});
+  process.exit(0);
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
 
-server.listen(PORT, () => console.log(`Nimble VTT on http://localhost:${PORT}`));
+await restoreFromDrive();
+onSave((id) => { if (!loadCampaign(id)?.demo) scheduleBackup(id); });
+server.listen(PORT, () => console.log(`Nimble VTT on http://localhost:${PORT}${backupStatus().enabled ? ' (Google Drive backup on)' : ''}`));

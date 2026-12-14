@@ -1,21 +1,11 @@
 // GM-only panels: scenes & maps, bestiary & monster editor, encounter builder, notes.
 import { h, toast, modal, field, linkify, debounce } from './ui.js';
-import { MONSTER_TABLE, DIFFICULTY, levelValue, encounterBudget, encounterRating, SIZES } from './nimble.js';
+import { MONSTER_TABLE, DIFFICULTY, levelValue, encounterBudget, encounterRating, SIZES, monsterSaves } from './nimble.js';
 import { pickPhoto, uploadBlob } from './photo.js';
 
 const q = (op, data, app) => app.send(op, data).catch(() => {});
 
 // ------------------------------------------------------------------------------ stat block
-/** "STR++, WIL–" or "ALL+" → { STR: 2, DEX: 0, INT: 0, WIL: -1 } (advantage dice per save) */
-export function monsterSaves(text) {
-  const out = { STR: 0, DEX: 0, INT: 0, WIL: 0 };
-  for (const m of String(text || '').matchAll(/\b(STR|DEX|INT|WIL|ALL)\s*([+]+|[–-]+)/g)) {
-    const n = m[2][0] === '+' ? m[2].length : -m[2].length;
-    for (const k of m[1] === 'ALL' ? Object.keys(out) : [m[1]]) out[k] = n;
-  }
-  return out;
-}
-
 export function statBlock(app, m, name, opts = {}) {
   const box = h('div', { class: `statblock ${opts.compact ? 'compact' : ''}`, 'data-minion': m.minion ? '1' : null });
   const moves = [m.speed && `Speed ${m.speed}`, m.fly && `Fly ${m.fly}`, m.swim && `Swim ${m.swim}`, m.climb && `Climb ${m.climb}`, m.burrow && `Burrow ${m.burrow}`].filter(Boolean).join(' · ');
@@ -346,11 +336,49 @@ export function renderSession(app, el) {
       h('button', { class: 'primary big', onclick: () => app.send('session.start', { sceneId: sceneSel.value, recap: recap.value, resetFog: resetFog.checked })
         .then((r) => { toast(`Session ${r.n} started${r.placed ? ` · placed ${r.placed} hero${r.placed > 1 ? 'es' : ''}` : ''}`); app.setTab('chat'); }).catch(() => {}) }, st.session?.active ? 'Restart session' : '▶ Start session'),
       st.session?.active ? h('button', { onclick: () => app.send('session.end', {}).then(() => toast('Session ended — a summary is in the chat')).catch(() => {}) }, 'End session') : null,
-      h('a', { class: 'link small', href: `/api/campaigns/${app.cid}/export?key=${encodeURIComponent(app.gmKey)}` }, 'Download backup')));
+      h('a', { class: 'link small', href: `/api/campaigns/${app.cid}/export?key=${encodeURIComponent(app.gmKey)}` }, 'Download backup'),
+      h('button', { class: 'link small', onclick: () => restoreFile(app) }, 'Restore from file…')),
+    driveBackup(app));
+}
+
+function restoreFile(app) {
+  const inp = h('input', { type: 'file', accept: '.json,application/json' });
+  inp.onchange = async () => {
+    const f = inp.files[0];
+    if (!f) return;
+    if (!confirm(`Replace everything in this table with “${f.name}”? Heroes, maps, monsters and notes go back to how they were in that file. Your GM and player links stay the same.`)) return;
+    try {
+      const r = await fetch(`/api/campaigns/${app.cid}/restore`, { method: 'POST', headers: { 'x-gm-key': app.gmKey, 'content-type': 'application/json' }, body: await f.text() });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+      toast('Table restored from the file');
+    } catch (e) { toast(`Restore failed: ${e.message}`, 'error'); }
+  };
+  inp.click();
+}
+
+const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+function driveBackup(app) {
+  const b = app.state.backup;
+  if (!b?.enabled) return h('p', { class: 'small muted backup-line' }, '☁ Google Drive backup is off. To make it automatic, see “Drive backup” in the README.');
+  const bad = b.lastError && b.lastErrorAt >= b.lastOk;
+  const btn = h('button', { class: 'link small', onclick: async () => {
+    btn.disabled = true; btn.textContent = 'Backing up…';
+    try {
+      const r = await fetch(`/api/campaigns/${app.cid}/backup`, { method: 'POST', headers: { 'x-gm-key': app.gmKey } });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'failed');
+      toast('Saved to Google Drive');
+    } catch (e) { toast(`Backup failed: ${e.message}`, 'error'); }
+    btn.disabled = false; btn.textContent = 'Back up now';
+  } }, 'Back up now');
+  return h('p', { class: `small backup-line ${bad ? 'bad' : 'muted'}` },
+    bad ? `☁ Drive backup problem: ${b.lastError} ` : `☁ Saved to Google Drive automatically${b.lastOk ? ` · last ${ago(b.lastOk)}` : ''}. `, btn);
 }
 
 export function renderNotes(app, el) {
   renderSession(app, el);
+  el.append(app.music.gmPanel());
   const ta = h('textarea', { class: 'notes', rows: 24, value: app.state.notes || '', placeholder: 'Campaign notes, NPC names, plot threads… (only the GM sees this)' });
   const save = debounce(() => q('notes.update', { text: ta.value }, app), 600);
   ta.addEventListener('input', save);

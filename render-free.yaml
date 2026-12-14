@@ -1,0 +1,16 @@
+# Render's free plan: no disk, so the server's files are wiped whenever it restarts or falls asleep.
+# The Google Drive backup (README → Drive backup) brings every table back automatically on start-up.
+# In Render: New → Blueprint → this repository → set "Blueprint Path" to render-free.yaml.
+services:
+  - type: web
+    name: nimble-vtt
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: BACKUP_URL      # the Apps Script web app link (ends in /exec)
+        sync: false
+      - key: BACKUP_TOKEN    # the same secret as TOKEN in the script
+        sync: false

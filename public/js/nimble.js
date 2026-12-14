@@ -267,3 +267,13 @@ export function newHeroSheet() {
     inventory: [], abilities: [], spells: [], schools: [], notes: '',
   };
 }
+
+/** "STR++, WIL–" or "ALL+" → { STR: 2, DEX: 0, INT: 0, WIL: -1 } (advantage dice per save) */
+export function monsterSaves(text) {
+  const out = { STR: 0, DEX: 0, INT: 0, WIL: 0 };
+  for (const m of String(text || '').matchAll(/\b(STR|DEX|INT|WIL|ALL)\s*([+]+|[–-]+)/g)) {
+    const n = m[2][0] === '+' ? m[2].length : -m[2].length;
+    for (const k of m[1] === 'ALL' ? Object.keys(out) : [m[1]]) out[k] = n;
+  }
+  return out;
+}

@@ -4,6 +4,7 @@
 //  - monster HP as a coarse state (healthy / bloodied / down), never numbers,
 //  - public chat plus their own whispers.
 import { visibleFromMany, key } from '../public/js/los.js';
+import { backupStatus } from './backup.js';
 
 const visCache = new Map(); // `${campaign}:${scene}` -> { rev, vis:Set }
 
@@ -60,7 +61,7 @@ function playerBg(s, known) {
 export function viewFor(c, client, online, content) {
   const s = c.scenes[c.activeSceneId];
   const base = {
-    id: c.id, name: c.name, activeSceneId: c.activeSceneId, settings: c.settings, session: c.session || null,
+    id: c.id, name: c.name, activeSceneId: c.activeSceneId, settings: c.settings, session: c.session || null, music: c.music || null, serverTime: Date.now(),
     players: Object.values(c.players).map(({ secret, uploads, ...p }) => ({ ...p, online: online.includes(p.id) })),
     gmOnline: online.includes('gm'), you: { isGM: client.isGM, playerId: client.playerId },
   };
@@ -70,7 +71,7 @@ export function viewFor(c, client, online, content) {
     return {
       ...base, gm: true, scenes: Object.values(c.scenes).map((x) => ({ id: x.id, name: x.name })),
       scene: s, actors: c.actors, combat: c.combat, chat: c.chat, encounters: c.encounters, bestiary: c.bestiary, notes: c.notes,
-      recap: c.recap || '', gmHotbar: c.gmHotbar || [],
+      recap: c.recap || '', gmHotbar: c.gmHotbar || [], backup: backupStatus(),
       vision: s && s.fog === 'los' ? [...partyVision(c, s)] : null,
     };
   }
@@ -117,6 +118,7 @@ export function viewFor(c, client, online, content) {
     scene = {
       id: s.id, name: s.name, cols: s.cols, rows: s.rows, gridPx: s.gridPx, bg: playerBg(s, known), fog: s.fog, tiles, walls, tokens,
       vision: seeNow ? [...seeNow] : null, explored: known ? [...known] : null,
+      drawings: (s.drawings || []).filter((d) => !d.hidden),
     };
   }
 
