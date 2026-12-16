@@ -445,3 +445,7 @@ button.pin:hover { opacity: 1; color: var(--accent); }
 .tour-card { position: fixed; background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: left .25s ease, top .25s ease; }
 .tour-card h3 { margin: 2px 0 6px; color: var(--accent); }
 .tour-card p { margin: 0 0 12px; line-height: 1.45; }
+.join-code { font: 700 26px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .12em; color: var(--accent); padding: 4px 10px; border: 1px dashed var(--line); border-radius: 8px; }
+.join-box #jcode { font-family: ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.join-box { border-top: 1px solid var(--line); padding-top: 12px; }
+button.nowrap { white-space: nowrap; }

@@ -18,8 +18,13 @@
       <button class="big" type="button" id="demo">Try the demo table</button>
     </div>
   </form>
+  <form id="join" class="stack join-box">
+    <label class="field"><span>Player? Join with the code from your GM</span>
+      <div class="row"><input id="jcode" placeholder="KQ7-4PX" autocomplete="off" spellcheck="false" maxlength="12"><button class="primary" type="submit">Join</button></div></label>
+    <p id="jerr" class="bad small" hidden></p>
+  </form>
   <div id="recent"></div>
-  <p class="muted small">Players: open the link your GM shares with you.</p>
+  <p class="muted small">Players can also open the link your GM shares, or use the <a href="https://github.com/Goomplies/nimble-vtt/releases/latest" target="_blank" rel="noopener">Nimble VTT app for Windows</a>.</p>
   <p class="license small">Nimble VTT is an independent product published under the Nimble 3rd Party Creator License. Nimble TTRPG © Nimble Co. This app is free to use for anyone who already owns the content, is trying the system out, or cannot afford to buy it right now. If you enjoy Nimble and are able, please support the game by purchasing the official content at <a href="https://nimbleRPG.com" target="_blank" rel="noopener">nimbleRPG.com</a>.</p>
 </main>
 <script type="module">
@@ -32,6 +37,17 @@ const go = async (body) => {
   location.href = `/c/${j.id}?gm=${j.gmKey}`;
 };
 document.getElementById('create').onsubmit = (e) => { e.preventDefault(); go({ name: document.getElementById('cname').value.trim() || 'New Campaign' }); };
+document.getElementById('join').onsubmit = async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('jerr');
+  err.hidden = true;
+  const code = document.getElementById('jcode').value.replace(/[^a-z0-9]/gi, '');
+  if (!code) return;
+  const r = await fetch(`/api/join/${encodeURIComponent(code)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { err.textContent = j.error || 'Could not join.'; err.hidden = false; return; }
+  location.href = `/c/${j.cid}`;
+};
 document.getElementById('demo').onclick = () => go({ demo: true, name: 'Demo: Goblins of the Crag' });
 const recent = JSON.parse(localStorage.getItem('nimble:recent') || '[]');
 if (recent.length) {

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Nimble VTT</title>
+<link rel="stylesheet" href="start.css">
+</head>
+<body>
+<main class="card">
+  <h1><img src="build/icon.png" alt="" class="logo"><span><b>Nimble</b> VTT</span></h1>
+  <p id="banner" class="banner" hidden></p>
+
+  <section>
+    <h2>Join a table</h2>
+    <form id="join" class="row">
+      <input id="code" placeholder="Code from your GM (KQ7-4PX) or the invite link" autocomplete="off" spellcheck="false" autofocus>
+      <button class="primary" type="submit">Join</button>
+    </form>
+    <p class="muted small">Your GM finds the code under <b>Invite</b>. A full link works too, including a GM link.</p>
+  </section>
+
+  <section id="recentBox" hidden>
+    <h2>Your tables</h2>
+    <div id="recent" class="recent"></div>
+  </section>
+
+  <section>
+    <details id="gmBox">
+      <summary>Run a game (GM)</summary>
+      <form id="create" class="row">
+        <input id="cname" placeholder="Campaign name" maxlength="80">
+        <button type="submit">Create a table</button>
+      </form>
+      <p class="muted small">The new table lives on the server below. The app remembers your GM access on this computer; use <b>Invite</b> inside the table to save your GM link somewhere safe.</p>
+    </details>
+  </section>
+
+  <section>
+    <details id="serverBox">
+      <summary>Server: <span id="serverName">not set</span></summary>
+      <form id="server" class="row">
+        <input id="serverInput" placeholder="https://your-nimble-site.onrender.com" spellcheck="false">
+        <button type="submit">Save</button>
+      </form>
+      <p class="muted small">The address of the Nimble VTT site your group plays on. Pasting an invite link sets it for you.</p>
+    </details>
+  </section>
+
+  <p id="status" class="status" hidden></p>
+
+  <p class="license small">Nimble VTT is an independent product published under the Nimble 3rd Party Creator License. Nimble TTRPG © Nimble Co. If you enjoy Nimble and are able, please support the game by buying the official content at nimbleRPG.com. <span id="ver"></span></p>
+</main>
+<script src="start.js"></script>
+</body>
+</html>

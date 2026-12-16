@@ -13,7 +13,7 @@ A minimalist virtual tabletop for the **Nimble RPG (3.0 rules)**. The GM creates
    [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
 
 4. **Open your new site** (Render shows a link like `https://nimble-vtt-xxxx.onrender.com`) and click **Create a table**. The address you land on is your **GM link**. Bookmark it and keep it private.
-5. **Click Invite** in the top bar and send the **player link** to your group. Players type a name, pick their hero, and play. No accounts and no installs. Phones and tablets work too.
+5. **Click Invite** in the top bar and press **Copy an invite message**. It holds the player link and a short **join code** (like `KQ7-4PX`). Players open the link, or type the code in the [Windows app](#the-windows-app) or on your site's start page. They pick a name and a hero and play. No accounts. Phones and tablets work too.
 
 **About cost.** `render.yaml` asks for Render's paid *Starter* plan because it includes a small disk that keeps your campaigns safe. On the *Free* plan the app works the same, but it falls asleep when nobody uses it, and **the server's files are wiped** when it wakes up. Turn on the **Drive backup** below and the free plan is safe: every table is copied to your Google Drive as you play and brought back automatically on start-up. Use *New → Blueprint* with **Blueprint Path** `render-free.yaml` for the free setup.
 
@@ -50,6 +50,19 @@ Click **Try the demo table** for a ready-made goblin dungeon with two heroes, or
 - **Player link**: `/c/<id>`. Share it with your group (use **Invite** in the top bar).
 
 Campaigns are saved as JSON in `data/` (or wherever `$DATA_DIR` points). Use **Invite → Download backup** for a copy.
+
+## The Windows app
+
+Players and GMs who prefer an app to a browser tab can install **Nimble VTT for Windows** from the [Releases page](https://github.com/Goomplies/nimble-vtt/releases/latest) (`Nimble-VTT-Setup-….exe`).
+
+- **Joining**: type the code from your GM and press **Join**. The very first time, paste your GM's invite link instead, so the app learns which site your group uses; after that the code is enough. Your tables are listed on the start screen for next time.
+- **GMs**: "Run a game" creates a new table on the site. The app remembers your GM access on that computer. **Table → Start screen** (Ctrl+H) switches tables.
+- **Windows warning**: the app is not code-signed (that costs money every year), so the first time Windows may say *"Windows protected your PC"*. Click **More info → Run anyway**.
+- The app is a window onto your site, so it is always the same version as the site and needs the site to be online.
+
+**Pointing the app at your site (once, after you deploy)**: on GitHub open **Settings → Secrets and variables → Actions → Variables**, add `NIMBLE_SERVER` = your site address (e.g. `https://nimble-vtt-xxxx.onrender.com`), then go to **Actions → desktop app → Run workflow**. The new download then connects to your site without asking. To make a new version, change `version` in `desktop/package.json` and push a tag such as `v0.3.0`.
+
+To run the app from the code: `cd desktop && npm install && npm start`.
 
 ## Drive backup (recommended)
 
@@ -97,6 +110,7 @@ npm run extract
 | Alt+click (long-press on touch) | Ping |
 | `1`–`0` | Use hotbar slot (☆ on the sheet pins things there) |
 | Session tab → **Start session** | Places heroes, posts the recap |
+| Invite → **join code** | Short code for the app / start page; **New code** retires the old one |
 | `Del` | Delete selected tokens |
 | Notes tab → **Music** | Ambience sliders and your own tracks for everyone |
 | Hero tab → **⤓ Export / ⤒ Import** | Save a hero to a file, or bring one in |

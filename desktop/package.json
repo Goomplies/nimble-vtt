@@ -1,0 +1,35 @@
+{
+  "name": "nimble-vtt-desktop",
+  "productName": "Nimble VTT",
+  "version": "0.2.0",
+  "description": "Desktop app for Nimble VTT: join your group's table with a code",
+  "main": "main.js",
+  "private": true,
+  "license": "ISC",
+  "author": "Nimble VTT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.nimblevtt.app",
+    "productName": "Nimble VTT",
+    "files": ["main.js", "preload.js", "start.html", "start.js", "start.css", "config.json", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "protocols": [{ "name": "Nimble VTT table link", "schemes": ["nimble-vtt"] }],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nimble VTT",
+      "artifactName": "Nimble-VTT-Setup-${version}.${ext}"
+    }
+  }
+}

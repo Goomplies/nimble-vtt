@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
-import { loadCampaign, saveCampaign, uid, UPLOAD_DIR, flushAll, onSave } from './store.js';
+import { loadCampaign, saveCampaign, uid, UPLOAD_DIR, flushAll, onSave, findByCode, normCode } from './store.js';
 import { scheduleBackup, backupNow, restoreFromDrive, flushBackups, backupStatus } from './backup.js';
 import { applyOp, newCampaign, ensureCombat } from './ops.js';
 import { viewFor } from './visibility.js';
@@ -13,6 +13,7 @@ const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // behind Render's / Fly's proxy: req.ip is the visitor, for the join-code rate limit
 const smallJson = express.json({ limit: '2mb' });
 app.use((req, res, next) => (req.path.endsWith('/restore') ? next() : smallJson(req, res, next)));
 
@@ -51,6 +52,23 @@ app.post('/api/campaigns', (req, res) => {
   if (req.body?.demo) { seedDemo(c, content); c.demo = true; } // demo tables are not backed up to Drive
   saveCampaign(c, true);
   res.json({ id: c.id, gmKey: c.gmKey });
+});
+
+// Join with a short code (from the desktop app or the start page). Rate-limited so codes can't be guessed.
+const joinTries = new Map(); // ip -> { n, since }
+app.get('/api/join/:code', (req, res) => {
+  const ip = req.ip || 'x';
+  const now = Date.now();
+  const t = joinTries.get(ip);
+  const cur = t && now - t.since < 60_000 ? t : { n: 0, since: now };
+  cur.n++;
+  joinTries.set(ip, cur);
+  if (joinTries.size > 5000) for (const [k, v] of joinTries) if (now - v.since > 60_000) joinTries.delete(k);
+  if (cur.n > 20) return res.status(429).json({ error: 'Too many tries. Wait a minute and check the code with your GM.' });
+  const code = normCode(req.params.code);
+  const c = code.length === 6 ? findByCode(code) : null;
+  if (!c) return res.status(404).json({ error: 'No table with that code. Check it with your GM (it looks like KQ7-4PX).' });
+  res.json({ cid: c.id, name: c.name });
 });
 
 app.get('/api/campaigns/:cid/info', (req, res) => {
@@ -110,7 +128,7 @@ app.post('/api/campaigns/:cid/restore', express.json({ limit: '25mb' }), (req, r
   if (!d || typeof d !== 'object' || typeof d.actors !== 'object' || typeof d.scenes !== 'object' || !d.gmKey) {
     return res.status(400).json({ error: 'That is not a Nimble VTT table backup.' });
   }
-  const c = { ...newCampaign(cur.id, cur.gmKey, cur.name), ...d, id: cur.id, gmKey: cur.gmKey, demo: cur.demo };
+  const c = { ...newCampaign(cur.id, cur.gmKey, cur.name), ...d, id: cur.id, gmKey: cur.gmKey, demo: cur.demo, joinCode: cur.joinCode };
   ensureCombat(c);
   saveCampaign(c, true);
   broadcast(c.id);
@@ -195,7 +213,7 @@ wss.on('connection', (ws) => {
         const result = applyOp(c, msg.op, msg.data || {}, ctx);
         ensureCombat(c);
         saveCampaign(c);
-        if (msg.op === 'session.end') backupNow(c.id).then(() => broadcast(c.id), () => broadcast(c.id));
+        if (msg.op === 'session.end' && !c.demo) backupNow(c.id).then(() => broadcast(c.id), () => broadcast(c.id));
         broadcast(c.id);
         for (const ev of ctx.events) sendEvent(c.id, ev.msg, ev.to ? (cl) => ev.to(cl) : null);
         if (msg.rid) ws.send(JSON.stringify({ t: 'ack', rid: msg.rid, result }));

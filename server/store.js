@@ -28,8 +28,48 @@ let saveHook = null;
 /** Called after every change (used by the Drive backup). */
 export function onSave(fn) { saveHook = fn; }
 
+// ------------------------------------------------------------ join codes (e.g. KQ7-4PX)
+// Six characters without look-alikes (no 0/O, 1/I/L), so they are easy to read out loud.
+const CODE_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const codes = new Map(); // code -> campaign id
+const codeOf = new Map(); // campaign id -> code
+let indexed = false;
+export const normCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const prettyCode = (s) => (s ? `${s.slice(0, 3)}-${s.slice(3)}` : '');
+export function newJoinCode() {
+  ensureCodeIndex();
+  for (;;) {
+    const bytes = crypto.randomBytes(6);
+    const code = [...bytes].map((b) => CODE_ABC[b % CODE_ABC.length]).join('');
+    if (!codes.has(code)) return code;
+  }
+}
+function indexCode(c) {
+  const old = codeOf.get(c.id);
+  if (old === c.joinCode) return;
+  if (old) codes.delete(old);
+  if (c.joinCode) { codes.set(c.joinCode, c.id); codeOf.set(c.id, c.joinCode); }
+}
+function ensureCodeIndex() {
+  if (indexed) return;
+  indexed = true;
+  for (const id of listCampaignIds()) {
+    const c = loadCampaign(id);
+    if (!c) continue;
+    if (!c.joinCode || codes.has(c.joinCode)) { c.joinCode = newJoinCode(); saveCampaign(c, true); } // older tables get one
+    else indexCode(c);
+  }
+}
+/** Which table a join code belongs to (null if none). */
+export function findByCode(code) {
+  ensureCodeIndex();
+  const id = codes.get(normCode(code));
+  return id ? loadCampaign(id) : null;
+}
+
 export function saveCampaign(c, now = false) {
   cache.set(c.id, c);
+  if (indexed) indexCode(c);
   saveHook?.(c.id);
   clearTimeout(timers.get(c.id));
   const write = () => {

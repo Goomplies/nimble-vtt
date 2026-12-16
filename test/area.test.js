@@ -45,3 +45,14 @@ test('saves.roll is GM only', () => {
   const c = newCampaign('t', 'k', 'T');
   assert.throws(() => applyOp(c, 'saves.roll', { ids: [], stat: 'DEX', dc: 10 }, { isGM: false, playerId: 'p', content: GM.content, events: [] }));
 });
+
+test('hero sheet keeps shield, Defense bonus and spell tier', () => {
+  const c = newCampaign('t2', 'k', 'T');
+  const id = applyOp(c, 'actor.create', { type: 'hero', name: 'Bo', sheet: { shield: 'Medium shield', defenseBonus: 1, spellTier: 2, junk: 'x' } }, GM);
+  applyOp(c, 'actor.update', { id, patch: { sheet: { spellTier: 3 } } }, GM);
+  const sh = c.actors[id].sheet;
+  assert.equal(sh.shield, 'Medium shield');
+  assert.equal(sh.defenseBonus, 1);
+  assert.equal(sh.spellTier, 3);
+  assert.equal(sh.junk, undefined);
+});

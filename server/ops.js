@@ -1,6 +1,6 @@
 // All state changes go through applyOp(campaign, op, data, ctx). Permissions are checked here:
 // the GM can do anything; players can only touch their own heroes/tokens and public actions.
-import { uid } from './store.js';
+import { uid, newJoinCode } from './store.js';
 import {
   rollAttack, rollCheck, rollPlain, rollInitiative, resolveFormula, heroDerived, newHeroSheet,
   applyArmor, SIZES, levelValue, monsterSaves,
@@ -12,7 +12,7 @@ const MAX_CHAT = 300;
 
 export function newCampaign(id, gmKey, name) {
   const c = {
-    id, gmKey, name, created: Date.now(), v: 1,
+    id, gmKey, name, created: Date.now(), v: 1, joinCode: newJoinCode(),
     players: {}, actors: {}, scenes: {}, activeSceneId: null,
     combat: { active: false, round: 0, turn: 0, entries: [] },
     chat: [], encounters: [], bestiary: [], notes: '',
@@ -553,6 +553,8 @@ const OPS = {
     }
     if ('gmAvatar' in d) c.settings.gmAvatar = imgUrl(c, ctx, d.gmAvatar);
   },
+  /** A fresh join code (the old one stops working), e.g. if it was shared too widely. */
+  'settings.joinCode': (c, d, ctx) => { gm(ctx); c.joinCode = newJoinCode(); return c.joinCode; },
   'player.rename': (c, d, ctx) => { need(ctx.playerId); c.players[ctx.playerId].name = str(d.name, 40) || 'Player'; },
   'player.update': (c, d, ctx) => {
     if (ctx.isGM && !d.playerId) { if ('avatar' in d) c.settings.gmAvatar = imgUrl(c, ctx, d.avatar); return; }
@@ -1042,7 +1044,7 @@ function pathClear(s, t, x, y) {
   return true;
 }
 
-const SHEET_KEYS = Object.keys(newHeroSheet()).concat(['customSpells', 'hotbar', 'res']);
+const SHEET_KEYS = Object.keys(newHeroSheet()).concat(['customSpells', 'hotbar', 'res', 'shield', 'defenseBonus', 'spellTier']);
 function cleanItem(x) {
   if (typeof x === 'string') return str(x, 400);
   if (typeof x === 'number') return num(x);
@@ -1061,6 +1063,9 @@ function sanitizeSheet(sh) {
   out.stats = Object.fromEntries(['STR', 'DEX', 'INT', 'WIL'].map((k) => [k, clamp(num(sh.stats?.[k]), -5, 10)]));
   for (const k of ['level', 'hp', 'maxHp', 'tempHp', 'wounds', 'maxWounds', 'hitDice', 'maxHitDice', 'mana', 'maxMana', 'defense', 'speed', 'gold']) out[k] = num(sh[k]);
   for (const k of ['class', 'subclass', 'ancestry', 'background', 'hitDie', 'armor', 'size', 'languages', 'notes', 'initiativeBonus']) out[k] = str(sh[k], k === 'notes' ? 20000 : 200);
+  if ('shield' in out) out.shield = str(sh.shield, 40);
+  if ('defenseBonus' in out) out.defenseBonus = clamp(num(sh.defenseBonus), 0, 10);
+  if ('spellTier' in out) out.spellTier = clamp(num(sh.spellTier), 0, 9);
   out.keyStats = (sh.keyStats || []).filter((k) => ['STR', 'DEX', 'INT', 'WIL'].includes(k)).slice(0, 2);
   for (const k of ['attacks', 'inventory', 'abilities', 'spells', 'schools', 'customSpells']) out[k] = Array.isArray(sh[k]) ? sh[k].slice(0, 200).map(cleanItem).filter((x) => x != null) : [];
   out.saves = Object.fromEntries(['STR', 'DEX', 'INT', 'WIL'].map((k) => [k, ['adv', 'dis'].includes(sh.saves?.[k]) ? sh.saves[k] : '']));

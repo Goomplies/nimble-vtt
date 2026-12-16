@@ -48,6 +48,7 @@ export function scheduleBackup(cid) {
 
 /** Save one table (and any uploads not yet on Drive) right away. */
 export function backupNow(cid) {
+  if (!status.enabled) return Promise.resolve();
   const job = chain.then(async () => {
     const c = loadCampaign(cid);
     if (!c) return;

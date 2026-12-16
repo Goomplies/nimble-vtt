@@ -5,6 +5,7 @@
 //  - public chat plus their own whispers.
 import { visibleFromMany, key } from '../public/js/los.js';
 import { backupStatus } from './backup.js';
+import { prettyCode } from './store.js';
 
 const visCache = new Map(); // `${campaign}:${scene}` -> { rev, vis:Set }
 
@@ -71,7 +72,7 @@ export function viewFor(c, client, online, content) {
     return {
       ...base, gm: true, scenes: Object.values(c.scenes).map((x) => ({ id: x.id, name: x.name })),
       scene: s, actors: c.actors, combat: c.combat, chat: c.chat, encounters: c.encounters, bestiary: c.bestiary, notes: c.notes,
-      recap: c.recap || '', gmHotbar: c.gmHotbar || [], backup: backupStatus(),
+      recap: c.recap || '', gmHotbar: c.gmHotbar || [], backup: backupStatus(), joinCode: prettyCode(c.joinCode),
       vision: s && s.fog === 'los' ? [...partyVision(c, s)] : null,
     };
   }

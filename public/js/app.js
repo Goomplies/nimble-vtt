@@ -614,7 +614,18 @@ function shareLinks() {
   const gmL = `${location.origin}/c/${cid}?gm=${gmKey}`;
   const copy = (txt) => navigator.clipboard?.writeText(txt).then(() => toast('Copied'));
   const voice = h('input', { value: app.state.settings.voiceUrl || '', placeholder: 'https://discord.gg/…' });
+  const code = app.state.joinCode || '';
+  const codeEl = h('div', { class: 'join-code' }, code);
+  const appLink = () => `nimble-vtt://join/${(app.state.joinCode || '').replace('-', '')}?server=${encodeURIComponent(location.origin)}`;
+  const message = () => `Join my Nimble table “${app.state.name}”:\n• In your browser: ${player}\n• Or in the Nimble VTT app, enter the code ${app.state.joinCode} (server: ${location.origin})`;
   modal('Invite your table', h('div', { class: 'stack' },
+    field('Join code — players type this in the Nimble VTT app, or on the start page',
+      h('div', { class: 'row' }, codeEl, h('div', { class: 'grow' }),
+        h('button', { onclick: () => copy(app.state.joinCode) }, 'Copy'),
+        h('button', { title: 'Make a new code. The old one stops working; links keep working.', onclick: () => app.send('settings.joinCode', {}).then((c) => { codeEl.textContent = `${c.slice(0, 3)}-${c.slice(3)}`; toast('New code made'); }).catch(() => {}) }, 'New code'))),
+    h('div', { class: 'row' }, h('button', { class: 'primary nowrap', onclick: () => copy(message()) }, 'Copy an invite message'),
+      h('span', { class: 'muted small' }, 'Link and code together, ready to paste into Discord or a text.')),
+    /NimbleVTT/.test(navigator.userAgent) ? field('App link — opens the Nimble VTT app straight into this table', h('div', { class: 'row' }, h('input', { value: appLink(), readonly: true }), h('button', { onclick: () => copy(appLink()) }, 'Copy'))) : null,
     field('Player link — share with your group', h('div', { class: 'row' }, h('input', { value: player, readonly: true }), h('button', { onclick: () => copy(player) }, 'Copy'))),
     field('GM link — keep this secret (it gives full control)', h('div', { class: 'row' }, h('input', { value: gmL, readonly: true }), h('button', { onclick: () => copy(gmL) }, 'Copy'))),
     field('Voice / video call link (Discord, Meet, Zoom…) — shows a “Join voice” button for everyone',

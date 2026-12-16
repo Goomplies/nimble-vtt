@@ -76,8 +76,9 @@ export function openAreaResolver(app, opts) {
       if (!(n > 0)) { toast('Enter or roll the damage first.', 'bad'); return false; }
       const groups = { full: [], half: [] };
       for (const r of rows) if (r.on.checked && groups[r.outcome.value]) groups[r.outcome.value].push(r.t.id);
-      if (groups.full.length) app.send('token.damage', { sceneId: s.id, ids: groups.full, amount: n, crit: !!opts.crit }).catch(() => {});
-      if (groups.half.length) app.send('token.damage', { sceneId: s.id, ids: groups.half, amount: Math.floor(n / 2) }).catch(() => {});
+      const secret = [...groups.full, ...groups.half].some((id) => s.tokens[id]?.hidden); // don't reveal an ambush in chat
+      if (groups.full.length) app.send('token.damage', { sceneId: s.id, ids: groups.full, amount: n, crit: !!opts.crit, secret }).catch(() => {});
+      if (groups.half.length) app.send('token.damage', { sceneId: s.id, ids: groups.half, amount: Math.floor(n / 2), secret }).catch(() => {});
       return undefined;
     } },
   ]);

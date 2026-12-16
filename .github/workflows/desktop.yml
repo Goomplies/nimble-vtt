@@ -1,0 +1,44 @@
+# Builds the Windows app (Nimble-VTT-Setup-<version>.exe) and puts it on the GitHub Releases page.
+# Runs when a version tag like v0.2.0 is pushed, or by hand: Actions → desktop app → Run workflow.
+# Set the repository variable NIMBLE_SERVER (Settings → Secrets and variables → Actions → Variables)
+# to your site's address so the app connects there without asking.
+name: desktop app
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Default server address
+        env:
+          NIMBLE_SERVER: ${{ vars.NIMBLE_SERVER }}
+        run: node -e "require('fs').writeFileSync('config.json', JSON.stringify({ defaultServer: process.env.NIMBLE_SERVER || '' }))" && cat config.json
+      - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nimble-VTT-Windows
+          path: desktop/dist/*.exe
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Nimble VTT $TAG" --notes "Download **Nimble-VTT-Setup-${TAG#v}.exe** below, run it, and join your table with the code from your GM. Windows may say it protected your PC the first time: click *More info → Run anyway* (the app is not code-signed)."
+          fi
+          gh release upload "$TAG" dist/*.exe --clobber
