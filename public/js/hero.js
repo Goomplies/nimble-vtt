@@ -109,11 +109,11 @@ export function buildHero(opts, className, ancestry, background, arrayName, stat
     const df = t.match(/\+(\d) Defense/); if (df) sh.defenseBonus = Number(df[1]);
     const hd = t.match(/\+(\d) max Hit Dice/); if (hd) { sh.maxHitDice += Number(hd[1]); sh.hitDice = sh.maxHitDice; }
     const wd = t.match(/\+(\d) max Wounds/); if (wd) sh.maxWounds += Number(wd[1]);
-    for (const m of t.matchAll(/\+(\d) (Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
+    for (const m of t.matchAll(/\+(\d) (?:to )?(Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
   }
   const bgo = (opts.backgrounds || []).find((x) => x.name === background);
   if (bgo) {
-    for (const m of bgo.text.matchAll(/\+(\d) (Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
+    for (const m of bgo.text.matchAll(/\+(\d) (?:to )?(Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
     const ini = bgo.text.match(/\+(\d) Initiative/); if (ini) sh.initiativeBonus = String(sh.stats.DEX + Number(ini[1]));
     sh.abilities.push({ name: `Background: ${bgo.name}`, text: bgo.text });
   }
