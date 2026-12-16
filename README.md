@@ -65,6 +65,19 @@ Open **your-site/sheet** (or **Make a character** on the start page). Nothing to
 
 At a table, the Hero tab has the same **Level up**, **Undo** and **Print** buttons.
 
+## Character maker (and its Windows app)
+
+**Nimble Character Maker** is for making heroes on the fly, on your own computer, with no table and no account.
+
+- **Get it**: install `Nimble-Character-Maker-Setup-….exe` from the [Releases page](https://github.com/Goomplies/nimble-vtt/releases) (it works offline), or open **your-site/maker** in a browser.
+- **Guided hero**: seven steps (name & look, class, ancestry, background, stats, level, review). Each step explains the choice and shows the full text of the option you pick: a class's KEY stats, Hit Die, saves, gear, level 1 features and subclasses; an ancestry's traits; a background's talent. A side panel shows the hero's numbers as you go. Every step has a 🎲 to choose at random, and **🎲 Randomize all** fills the whole hero.
+- **Starting above level 1**: choose each level yourself with the level-up guide, or let the maker choose.
+- **Random hero**: one roll makes a complete hero (name, look, class, ancestry, background, stats, and every level's choices up to the level you pick). Roll again until you like it, then keep it.
+- **Your heroes** are kept on that computer (the app's own storage, or the browser's at `/maker`). Open one to edit it on the same sheet as `/sheet`, level up or undo, or see the **Print preview**.
+- **🖨 Print**, **📄 Save PDF** (the app asks where to save; in a browser choose *Save as PDF* in the print window), and **⤓ Export** a hero file (`.nimble-hero.json`) that any Nimble VTT table imports (Hero tab → ⤒ Import) and that **⤒ Import a hero file** brings back into the maker on another computer.
+
+The app's code is in `maker/`. It is the same page as `/maker`, bundled with the rules text it needs (`npm start` in `maker/` runs it; `npm run dist` builds the installer on Windows). The **character maker app** workflow in GitHub Actions builds it and attaches it to a release.
+
 ## The Windows app
 
 Players and GMs who prefer an app to a browser tab can install **Nimble VTT for Windows** from the [Releases page](https://github.com/Goomplies/nimble-vtt/releases/latest) (`Nimble-VTT-Setup-….exe`).

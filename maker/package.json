@@ -1,0 +1,35 @@
+{
+  "name": "nimble-character-maker",
+  "productName": "Nimble Character Maker",
+  "version": "1.0.0",
+  "description": "Make Nimble RPG heroes step by step or at random, then print them, save PDFs or export them. Works offline.",
+  "main": "main.js",
+  "private": true,
+  "license": "ISC",
+  "author": "Nimble VTT",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.nimblevtt.maker",
+    "productName": "Nimble Character Maker",
+    "files": ["main.js", "preload.js", "app/**/*", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nimble Character Maker",
+      "artifactName": "Nimble-Character-Maker-Setup-${version}.${ext}"
+    }
+  }
+}

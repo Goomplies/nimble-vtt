@@ -1,0 +1,40 @@
+# Builds the offline Windows app Nimble Character Maker (Nimble-Character-Maker-Setup-<version>.exe)
+# and puts it on the GitHub Releases page under the tag maker-v<version>.
+# Runs by hand (Actions → character maker app → Run workflow) or when a tag like maker-v1.0.0 is pushed.
+name: character maker app
+on:
+  push:
+    tags: ['maker-v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: maker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: maker/package-lock.json
+      - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nimble-Character-Maker-Windows
+          path: maker/dist/*.exe
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          TAG="maker-v$V"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Nimble Character Maker $V" --latest=false --notes "Download **Nimble-Character-Maker-Setup-$V.exe** below and run it. It makes Nimble heroes step by step or at random, prints them, saves PDFs and exports hero files — no internet needed. Windows may say it protected your PC the first time: click *More info → Run anyway* (the app is not code-signed)."
+          fi
+          gh release upload "$TAG" dist/*.exe --clobber

@@ -25,8 +25,122 @@
 .sp-opt input { margin-top: 3px; }
 .sp-stat-mini.on { border-color: var(--accent); color: var(--accent); }
 
-/* ------------------------------------------------------------------ print */
+/* ------------------------------------------------------------------ printed sheet
+   The .pr-* layout is drawn on screen (the maker's print preview) and on paper. */
 #print { display: none; }
+.pr-page { color: #2b2925; font-family: var(--cond); font-size: 9.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; text-align: left; line-height: normal; }
+
+.pr-page .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.pr-page { break-after: page; position: relative; background: #fff; padding: 7mm 9mm 5mm; box-sizing: border-box; }
+.pr-page:last-child { break-after: auto; }
+.pr-page .pr-frame { position: absolute; inset: 3mm; border: 1.3px solid #a8977a; outline: .5px solid #c9b998; outline-offset: -1.6mm; pointer-events: none; }
+.pr-page .pr-frame .flourish { position: absolute; width: 14mm; height: 14mm; }
+.pr-page .pr-frame .flourish:nth-child(1) { left: -1mm; top: -1mm; }
+.pr-page .pr-frame .flourish:nth-child(2) { right: -1mm; top: -1mm; transform: scaleX(-1); }
+.pr-page .pr-frame .flourish:nth-child(3) { left: -1mm; bottom: -1mm; transform: scaleY(-1); }
+.pr-page .pr-frame .flourish:nth-child(4) { right: -1mm; bottom: -1mm; transform: scale(-1, -1); }
+.pr-land { page: land; display: flex; flex-direction: column; gap: 2.2mm; width: 279mm; height: 216mm; }
+.pr-port { page: port; display: flex; flex-direction: column; width: 216mm; height: 279mm; }
+.pr-port .pr-cols { flex: none; }
+.pr-port .pr-lines { flex: 1; min-height: 20mm; margin-top: 2mm; border-top: 1px solid #a8977a; background: repeating-linear-gradient(to bottom, transparent 0 6.6mm, #cdbf9f 6.6mm 6.9mm); }
+.pr-port .pr-lines .pr-title { margin-top: 1.4mm; }
+
+/* header lines: HERO NAME, ANCESTRY & CLASS … LEVEL, SPEED, SIZE */
+.pr-page .pr-top { display: grid; grid-template-columns: 1fr 54mm 1fr; gap: 3mm; align-items: start; }
+.pr-page .pr-heads { display: flex; gap: 3mm; border-bottom: 1.4px solid #6b6253; padding-bottom: .6mm; }
+.pr-page .pr-head { flex: 1; min-width: 0; }
+.pr-page .pr-head.wide { flex: 1.6; }
+.pr-page .pr-head .l, .pr-page .pr-info .l, .pr-page .pr-skill .l, .pr-page .pr-slots .l { font: italic 600 7.5pt var(--cond); text-transform: uppercase; letter-spacing: .02em; color: #6b6253; }
+.pr-page .pr-head .v { font: 700 13pt var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 6mm; line-height: 1.2; }
+.pr-page .pr-head.num .v { font: 700 15pt var(--cond); }
+.pr-page .pr-subclass { font: italic 600 9pt var(--cond); color: #6b6253; margin-top: .8mm; text-transform: uppercase; letter-spacing: .03em; }
+
+/* stat boxes */
+.pr-page .pr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
+.pr-page .pr-stat { position: relative; display: grid; justify-items: center; }
+.pr-page .pr-stat .sq { position: relative; width: 100%; height: 21mm; display: grid; place-items: center; }
+.pr-page .pr-stat .big { font: 700 26pt var(--cond); font-variant-numeric: lining-nums tabular-nums; color: #2b2925; margin-top: -2mm; }
+.pr-page .pr-stat .key { position: absolute; top: 1.6mm; right: 2mm; font: italic 700 6.5pt var(--cond); color: var(--c); letter-spacing: .05em; }
+.pr-page .pr-stat .tag { position: relative; margin: -6.5mm 0 0 -2mm; justify-self: start; display: flex; align-items: center; gap: .8mm; background: var(--c); color: #fff; padding: .6mm 2.2mm .6mm 1.4mm; border-radius: 1.2mm; transform: rotate(-2deg); font: italic 700 11pt var(--cond); letter-spacing: .02em; box-shadow: 0 0 0 .5mm #fff; }
+.pr-page .pr-stat .tag .ic { width: 4.6mm; height: 4.6mm; }
+.pr-page .pr-stat .dia { width: 4mm; height: 4mm; transform: rotate(45deg); border: 1.6px solid var(--c); background: #fffdf8; margin: .6mm 0; }
+.pr-page .pr-stat .dia.up { margin-bottom: -2.2mm; z-index: 1; }
+.pr-page .pr-stat .dia.down { margin-top: -.4mm; }
+.pr-page .pr-stat .dia.on { background: var(--c); }
+
+/* hit points, temp HP, defense */
+.pr-page .pr-hp { display: grid; gap: 4mm; padding-top: 4mm; }
+.pr-page .pr-hp .pr-info.hp .sq { height: 17mm; }
+.pr-page .pr-hp .pr-info.hp .v { font-size: 20pt; }
+.pr-page .pr-hp-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.pr-page .pr-hp .pr-hp-sub .pr-info .sq { height: 12mm; }
+.pr-page .pr-hp .pr-hp-sub .pr-info .v { font-size: 15pt; }
+/* resource / initiative / hit dice / wounds */
+.pr-page .pr-infos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; margin-top: 5mm; }
+.pr-page .pr-info { position: relative; display: grid; justify-items: center; }
+.pr-page .pr-info .sq { position: relative; width: 100%; height: 19mm; display: grid; place-items: center; }
+.pr-page .pr-info .v { font: 700 18pt var(--cond); font-variant-numeric: lining-nums; display: flex; align-items: baseline; gap: .5mm; }
+.pr-page .pr-info .v i { font-style: normal; font-weight: 400; color: #8a8070; }
+.pr-page .pr-info .v small { font: italic 700 10pt var(--cond); margin-left: 1mm; color: var(--c); }
+.pr-page .pr-info .l { color: var(--c); font-size: 8pt; }
+.pr-page .badge { position: absolute; top: -2.6mm; left: 50%; transform: translateX(-50%) rotate(-4deg); z-index: 2; width: 6.4mm; height: 6.4mm; border-radius: 1.4mm; background: #fffdf8; border: 1.4px solid var(--c); color: var(--c); display: grid; place-items: center; }
+.pr-page .badge .ic { width: 4.4mm; height: 4.4mm; }
+.pr-page .lvl-ring { position: absolute; top: -5.5mm; left: 50%; transform: translateX(-50%); z-index: 2; width: 9.5mm; height: 9.5mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); }
+.pr-page .blank { display: inline-block; width: 6mm; }
+
+/* skills row */
+.pr-page .pr-skills { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.4mm; margin-top: 2.4mm; }
+.pr-page .pr-skill { position: relative; display: grid; justify-items: center; }
+.pr-page .pr-skill .sq { position: relative; width: 100%; height: 13.5mm; display: grid; place-items: center; }
+.pr-page .pr-skill .v { font: 700 17pt var(--cond); font-variant-numeric: lining-nums; }
+.pr-page .pr-skill .pts { position: absolute; right: 1.6mm; bottom: 1.1mm; font: italic 600 6.5pt var(--cond); color: var(--c); }
+.pr-page .pr-skill .l { color: var(--c); font-size: 8pt; margin-top: .4mm; }
+.pr-page .pr-skill .badge { width: 5.6mm; height: 5.6mm; top: -2.4mm; }
+.pr-page .pr-skill .badge .ic { width: 3.8mm; height: 3.8mm; }
+
+/* lower panels */
+.pr-page .pr-bottom { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr 40mm; gap: 3mm; min-height: 0; }
+.pr-page .pr-panel { border-top: 1.4px solid #6b6253; padding: 1mm .5mm; overflow: hidden; }
+.pr-page .pr-title { display: flex; align-items: center; gap: 1.4mm; margin: 0 0 1.4mm; font: 900 10.5pt var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #4a443a; }
+.pr-page .pr-title .ic { width: 4.6mm; height: 4.6mm; color: #8c7a5e; }
+.pr-page .pr-title small { font: italic 600 8pt var(--cond); text-transform: none; color: #6b6253; }
+.pr-page .pr-abil .cols { column-count: 2; column-gap: 4mm; }
+.pr-page .pr-abil p { margin: 0 0 1.3mm; font-size: 8.8pt; line-height: 1.2; break-inside: avoid; }
+.pr-page .pr-abil b { font-weight: 700; }
+.pr-page .lv { display: inline-block; font: italic 600 6pt var(--cond); color: #fff; background: #8c7a5e; border-radius: 1mm; padding: 0 .8mm; vertical-align: .3mm; }
+.pr-page .pr-more { color: #8a8070; font-style: italic; }
+.pr-page .pr-attacks { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 2mm; }
+.pr-page .pr-attacks th { text-align: left; font: italic 600 7.5pt var(--cond); color: #6b6253; text-transform: uppercase; border-bottom: 1px solid #6b6253; }
+.pr-page .pr-attacks td { border-bottom: .6px solid #c9b998; padding: .7mm .5mm; }
+.pr-page .pr-attacks td.dmg { font-weight: 700; white-space: nowrap; }
+.pr-page .pr-inv { margin: 0; padding-left: 4mm; font-size: 8.5pt; columns: 2; column-gap: 5mm; }
+.pr-page .pr-inv li { margin-bottom: .9mm; }
+.pr-page .pr-inv .blank-li { list-style: none; border-bottom: .6px solid #c9b998; height: 3.8mm; }
+.pr-page .pr-armor { font: italic 400 8pt var(--cond); margin-top: 1.5mm; color: #6b6253; }
+.pr-page .pr-side { display: grid; gap: 2.4mm; align-content: start; }
+.pr-page .pr-slots { display: flex; align-items: center; justify-content: space-between; border-top: 1.4px solid #6b6253; padding-top: 1mm; }
+.pr-page .pr-slots .l { text-align: right; font-size: 7pt; line-height: 1.1; }
+.pr-page .pr-slots .ring { width: 12mm; height: 12mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); line-height: 1; }
+.pr-page .pr-slots .ring small { font-size: 7pt; font-weight: 700; }
+.pr-page .pr-mini { border-top: 1px solid #a8977a; padding-top: .8mm; }
+.pr-page .pr-mini .pr-title { font-size: 9pt; margin-bottom: .6mm; }
+.pr-page .pr-mini p { margin: 0; font-size: 8.5pt; }
+.pr-page .pr-mini p.gold { min-height: 5mm; font: 700 14pt var(--cond); }
+.pr-page .pr-license { font: italic 400 6.5pt var(--cond); color: #8a8070; text-align: center; }
+
+/* page 2 */
+.pr-port h2 { font: 900 20pt var(--serif); margin: 0 0 3mm; border-bottom: 1.6px solid #6b6253; padding-bottom: 1mm; }
+.pr-port h2 small { font: italic 600 11pt var(--cond); color: #6b6253; text-transform: uppercase; letter-spacing: .03em; margin-left: 2mm; }
+.pr-page .pr-cols { column-count: 2; column-gap: 7mm; font-size: 9pt; line-height: 1.3; }
+.pr-page .pr-cols h3 { column-span: all; display: flex; align-items: center; gap: 1.6mm; font: 900 12pt var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #4a443a; margin: 3mm 0 1.6mm; border-bottom: 1px solid #a8977a; }
+.pr-page .pr-cols h3 .ic { color: #8c7a5e; width: 5mm; height: 5mm; }
+.pr-page .pr-cols h4 { font: italic 900 10pt var(--serif); margin: 2mm 0 1mm; break-after: avoid; color: #4a443a; }
+.pr-page .pr-cols p { margin: 0 0 1.6mm; break-inside: avoid; }
+.pr-page .pr-cols p > b:first-child { font: 900 9.5pt var(--serif); }
+.pr-page .pr-cols .lv { margin-left: .5mm; }
+.pr-page .pr-cols .pre { white-space: pre-wrap; }
+
+
 @media print {
   @page { margin: 6mm; }
   @page land { size: landscape; }
@@ -34,114 +148,8 @@
   :root, html { background: #fff !important; color-scheme: light !important; }
   body.sheetpage, body.printing { background: #fff !important; color: #111; height: auto !important; overflow: visible !important; }
   body.sheetpage > *:not(#print), body.printing > *:not(#print) { display: none !important; }
-  #print { display: block; color: #2b2925; font-family: var(--cond); font-size: 9.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #print .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .pr-page { break-after: page; position: relative; background: #fff; padding: 7mm 9mm 5mm; box-sizing: border-box; }
-  .pr-page:last-child { break-after: auto; }
-  .pr-frame { position: absolute; inset: 3mm; border: 1.3px solid #a8977a; outline: .5px solid #c9b998; outline-offset: -1.6mm; pointer-events: none; }
-  .pr-frame .flourish { position: absolute; width: 14mm; height: 14mm; }
-  .pr-frame .flourish:nth-child(1) { left: -1mm; top: -1mm; }
-  .pr-frame .flourish:nth-child(2) { right: -1mm; top: -1mm; transform: scaleX(-1); }
-  .pr-frame .flourish:nth-child(3) { left: -1mm; bottom: -1mm; transform: scaleY(-1); }
-  .pr-frame .flourish:nth-child(4) { right: -1mm; bottom: -1mm; transform: scale(-1, -1); }
-  .pr-land { page: land; height: 100vh; display: flex; flex-direction: column; gap: 2.2mm; }
-  .pr-port { page: port; height: 266mm; display: flex; flex-direction: column; }
-  .pr-port .pr-cols { flex: none; }
-  .pr-port .pr-lines { flex: 1; min-height: 20mm; margin-top: 2mm; border-top: 1px solid #a8977a; background: repeating-linear-gradient(to bottom, transparent 0 6.6mm, #cdbf9f 6.6mm 6.9mm); }
-  .pr-port .pr-lines .pr-title { margin-top: 1.4mm; }
-
-  /* header lines: HERO NAME, ANCESTRY & CLASS … LEVEL, SPEED, SIZE */
-  .pr-top { display: grid; grid-template-columns: 1fr 54mm 1fr; gap: 3mm; align-items: start; }
-  .pr-heads { display: flex; gap: 3mm; border-bottom: 1.4px solid #6b6253; padding-bottom: .6mm; }
-  .pr-head { flex: 1; min-width: 0; }
-  .pr-head.wide { flex: 1.6; }
-  .pr-head .l, .pr-info .l, .pr-skill .l, .pr-slots .l { font: italic 600 7.5pt var(--cond); text-transform: uppercase; letter-spacing: .02em; color: #6b6253; }
-  .pr-head .v { font: 700 13pt var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 6mm; line-height: 1.2; }
-  .pr-head.num .v { font: 700 15pt var(--cond); }
-  .pr-subclass { font: italic 600 9pt var(--cond); color: #6b6253; margin-top: .8mm; text-transform: uppercase; letter-spacing: .03em; }
-
-  /* stat boxes */
-  .pr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
-  .pr-stat { position: relative; display: grid; justify-items: center; }
-  .pr-stat .sq { position: relative; width: 100%; height: 21mm; display: grid; place-items: center; }
-  .pr-stat .big { font: 700 26pt var(--cond); font-variant-numeric: lining-nums tabular-nums; color: #2b2925; margin-top: -2mm; }
-  .pr-stat .key { position: absolute; top: 1.6mm; right: 2mm; font: italic 700 6.5pt var(--cond); color: var(--c); letter-spacing: .05em; }
-  .pr-stat .tag { position: relative; margin: -6.5mm 0 0 -2mm; justify-self: start; display: flex; align-items: center; gap: .8mm; background: var(--c); color: #fff; padding: .6mm 2.2mm .6mm 1.4mm; border-radius: 1.2mm; transform: rotate(-2deg); font: italic 700 11pt var(--cond); letter-spacing: .02em; box-shadow: 0 0 0 .5mm #fff; }
-  .pr-stat .tag .ic { width: 4.6mm; height: 4.6mm; }
-  .pr-stat .dia { width: 4mm; height: 4mm; transform: rotate(45deg); border: 1.6px solid var(--c); background: #fffdf8; margin: .6mm 0; }
-  .pr-stat .dia.up { margin-bottom: -2.2mm; z-index: 1; }
-  .pr-stat .dia.down { margin-top: -.4mm; }
-  .pr-stat .dia.on { background: var(--c); }
-
-  /* hit points, temp HP, defense */
-  .pr-hp { display: grid; gap: 4mm; padding-top: 4mm; }
-  .pr-hp .pr-info.hp .sq { height: 17mm; }
-  .pr-hp .pr-info.hp .v { font-size: 20pt; }
-  .pr-hp-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-  .pr-hp .pr-hp-sub .pr-info .sq { height: 12mm; }
-  .pr-hp .pr-hp-sub .pr-info .v { font-size: 15pt; }
-  /* resource / initiative / hit dice / wounds */
-  .pr-infos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; margin-top: 5mm; }
-  .pr-info { position: relative; display: grid; justify-items: center; }
-  .pr-info .sq { position: relative; width: 100%; height: 19mm; display: grid; place-items: center; }
-  .pr-info .v { font: 700 18pt var(--cond); font-variant-numeric: lining-nums; display: flex; align-items: baseline; gap: .5mm; }
-  .pr-info .v i { font-style: normal; font-weight: 400; color: #8a8070; }
-  .pr-info .v small { font: italic 700 10pt var(--cond); margin-left: 1mm; color: var(--c); }
-  .pr-info .l { color: var(--c); font-size: 8pt; }
-  .badge { position: absolute; top: -2.6mm; left: 50%; transform: translateX(-50%) rotate(-4deg); z-index: 2; width: 6.4mm; height: 6.4mm; border-radius: 1.4mm; background: #fffdf8; border: 1.4px solid var(--c); color: var(--c); display: grid; place-items: center; }
-  .badge .ic { width: 4.4mm; height: 4.4mm; }
-  .lvl-ring { position: absolute; top: -5.5mm; left: 50%; transform: translateX(-50%); z-index: 2; width: 9.5mm; height: 9.5mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); }
-  .blank { display: inline-block; width: 6mm; }
-
-  /* skills row */
-  .pr-skills { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.4mm; margin-top: 2.4mm; }
-  .pr-skill { position: relative; display: grid; justify-items: center; }
-  .pr-skill .sq { position: relative; width: 100%; height: 13.5mm; display: grid; place-items: center; }
-  .pr-skill .v { font: 700 17pt var(--cond); font-variant-numeric: lining-nums; }
-  .pr-skill .pts { position: absolute; right: 1.6mm; bottom: 1.1mm; font: italic 600 6.5pt var(--cond); color: var(--c); }
-  .pr-skill .l { color: var(--c); font-size: 8pt; margin-top: .4mm; }
-  .pr-skill .badge { width: 5.6mm; height: 5.6mm; top: -2.4mm; }
-  .pr-skill .badge .ic { width: 3.8mm; height: 3.8mm; }
-
-  /* lower panels */
-  .pr-bottom { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr 40mm; gap: 3mm; min-height: 0; }
-  .pr-panel { border-top: 1.4px solid #6b6253; padding: 1mm .5mm; overflow: hidden; }
-  .pr-title { display: flex; align-items: center; gap: 1.4mm; margin: 0 0 1.4mm; font: 900 10.5pt var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #4a443a; }
-  .pr-title .ic { width: 4.6mm; height: 4.6mm; color: #8c7a5e; }
-  .pr-title small { font: italic 600 8pt var(--cond); text-transform: none; color: #6b6253; }
-  .pr-abil .cols { column-count: 2; column-gap: 4mm; }
-  .pr-abil p { margin: 0 0 1.3mm; font-size: 8.8pt; line-height: 1.2; break-inside: avoid; }
-  .pr-abil b { font-weight: 700; }
-  .lv { display: inline-block; font: italic 600 6pt var(--cond); color: #fff; background: #8c7a5e; border-radius: 1mm; padding: 0 .8mm; vertical-align: .3mm; }
-  .pr-more { color: #8a8070; font-style: italic; }
-  .pr-attacks { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 2mm; }
-  .pr-attacks th { text-align: left; font: italic 600 7.5pt var(--cond); color: #6b6253; text-transform: uppercase; border-bottom: 1px solid #6b6253; }
-  .pr-attacks td { border-bottom: .6px solid #c9b998; padding: .7mm .5mm; }
-  .pr-attacks td.dmg { font-weight: 700; white-space: nowrap; }
-  .pr-inv { margin: 0; padding-left: 4mm; font-size: 8.5pt; columns: 2; column-gap: 5mm; }
-  .pr-inv li { margin-bottom: .9mm; }
-  .pr-inv .blank-li { list-style: none; border-bottom: .6px solid #c9b998; height: 3.8mm; }
-  .pr-armor { font: italic 400 8pt var(--cond); margin-top: 1.5mm; color: #6b6253; }
-  .pr-side { display: grid; gap: 2.4mm; align-content: start; }
-  .pr-slots { display: flex; align-items: center; justify-content: space-between; border-top: 1.4px solid #6b6253; padding-top: 1mm; }
-  .pr-slots .l { text-align: right; font-size: 7pt; line-height: 1.1; }
-  .pr-slots .ring { width: 12mm; height: 12mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); line-height: 1; }
-  .pr-slots .ring small { font-size: 7pt; font-weight: 700; }
-  .pr-mini { border-top: 1px solid #a8977a; padding-top: .8mm; }
-  .pr-mini .pr-title { font-size: 9pt; margin-bottom: .6mm; }
-  .pr-mini p { margin: 0; font-size: 8.5pt; }
-  .pr-mini p.gold { min-height: 5mm; font: 700 14pt var(--cond); }
-  .pr-license { font: italic 400 6.5pt var(--cond); color: #8a8070; text-align: center; }
-
-  /* page 2 */
-  .pr-port h2 { font: 900 20pt var(--serif); margin: 0 0 3mm; border-bottom: 1.6px solid #6b6253; padding-bottom: 1mm; }
-  .pr-port h2 small { font: italic 600 11pt var(--cond); color: #6b6253; text-transform: uppercase; letter-spacing: .03em; margin-left: 2mm; }
-  .pr-cols { column-count: 2; column-gap: 7mm; font-size: 9pt; line-height: 1.3; }
-  .pr-cols h3 { column-span: all; display: flex; align-items: center; gap: 1.6mm; font: 900 12pt var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #4a443a; margin: 3mm 0 1.6mm; border-bottom: 1px solid #a8977a; }
-  .pr-cols h3 .ic { color: #8c7a5e; width: 5mm; height: 5mm; }
-  .pr-cols h4 { font: italic 900 10pt var(--serif); margin: 2mm 0 1mm; break-after: avoid; color: #4a443a; }
-  .pr-cols p { margin: 0 0 1.6mm; break-inside: avoid; }
-  .pr-cols p > b:first-child { font: 900 9.5pt var(--serif); }
-  .pr-cols .lv { margin-left: .5mm; }
-  .pr-cols .pre { white-space: pre-wrap; }
+  
+  .pr-land { width: auto; height: 100vh; }
+  .pr-port { width: auto; height: 266mm; }
+  #print { display: block; }
 }
