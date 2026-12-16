@@ -28,6 +28,7 @@ A minimalist virtual tabletop for the **Nimble RPG (3.0 rules)**. The GM creates
 - **Spell areas**: drop a burst, cone or line, roll every target's save in one click, and apply full or half damage to the whole group (`A` for any area, or the button on a spell card).
 - **Drawing**: pen, text notes and an eraser on the map for everyone (`D`). GM drawings can stay secret until revealed with 👁.
 - **Sound**: rain, wind, fire, cave and night ambience, plus your own music, all in sync for every player (GM: Notes tab → Music). Each player has their own volume.
+- **Character sheets on their own link**: players make a hero on their phone at `/sheet`, level it up with guided choices, print it Nimble-style, and bring it to any table (see below).
 - **Heroes as files**: export a hero to a file and import it into another table.
 - **Backups**: automatic copies to Google Drive, a one-click download, and **Restore from file…** in the Session tab to go back to any saved copy.
 - **First-visit tour**: a short guided tour for new players and GMs (replay it with **?** in the top bar).
@@ -51,10 +52,24 @@ Click **Try the demo table** for a ready-made goblin dungeon with two heroes, or
 
 Campaigns are saved as JSON in `data/` (or wherever `$DATA_DIR` points). Use **Invite → Download backup** for a copy.
 
+## Character sheets
+
+Open **your-site/sheet** (or **Make a character** on the start page). Nothing to install, and it works on a phone.
+
+1. **Make a hero**: type a name, then tap a class, an ancestry and a background. Pick a stat array; the best numbers go on your class's KEY stats, and you can tap two stats to swap them. Everything else fills itself in: HP, Hit Dice, saves, skills, Defense, gear, attacks, starting abilities.
+2. **Your sheet** saves by itself. Change any number and the ones that depend on it follow (Defense, Initiative, mana, inventory slots, languages).
+3. **Level up** walks you through one level at a time (Core Rules p. 21): take the flat HP or roll your Hit Die with advantage, add a skill point (and optionally move one), and make only the choices that level needs: your subclass at level 3, stat increases, Savage Arsenal / Spellshaper / Thrill of the Hunt picks and the like, utility spells, and the Epic Boon at 19. **Undo** takes the last level back.
+4. **🖨 Print** gives two pages: page 1 is laid out like the official Nimble sheet (stat shields, HP and Defense, the skills row, abilities, items and slots); page 2 has the full text of every feature and spell. Use **Save as PDF** in the print window for a file.
+5. **🔗 Share**: the *read-only link* is for your GM. *Copy my private link* opens the hero for editing on another device — keep it to yourself like a password. Your heroes are also listed on this device at `/sheet`.
+6. **⚔ Use at a table**: type your GM's table code and the hero (with photo) joins that table as yours. Already at a table? Hero tab → **⤒ From a sheet link**.
+
+At a table, the Hero tab has the same **Level up**, **Undo** and **Print** buttons.
+
 ## The Windows app
 
 Players and GMs who prefer an app to a browser tab can install **Nimble VTT for Windows** from the [Releases page](https://github.com/Goomplies/nimble-vtt/releases/latest) (`Nimble-VTT-Setup-….exe`).
 
+- **Make a character**: the start screen opens the character sheet page (from the next app download on).
 - **Joining**: type the code from your GM and press **Join**. The very first time, paste your GM's invite link instead, so the app learns which site your group uses; after that the code is enough. Your tables are listed on the start screen for next time.
 - **GMs**: "Run a game" creates a new table on the site. The app remembers your GM access on that computer. **Table → Start screen** (Ctrl+H) switches tables.
 - **Windows warning**: the app is not code-signed (that costs money every year), so the first time Windows may say *"Windows protected your PC"*. Click **More info → Run anyway**.
@@ -114,6 +129,8 @@ npm run extract
 | `Del` | Delete selected tokens |
 | Notes tab → **Music** | Ambience sliders and your own tracks for everyone |
 | Hero tab → **⤓ Export / ⤒ Import** | Save a hero to a file, or bring one in |
+| Hero tab → **▲ Level up · 🖨 Print** | Guided level-up with undo; a printable Nimble-style sheet |
+| Invite → **Copy an invite message** | Now also points players to `/sheet` to make their hero first |
 | Painting **Floor** | Builds the walls automatically |
 | Bestiary → **Place hidden** | Ambush monsters that players can't see until you reveal them |
 | Encounters → **Deploy** | Drops a saved encounter on the map |

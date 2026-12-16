@@ -83,3 +83,30 @@ test('Rage rolls Fury Dice into the pool, never more than KEY', () => {
   assert.equal(a.sheet.res.fury.length, 2, 'capped at KEY = 2');
   assert.ok(a.sheet.res.fury.every((v) => v >= 1 && v <= 4));
 });
+
+import fs from 'node:fs';
+const OPTIONS = JSON.parse(fs.readFileSync(new URL('../content/options.json', import.meta.url), 'utf8'));
+
+test('every class has subclasses with level 3 features, and every "Choose" has a list', () => {
+  const classes = Object.values(OPTIONS.classes);
+  assert.equal(classes.length, 11);
+  for (const c of classes) {
+    assert.ok(c.subclasses.length >= 2, `${c.name} subclasses`);
+    const leveled = c.subclasses.filter((s) => !s.story);
+    for (const s of leveled) {
+      for (const lv of ['3', '7', '11', '15']) assert.ok(s.levels[lv]?.length, `${c.name} / ${s.name} level ${lv}`);
+    }
+    for (const [lv, feats] of Object.entries(c.levels)) {
+      for (const f of feats) {
+        if (f.pick) {
+          const list = f.pick.list === 'Epic Boons' ? OPTIONS.epicBoons : c.choices[f.pick.list]?.items;
+          assert.ok(list?.length, `${c.name} L${lv} ${f.name}: list ${f.pick.list}`);
+        }
+        if (/^Choose\b/.test(f.text)) assert.ok(f.pick || f.subclass || f.utility, `${c.name} L${lv} ${f.name} has a hint`);
+      }
+    }
+    assert.ok(Object.values(c.levels).flat().some((f) => f.subclass), `${c.name} subclass level`);
+    assert.equal(Object.values(c.levels).flat().filter((f) => f.statUp).length, 9, `${c.name} stat increases`);
+  }
+  assert.equal(OPTIONS.epicBoons.length, 12);
+});

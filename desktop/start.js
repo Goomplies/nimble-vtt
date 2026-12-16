@@ -134,3 +134,9 @@ $('create').onsubmit = (e) => {
     run(() => join(q.get('join')));
   }
 })();
+
+$('sheet').onclick = () => run(async () => {
+  if (!state.server) { status('Set the server first (bottom of this page).', true); $('serverBox').open = true; return; }
+  await wake(state.server);
+  await nimbleApp.sheet(state.server);
+});

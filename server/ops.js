@@ -1044,7 +1044,7 @@ function pathClear(s, t, x, y) {
   return true;
 }
 
-const SHEET_KEYS = Object.keys(newHeroSheet()).concat(['customSpells', 'hotbar', 'res', 'shield', 'defenseBonus', 'spellTier']);
+const SHEET_KEYS = Object.keys(newHeroSheet()).concat(['customSpells', 'hotbar', 'res', 'shield', 'defenseBonus', 'spellTier', 'picks', 'history', 'epicBoon']);
 function cleanItem(x) {
   if (typeof x === 'string') return str(x, 400);
   if (typeof x === 'number') return num(x);
@@ -1066,6 +1066,9 @@ function sanitizeSheet(sh) {
   if ('shield' in out) out.shield = str(sh.shield, 40);
   if ('defenseBonus' in out) out.defenseBonus = clamp(num(sh.defenseBonus), 0, 10);
   if ('spellTier' in out) out.spellTier = clamp(num(sh.spellTier), 0, 9);
+  if ('epicBoon' in out) out.epicBoon = str(sh.epicBoon, 60);
+  if ('picks' in out) out.picks = Array.isArray(sh.picks) ? sh.picks.slice(0, 60).map(cleanItem).filter(Boolean) : [];
+  if ('history' in out) out.history = Array.isArray(sh.history) ? sh.history.slice(-20).filter((x) => x && typeof x === 'object' && JSON.stringify(x).length < 6000) : [];
   out.keyStats = (sh.keyStats || []).filter((k) => ['STR', 'DEX', 'INT', 'WIL'].includes(k)).slice(0, 2);
   for (const k of ['attacks', 'inventory', 'abilities', 'spells', 'schools', 'customSpells']) out[k] = Array.isArray(sh[k]) ? sh[k].slice(0, 200).map(cleanItem).filter((x) => x != null) : [];
   out.saves = Object.fromEntries(['STR', 'DEX', 'INT', 'WIL'].map((k) => [k, ['adv', 'dis'].includes(sh.saves?.[k]) ? sh.saves[k] : '']));
@@ -1128,4 +1131,4 @@ export function applyOp(c, op, d, ctx) {
   return fn(c, d, ctx);
 }
 
-export { levelValue };
+export { levelValue, sanitizeSheet };

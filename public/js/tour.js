@@ -6,7 +6,7 @@ const KEY = 'nimble:tour';
 
 const PLAYER = [
   { sel: '#board', title: 'Welcome to the table!', text: 'This is the map. Drag your hero’s round puck to move. Right-drag (or two fingers) to look around, and scroll or pinch to zoom. Parts you have not seen yet stay dark.' },
-  { sel: '.tabs', title: 'Your hero and the rules', text: 'Open the Hero tab for your sheet. Click any attack, skill or save to roll it. Spells lets you preview an area on the map before you cast, and Rules searches the whole book.' },
+  { sel: '.tabs', title: 'Your hero and the rules', text: 'Open the Hero tab for your sheet. Click any attack, skill or save to roll it, and use ▲ Level up when your GM says so. Spells lets you preview an area on the map before you cast, and Rules searches the whole book.' },
   { sel: '.adv-bar', title: 'Advantage in one click', text: 'Set advantage or disadvantage here before you roll. It goes back to normal after each roll.' },
   { sel: '.hotbar', title: 'Your hotbar', text: 'Press the ☆ next to anything on your sheet to pin it here. Then the number keys 1–0 roll it, even when the sheet is closed.' },
   { sel: '.rail', title: 'Tools', text: 'Select, measure distance, and draw or write notes on the map (✎). Alt+click (or a long press) pings a spot so everyone looks there.' },

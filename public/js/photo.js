@@ -3,6 +3,7 @@ import { h, modal, toast } from './ui.js';
 
 /** Upload a Blob to this table. Works for the GM and for players (their own photos). */
 export async function uploadBlob(app, blob) {
+  if (app.upload) return app.upload(blob); // the stand-alone sheet page uploads to the sheet instead
   const headers = { 'content-type': blob.type || 'image/webp' };
   if (app.gmKey && app.isGM()) headers['x-gm-key'] = app.gmKey;
   else {

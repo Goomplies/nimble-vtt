@@ -57,3 +57,27 @@ export function importHero(app) {
     input.click();
   });
 }
+
+/** Bring a hero from a stand-alone sheet link (…/sheet/<id>) onto this table, owned by you. */
+export async function importFromSheet(app, link) {
+  const m = String(link || '').match(/(?:\/sheet\/)?([A-Za-z0-9]{8,40})(?:[?#].*)?\s*$/);
+  if (!m) { toast('That does not look like a sheet link.', 'bad'); return null; }
+  try {
+    const r = await fetch(`/api/sheets/${m[1]}`);
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Could not open that sheet.');
+    const id = await app.send('actor.create', { type: 'hero', name: String(data.name || 'Hero').slice(0, 60), sheet: data.sheet });
+    if (data.img) {
+      try {
+        const blob = await (await fetch(data.img)).blob();
+        await app.send('actor.update', { id, patch: { img: await uploadBlob(app, blob) } });
+      } catch { toast('Hero added, but the photo could not be copied.', 'bad'); }
+    }
+    app.heroId = id;
+    toast(`${data.name || 'Hero'} joined the table.`);
+    return id;
+  } catch (e) {
+    toast(e.message || 'Could not add that hero.', 'bad');
+    return null;
+  }
+}

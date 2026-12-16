@@ -5,7 +5,8 @@ import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { loadCampaign, saveCampaign, uid, UPLOAD_DIR, flushAll, onSave, findByCode, normCode } from './store.js';
 import { scheduleBackup, backupNow, restoreFromDrive, flushBackups, backupStatus } from './backup.js';
-import { applyOp, newCampaign, ensureCombat } from './ops.js';
+import { applyOp, newCampaign, ensureCombat, sanitizeSheet } from './ops.js';
+import { loadSheet, saveSheet, createSheet, keyMatches, publicSheet, onSheetSave, backupId, MAX_SHEET_BYTES } from './sheets.js';
 import { viewFor } from './visibility.js';
 import { seedDemo } from './demo.js';
 
@@ -112,6 +113,62 @@ app.post('/api/campaigns/:cid/upload', express.raw({ type: (r) => /^(image|audio
   res.json({ url: `/uploads/${c.id}/${file}` });
 });
 
+// ---------------------------------------------------------------- stand-alone character sheets
+// POST creates one and returns its private edit key; GET is open to anyone with the link (read-only);
+// PUT and photo uploads need the edit key in the x-edit-key header.
+onSheetSave((id) => scheduleBackup(backupId(id)));
+const sheetMade = new Map(); // ip -> { n, since }: at most 30 new sheets an hour from one address
+function cleanName(v) { return String(v ?? '').replace(/[\x00-\x1f]/g, '').trim().slice(0, 80) || 'New Hero'; }
+app.post('/api/sheets', (req, res) => {
+  const ip = req.ip || 'x';
+  const now = Date.now();
+  const t = sheetMade.get(ip) || { n: 0, since: now };
+  if (now - t.since > 3_600_000) { t.n = 0; t.since = now; }
+  if (++t.n > 30) return res.status(429).json({ error: 'Too many new sheets from here — try again later' });
+  sheetMade.set(ip, t);
+  const body = req.body || {};
+  if (JSON.stringify(body).length > MAX_SHEET_BYTES) return res.status(413).json({ error: 'That sheet is too big' });
+  const doc = createSheet(cleanName(body.name), sanitizeSheet(body.sheet && typeof body.sheet === 'object' ? body.sheet : {}));
+  res.json({ id: doc.id, editKey: doc.editKey });
+});
+app.get('/api/sheets/:id', (req, res) => {
+  const doc = loadSheet(req.params.id);
+  if (!doc) return res.status(404).json({ error: 'No such sheet' });
+  res.set('Cache-Control', 'no-store');
+  res.json({ ...publicSheet(doc), canEdit: keyMatches(doc, req.get('x-edit-key')) });
+});
+app.put('/api/sheets/:id', (req, res) => {
+  const doc = loadSheet(req.params.id);
+  if (!doc) return res.status(404).json({ error: 'No such sheet' });
+  if (!keyMatches(doc, req.get('x-edit-key'))) return res.status(403).json({ error: 'This link is read-only' });
+  const body = req.body || {};
+  if (JSON.stringify(body).length > MAX_SHEET_BYTES) return res.status(413).json({ error: 'That sheet is too big' });
+  if ('name' in body) doc.name = cleanName(body.name);
+  if (body.sheet && typeof body.sheet === 'object') doc.sheet = sanitizeSheet(body.sheet);
+  if ('img' in body) doc.img = (body.img === '' || String(body.img).startsWith(`/uploads/${backupId(doc.id)}/`)) ? String(body.img).slice(0, 200) : doc.img;
+  doc.updatedAt = Date.now();
+  saveSheet(doc);
+  res.json({ ok: true, updatedAt: doc.updatedAt });
+});
+app.post('/api/sheets/:id/photo', express.raw({ type: (r) => /^image\//.test(r.headers['content-type'] || ''), limit: '3mb' }), (req, res) => {
+  const doc = loadSheet(req.params.id);
+  if (!doc) return res.status(404).json({ error: 'No such sheet' });
+  if (!keyMatches(doc, req.get('x-edit-key'))) return res.status(403).json({ error: 'This link is read-only' });
+  const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[req.get('content-type')];
+  if (!ext || !Buffer.isBuffer(req.body)) return res.status(400).json({ error: 'PNG, JPEG, WebP or GIF only' });
+  if (req.body.length > PLAYER_UPLOAD_MAX) return res.status(413).json({ error: 'Photos must be under 2 MB' });
+  if ((doc.uploads || 0) >= 20) return res.status(429).json({ error: 'Photo limit reached for this sheet' });
+  const dir = path.join(UPLOAD_DIR, backupId(doc.id));
+  fs.mkdirSync(dir, { recursive: true });
+  const file = `${uid(16)}.${ext}`;
+  fs.writeFileSync(path.join(dir, file), req.body);
+  doc.uploads = (doc.uploads || 0) + 1;
+  doc.img = `/uploads/${backupId(doc.id)}/${file}`;
+  doc.updatedAt = Date.now();
+  saveSheet(doc);
+  res.json({ url: doc.img });
+});
+
 // Export / import the whole campaign (GM only) for backups or moving hosts.
 app.get('/api/campaigns/:cid/export', (req, res) => {
   if (!isGM(req)) return res.status(403).json({ error: 'GM only' });
@@ -145,6 +202,7 @@ app.post('/api/campaigns/:cid/backup', async (req, res) => {
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', fallthrough: false }));
 app.use(express.static(path.join(ROOT, 'public'), { extensions: ['html'] }));
 app.get('/c/:cid', (req, res) => res.sendFile(path.join(ROOT, 'public', 'table.html')));
+app.get(['/sheet', '/sheet/:id'], (req, res) => res.sendFile(path.join(ROOT, 'public', 'sheet.html')));
 
 // ---------------------------------------------------------------- realtime
 const server = http.createServer(app);

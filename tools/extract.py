@@ -599,6 +599,303 @@ def extract_classes():
     return out
 
 
+# ----------------------------------------------------------------------------- subclasses and option lists
+
+SUB_STOP = re.compile(r'QUICK BUILDS|NAMES$|^FAQ$|WORK IN PROGRESS')
+LEVEL = re.compile(r'^LEVEL (\d+)\s*(.*)$')
+
+def page_lines(path):
+    for num, p, x0, idx in book_pages(path):
+        x1 = x0 + (p.width / 2 if p.width > 500 else p.width)
+        lines = to_lines(words_in(p, x0, x1))
+        yield num, [l for l in lines if not (re.fullmatch(r'\d{1,3}', l['text']) and l['size'] <= 8.5)]
+
+SMALL = {'of', 'the', 'and', 'a', 'an', 'to', 'in', 'on', 'for', 'or', 'with', 'at', 'by'}
+def sc_fix(text):
+    """'A ddling A rrow' / 'g reASe t rAp' (small caps split into pieces) -> 'Addling Arrow' / 'Grease Trap'."""
+    toks = text.split()
+    out, i = [], 0
+    while i < len(toks):
+        t = toks[i]
+        nxt = toks[i + 1] if i + 1 < len(toks) else ''
+        if len(t) == 1 and t.isalpha() and nxt[:1].isalpha() and not (len(nxt) == 1 or (t in 'Ii' and nxt[:1].isupper() and len(toks) > i + 2 and toks[i + 2][:1].islower())):
+            t = t + toks[i + 1]; i += 1
+        if out and re.fullmatch(r'[!?.,…]+', t):
+            out[-1] += t
+        else:
+            out.append(t)
+        i += 1
+    words = [w.lower() for w in out]
+    return ' '.join(w if (j and w in SMALL) else w[:1].upper() + w[1:] for j, w in enumerate(words))
+
+def split_heading(l):
+    ws = l['words']
+    best, at = 0, None
+    for i in range(1, len(ws)):
+        gap = ws[i]['x0'] - ws[i - 1]['x1']
+        if gap > best:
+            best, at = gap, i
+    sc = 'SC700' in l['font']
+    fix = sc_fix if sc else (lambda x: x)
+    if best > 12:
+        return fix(clean(' '.join(w['text'] for w in ws[:at]))), fix(clean(' '.join(w['text'] for w in ws[at:])))
+    if sc:
+        t = sc_fix(l['text'])
+        m = re.match(r'^(.*?)\s+((?:\d+\+?\s+)?(?:Actions?|Mana|Passive|Reaction))$', t)
+        return (m.group(1), m.group(2)) if m else (t, '')
+    # names glued to their cost (e.g. "DismantlePassive")
+    t = l['text']
+    m = re.match(r'^(.*?)\s*((?:\d+\+?|–\d+|\d+×Mana.*)\s*(?:Actions?|Mana)|Passive|Reaction|Free)$', t)
+    if m and m.group(1):
+        return m.group(1).strip(), m.group(2).strip()
+    return t, ''
+
+def nice(s):
+    small = {'of', 'the', 'and', 'a', 'an', 'to', 'in'}
+    words = s.replace('&', ' & ').split()
+    return ' '.join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(words)).replace(' & ', ' & ')
+
+def _class_extras_raw(path, cls_name):
+    big = lambda l: l['font'].startswith('BeaufortProHeavy') and not l['font'].endswith('Italic') and l['size'] >= 20
+    lists, subs = {}, []
+    mode, cur_list, cur_sub, cur_item, cur_feat, lvl = None, None, None, None, None, None
+    title_buf, prefix, story = [], '', False
+    started = False
+    def flush_title():
+        nonlocal title_buf, prefix, mode, cur_list, cur_sub, cur_item, cur_feat, lvl, story
+        if not title_buf:
+            return
+        title = ' '.join(title_buf).strip()
+        title_buf = []
+        if mode == 'stop':
+            return
+        if SUB_STOP.search(title):
+            mode = 'stop'
+            return
+        if prefix or mode == 'subhead' or story:
+            name = nice((prefix + ' ' + title).strip())
+            cur_sub = {'name': name, 'text': '', 'levels': {}, 'notes': ''}
+            if story: cur_sub['story'] = True
+            subs.append(cur_sub)
+            mode, prefix, story, cur_feat, lvl = 'sub', '', False, None, None
+            return
+        if mode == 'sub' and cur_sub and lvl:  # a table inside a subclass (e.g. CONTROL TABLE)
+            cur_sub['notes'] += f'\n{nice(title)}: '
+            mode = 'subnote'
+            return
+        cur_list = nice(title)
+        lists[cur_list] = {'intro': '', 'items': []}
+        mode, cur_item = 'list', None
+    for num, lines in page_lines(path):
+        for l in lines:
+            t = l['text']
+            if not started:
+                if t.startswith('LEVEL 20') or 'LEVEL 20' in t:
+                    started = 'after20'
+                continue
+            if started == 'after20':
+                started = True
+            if big(l):
+                if t.upper() == cls_name.upper() and not title_buf:
+                    continue
+                title_buf.append(t)
+                continue
+            flush_title()
+            if mode == 'stop':
+                continue
+            if l['font'].startswith('BeaufortProHeavy') and l['size'] >= 10.5 and not l['font'].endswith('Italic'):
+                if t == 'SUBCLASSES':
+                    mode = 'subhead'; continue
+                if t.startswith('STORY-BASED'):
+                    story = True; mode = 'subhead'; continue
+                if re.match(r'^[—–] .* [—–]$', t):
+                    prefix = t.strip('—– ').strip(); continue
+                if mode == 'list':
+                    if not lists[cur_list]['items']: lists.pop(cur_list)
+                    cur_list = nice(t); lists[cur_list] = {'intro': '', 'items': []}; cur_item = None; continue
+                if mode in ('sub', 'subnote') and cur_sub:   # small table title inside a subclass
+                    cur_sub['notes'] += f'\n{nice(t)}: '; mode = 'subnote'; continue
+            if mode == 'list':
+                if (l['font'].endswith('Heavy-Italic') or 'SC700' in l['font']) and l['size'] >= 10.5:
+                    name, cost = split_heading(l)
+                    cur_item = {'name': name, 'cost': cost, 'text': ''}
+                    lists[cur_list]['items'].append(cur_item)
+                elif l['words'][0]['fontname'].endswith('Condensed-Bold') and re.match(r'^[^.]{2,40}\. ', t):
+                    nm = re.match(r'^([^.]{2,40})\.\s+(.*)$', t)
+                    cur_item = {'name': nm.group(1), 'cost': '', 'text': nm.group(2)}
+                    lists[cur_list]['items'].append(cur_item)
+                elif cur_item:
+                    cur_item['text'] = (cur_item['text'] + ' ' + t).strip()
+                else:
+                    lists[cur_list]['intro'] = (lists[cur_list]['intro'] + ' ' + t).strip()
+            elif mode in ('sub', 'subnote') and cur_sub:
+                m = LEVEL.match(t)
+                if m and 'BoldItalic' in l['font']:
+                    lvl = m.group(1); rest = m.group(2); mode = 'sub'
+                    cur_sub['levels'].setdefault(lvl, [])
+                    if rest:
+                        ws = [w for w in l['words'] if not ('BoldItalic' in w['fontname'] and re.fullmatch(r'LEVEL|\d+', w['text']))]
+                        bw = []
+                        for w in ws:
+                            if 'Bold' in w['fontname'] and 'Italic' not in w['fontname']: bw.append(w['text'])
+                            else: break
+                        if bw:
+                            cur_feat = {'name': clean(' '.join(bw)).rstrip('.').strip(), 'text': clean(' '.join(w['text'] for w in ws[len(bw):]))}
+                        else:
+                            nm = re.match(r'^([^.!]{2,50}?[!]?)\.?\s+(.*)$', rest)
+                            cur_feat = {'name': nm.group(1), 'text': nm.group(2)} if nm else {'name': rest, 'text': ''}
+                        cur_sub['levels'][lvl].append(cur_feat)
+                    continue
+                if mode == 'subnote':
+                    cur_sub['notes'] += ' ' + t; continue
+                if not lvl:
+                    if 'Subclass Complexity' in t or re.fullmatch(r'[\[\]a-z ]+', t): continue
+                    cur_sub['text'] = (cur_sub['text'] + ' ' + t).strip(); continue
+                bw = []
+                for w in l['words']:
+                    if 'Bold' in w['fontname'] and 'Italic' not in w['fontname']: bw.append(w['text'])
+                    else: break
+                if bw:
+                    name = clean(' '.join(bw)).rstrip('.').strip()
+                    rest = clean(' '.join(w['text'] for w in l['words'][len(bw):]))
+                    if name.isupper() and len(name) > 1:          # rows of a table (e.g. the Control Table)
+                        cur_sub['notes'] += f' {name}: {rest}'; mode = 'subnote'; continue
+                    cur_feat = {'name': name, 'text': rest}
+                    cur_sub['levels'][lvl].append(cur_feat)
+                elif cur_feat:
+                    cur_feat['text'] = (cur_feat['text'] + ' ' + t).strip()
+    flush_title()
+    for s in subs:
+        s['notes'] = clean(s['notes'])
+        for fs in s['levels'].values():
+            for f in fs: f['text'] = clean(re.sub(r'(\w)- (\w)', r'\1\2', f['text']))
+    return {'subclasses': subs, 'lists': lists}
+
+
+
+VARIANTS = {'Spellblade', 'Reaver'}   # class variants printed on their own pages (no LEVEL lines)
+NOT_PICKS = {'Cantrips', 'Direbeast Forms', 'A “people” Person'}   # reference lists, nothing to choose
+EXTRA_FIXES = {
+    ('Commander', 'Weapon Mastery'): [
+        {'name': 'Slashing', 'cost': '', 'text': '(1/turn) Your attacks with slashing weapons can strike 1 additional creature adjacent to you and your target.'},
+        {'name': 'Bludgeoning', 'cost': '', 'text': '(1/turn) Your attacks with bludgeoning weapons deal +10 damage vs armored foes.'},
+        {'name': 'Piercing', 'cost': '', 'text': '(1/turn) Your attacks with piercing weapons can strike another creature behind your target within Reach.'},
+    ],
+}
+# GM's Guide p.75 (two interleaved columns; typed out here)
+EPIC_BOONS = [
+    {'name': 'Epic Agility', 'text': '(1/encounter) Gain 1 action.'},
+    {'name': 'Epic Criticals', 'text': 'Whenever you roll for critical hit damage, you may replace one die with a d20.'},
+    {'name': 'Epic Defense', 'text': 'Your shields gain +3 Defense.'},
+    {'name': 'Epic Foresight', 'text': 'Gain +5 to Initiative rolls and advantage on your first attack each encounter.'},
+    {'name': 'Epic Knowledge', 'text': '(1/Safe Rest) You can call upon a moment of profound insight to gain hidden knowledge about a legendary being or object.'},
+    {'name': 'Epic Mana', 'text': 'Whenever you are healed, you may instead recover 1 mana for every 5 HP of healing.'},
+    {'name': 'Epic Mind', 'text': '+8 max mana.'},
+    {'name': 'Epic Resistance', 'text': '(1/encounter) Whenever you would take damage or fail a save, you don’t.'},
+    {'name': 'Epic Senses', 'text': 'Gain Blindsight 6.'},
+    {'name': 'Epic Speed', 'text': '+4 Speed, +4 Initiative.'},
+    {'name': 'Epic Stamina', 'text': 'Rolling 4 or higher on a Hit Die during a Field Rest heals 1 Wound.'},
+    {'name': 'Epic Stats', 'text': 'Increase 3 different stats by 1.'},
+]
+
+
+def _caps_fix(s):
+    """'Face M E!' -> 'Face Me!', '1 A ction' -> '1 Action'."""
+    s = re.sub(r'\b([A-Z]) ([A-Z]{1,3})\b', lambda m: m.group(1) + m.group(2).lower(), s)
+    return re.sub(r'\b([A-Z]) ([a-z]{3,})', r'\1\2', s)
+
+
+def _junk(name):
+    return len(re.findall(r'\b\w\b', name)) >= 5
+
+
+# Which option list each "Choose …" feature draws from (keyword in the feature -> list name)
+PICK_LISTS = [
+    ('Savage Arsenal', 'Savage Arsenal'), ('Commander’s Orders', 'Commander’s Orders'),
+    ('Combat Tactic', 'Combat Tactics'), ('Combat Ability', 'Combat Tactics'), ('Weapon Mastery', 'Weapon Mastery'),
+    ('Thrill of the Hunt', 'Thrill of the Hunt'), ('Spellshaper', 'Spellshaper Abilities'),
+    ('Sacred Decree', 'Sacred Decrees'), ('Lesser Shadow Invocation', 'Lesser Invocations'),
+    ('Greater Shadow Invocation', 'Greater Invocations'), ('Sacred Grace', 'Sacred Graces'),
+    ('Lyrical Weaponry', 'Lyrical Weaponry'), ('Chimeric Boon', 'Chimeric Boons'),
+    ('Underhanded Abilit', 'Underhanded Abilities'), ('Martial Arts Abilit', 'Martial Arts Abilities'),
+    ('Epic Boon', 'Epic Boons'),
+]
+STATS4 = ('STR', 'DEX', 'INT', 'WIL')
+
+
+def feature_hints(f):
+    """Machine-readable hints for the level-up helper."""
+    s = f['name'] + '. ' + f['text']
+    h = {}
+    if f['name'] == 'Subclass' or re.search(r'Choose a [\w ]*subclass|Commit yourself to an Oath', s):
+        h['subclass'] = True
+    m = re.search(r'\+1 (STR|DEX|INT|WIL) or (STR|DEX|INT|WIL)', s)
+    if m and 'Stat Increase' in f['name']:
+        h['statUp'] = {'from': [m.group(1), m.group(2)], 'n': 1}
+    if re.search(r'\+1 to any 2 of your stats', s):
+        h['statUp'] = {'from': list(STATS4), 'n': 2}
+    m = re.search(r'[Tt]ier (\d) (?:Necrotic |Radiant & Necrotic )?[Ss]pells', s)
+    if m:
+        h['tier'] = int(m.group(1))
+    if re.search(r'(?:Choose|Learn)\b', s):
+        for kw, lst in PICK_LISTS:
+            if kw in s:
+                m = re.search(r'(?:Choose|Learn) (\d)\b', s)
+                h['pick'] = {'list': lst, 'count': int(m.group(1)) if m else 1}
+                if 'or gain +1 max' in s:
+                    h['pick']['optional'] = True
+                break
+        else:
+            if re.search(r'Learn the Utility Spells from', s):
+                h['utility'] = {'count': 1, 'schools': [], 'each': False, 'wholeSchool': True}
+                return h
+            m = re.search(r'(?:Choose|Learn) (?:(\d|a|an) )?(?:2nd |3rd |additional )?(Necrotic|Radiant)? ?(?:and (?:1|a 2nd) (Radiant) )?Utility Spells?( from each spell school you know| from (?:1|a \w+) spell school you know)?', s)
+            if m:
+                h['utility'] = {'count': int(m.group(1)) if (m.group(1) or '').isdigit() else 1,
+                                'schools': [x for x in (m.group(2), m.group(3)) if x],
+                                'each': bool(m.group(4) and 'each' in m.group(4)),
+                                'wholeSchool': bool(m.group(4) and 'each' not in m.group(4) and 'Learn the' in s)}
+    return h
+
+
+def class_extras(path, cls_name):
+    raw = _class_extras_raw(path, cls_name)
+    choices, variants = {}, []
+    for lname, lst in raw['lists'].items():
+        items = []
+        for it in lst['items']:
+            if _junk(it['name']):
+                break                         # a sidebar box (e.g. the Lifebinding Spirit cantrip) starts here
+            it = {'name': _caps_fix(it['name']).strip(), 'cost': _caps_fix(it['cost']).strip(),
+                  'text': clean(re.sub(r'(\w)- (\w)', r'\1\2', re.sub(r'ARTIST: [A-Z .]+', '', it['text'])))}
+            items.append(it)
+        if (cls_name, lname) in EXTRA_FIXES:
+            items = EXTRA_FIXES[(cls_name, lname)]
+        if lname in VARIANTS:
+            variants.append({'name': lname, 'text': clean(lst['intro'] + ' ' + ' '.join(
+                (i['name'] + (' (' + i['cost'] + ')' if i['cost'] else '') + '. ' + i['text']) for i in items))})
+            continue
+        entry = {'intro': clean(lst['intro']), 'items': items}
+        if lname in NOT_PICKS:
+            entry['reference'] = True
+        choices[lname] = entry
+    subs = []
+    for s in raw['subclasses']:
+        levels = {}
+        for lv, feats in s['levels'].items():
+            out = []
+            for f in feats:
+                if re.fullmatch(r'\d+', f['name']) and out:      # a numbered list inside the previous feature
+                    out[-1]['text'] += f' {f["name"]}. {f["text"]}'
+                    continue
+                out.append({'name': _caps_fix(f['name']), 'text': f['text']})
+            levels[lv] = out
+        notes = re.sub(r'\s*\b(Commander|Shadowmancer|The Cheat):\s*$', '', s['notes']).strip()
+        subs.append({'name': s['name'], 'text': clean(s['text']), 'levels': levels, 'notes': notes,
+                     **({'story': True} if s.get('story') else {})})
+    return {'subclasses': subs, 'choices': choices, 'variants': variants}
+
+
 LEGEND_HEAD = re.compile(r'^LVL (\d+) Legendary\s+(.*)$')
 SIZES_WORDS = ('Tiny', 'Small', 'Large', 'Huge', 'Gargantuan')
 
@@ -759,6 +1056,18 @@ def main():
     rules = extract_rules()
     options = extract_options()
     options['classes'] = extract_classes()
+    for path in sorted(glob.glob(os.path.join(SRC, 'classes', '*.pdf'))):
+        stem = os.path.splitext(os.path.basename(path))[0]
+        name = CLASS_NAMES.get(stem, stem)
+        if name in options['classes']:
+            c = options['classes'][name]
+            c.update(class_extras(path, name))
+            for feats in c['levels'].values():
+                for f in feats:
+                    h = feature_hints(f)
+                    if h:
+                        f.update(h)
+    options['epicBoons'] = EPIC_BOONS
     for an in options['ancestries']:
         if an['name'] in ANCESTRY_FIXES:
             an['text'] = ANCESTRY_FIXES[an['name']](an['text'])

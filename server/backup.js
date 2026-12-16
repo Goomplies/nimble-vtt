@@ -8,6 +8,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadCampaign, listCampaignIds, saveCampaign, UPLOAD_DIR, DATA_DIR } from './store.js';
+import { loadSheet, saveSheet, listSheetIds, isSheetBackupId, backupId } from './sheets.js';
+
+// Tables are saved under their own id; stand-alone character sheets under SHEET<id>.
+const loadAny = (bid) => (isSheetBackupId(bid) ? loadSheet(bid.slice(5)) : loadCampaign(bid));
 
 let cfg = { url: process.env.BACKUP_URL || '', token: process.env.BACKUP_TOKEN || '' };
 const QUIET_MS = Number(process.env.BACKUP_QUIET_MS || 30_000); // wait for changes to settle…
@@ -50,7 +54,7 @@ export function scheduleBackup(cid) {
 export function backupNow(cid) {
   if (!status.enabled) return Promise.resolve();
   const job = chain.then(async () => {
-    const c = loadCampaign(cid);
+    const c = loadAny(cid);
     if (!c) return;
     try {
       await call('save', { id: cid, data: JSON.stringify(c) });
@@ -87,14 +91,19 @@ export async function restoreFromDrive(log = console.log) {
   if (!status.enabled) return 0;
   try {
     const { tables = [] } = await call('list');
-    const have = new Set(listCampaignIds());
+    const have = new Set([...listCampaignIds(), ...listSheetIds().map(backupId)]);
     let n = 0;
     for (const t of tables) {
       if (!/^[A-Za-z0-9]{4,40}$/.test(t.id) || have.has(t.id)) continue;
       const { data } = await call('load', { id: t.id });
       const c = JSON.parse(data);
-      if (c.id !== t.id) continue;
-      saveCampaign(c, true);
+      if (isSheetBackupId(t.id)) {
+        if (c.kind !== 'sheet' || backupId(c.id) !== t.id) continue;
+        saveSheet(c, { quiet: true });
+      } else {
+        if (c.id !== t.id) continue;
+        saveCampaign(c, true);
+      }
       const { files = [] } = await call('listFiles', { id: t.id });
       const dir = path.join(UPLOAD_DIR, t.id);
       fs.mkdirSync(dir, { recursive: true });

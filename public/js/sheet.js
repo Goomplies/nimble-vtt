@@ -3,26 +3,14 @@ import { h, toast, modal, field, linkify, debounce } from './ui.js';
 import { STATS, SKILLS, STAT_ARRAYS, heroDerived, newHeroSheet, resolveFormula } from './nimble.js';
 import { classResources, resValue, usageLimit } from './classes.js';
 import { pickPhoto } from './photo.js';
-import { exportHero, importHero } from './herofile.js';
+import { exportHero, importHero, importFromSheet } from './herofile.js';
+import { openLevelUp } from './levelup.js';
+import { undoLevel } from './hero.js';
+import { renderPrint } from './print.js';
 import { initials } from './ui.js';
 
-const SCHOOLS = ['Fire', 'Ice', 'Lightning', 'Wind', 'Radiant', 'Necrotic'];
-// Core Rules pg. 33 (armor & shields)
-export const ARMOR = {
-  '': { label: 'Unarmored (DEX)', base: 0 },
-  "Adventurer's Garb": { base: 2 }, 'Minor Enchantment': { base: 3 }, 'Major Enchantment': { base: 4 }, 'Epic Enchantment': { base: 5 },
-  'Cheap Hides': { base: 3 }, 'Ox Hide': { base: 4 }, 'Hard Leather': { base: 5 }, Wyrmhide: { base: 6 },
-  'Rusty Mail': { base: 6, maxDex: 2 }, 'Chain Shirt': { base: 9, maxDex: 2 }, 'Scale Mail': { base: 12, maxDex: 2 }, Dragonscale: { base: 15, maxDex: 2 },
-  'Rusty Plate': { base: 10, noDex: true }, 'Half Plate': { base: 14, noDex: true }, 'Full Plate': { base: 18, noDex: true }, 'Adamantine Plate': { base: 22, noDex: true },
-};
-export const SHIELDS = { '': 0, 'Wooden Buckler': 2, 'Iron Shield': 4, 'Tower Shield': 6, 'Dragon Shield': 8 };
-export function armorDefense(sh) {
-  const dex = sh.stats?.DEX ?? 0;
-  const a = ARMOR[sh.armor || ''] || ARMOR[''];
-  let d = a.noDex ? a.base : a.base + (a.maxDex != null ? Math.min(dex, a.maxDex) : dex);
-  d += SHIELDS[sh.shield || ''] || 0;
-  return d;
-}
+import { SCHOOLS, ARMOR, SHIELDS, armorDefense, buildHero as buildHeroFrom } from './hero.js';
+export { ARMOR, SHIELDS, armorDefense };
 
 function myHeroes(app) {
   const all = Object.values(app.state.actors).filter((a) => a.type === 'hero');
@@ -63,7 +51,11 @@ function heroPicker(app, el, a) {
       ...all.filter((x) => app.isGM() || mine.includes(x) || x.id === a?.id).map((x) => h('option', { value: x.id, selected: x.id === a?.id }, x.name))));
   }
   row.append(h('button', { onclick: () => newHeroWizard(app) }, '+ New hero'),
-    h('button', { title: 'Load a hero saved from any Nimble VTT table', onclick: () => importHero(app).then((id) => id && app.rerender()) }, '⤒ Import'));
+    h('button', { title: 'Load a hero saved from any Nimble VTT table', onclick: () => importHero(app).then((id) => id && app.rerender()) }, '⤒ Import'),
+    h('button', { title: 'Bring in a hero made on the character sheet page (paste its link)', onclick: () => {
+      const link = prompt('Paste the link to your character sheet (…/sheet/…):');
+      if (link) importFromSheet(app, link).then((id) => id && app.rerender());
+    } }, '⤒ From a sheet link'));
   if (a && canEdit(app, a)) row.append(h('button', { title: 'Save this hero to a file you can load on another table', onclick: () => exportHero(app, a) }, '⤓ Export'));
   if (!app.isGM()) {
     const unclaimed = all.filter((x) => !x.owner || !app.state.players.some((p) => p.id === x.owner));
@@ -104,6 +96,11 @@ export function renderSheet(app, el) {
       h('label', { class: 'mini' }, 'LVL', num('level')),
       sel(app.content.options.ancestries.map((x) => x.name), sh.ancestry, (v) => setS('ancestry', v), 'Ancestry', !edit),
       sel(app.content.options.backgrounds.map((x) => x.name), sh.background, (v) => setS('background', v), 'Background', !edit)),
+    h('div', { class: 'row wrap' },
+      sh.subclass ? h('span', { class: 'tag' }, sh.subclass) : null,
+      edit && cls && Number(sh.level) < 20 ? h('button', { class: 'primary', title: 'Gain a level: HP, skill point, new features and choices (Core Rules p. 21)', onclick: () => openLevelUp(sh, app.content, a.name, (next) => app.send('actor.update', { id: a.id, patch: { sheet: next } }).catch(() => {})) }, `▲ Level up to ${Number(sh.level) + 1}`) : null,
+      edit && (sh.history || []).length ? h('button', { class: 'link small', onclick: () => { if (confirm(`Undo level ${sh.level}?`)) app.send('actor.update', { id: a.id, patch: { sheet: undoLevel(sh) } }).catch(() => {}); } }, `↶ Undo level ${sh.level}`) : null,
+      h('button', { title: 'Print this hero, or save it as a PDF', onclick: () => printHero(app, a) }, '🖨 Print')),
     h('div', { class: 'row wrap muted small' },
       cls ? `${sh.class}: KEY ${cls.key.join(' + ')} · Hit Die ${cls.hitDie} · Saves ${cls.adv}▲ ${cls.dis}▼ · ${cls.armor} · ${cls.weapons}` : 'Pick a class to see its basics.',
       !onTable && edit ? h('button', { class: 'link', onclick: () => {
@@ -313,6 +310,17 @@ function spendDice(app, a, camp) {
     { label: 'Rest', primary: true, onClick: () => app.send('rest.field', { actorId: a.id, dice: Number(n.value), camp }).catch(() => {}) }]);
 }
 
+/** Print the hero with the same layout as the stand-alone sheet page. */
+function printHero(app, a) {
+  let el = document.getElementById('print');
+  if (!el) { el = h('div', { id: 'print', 'aria-hidden': 'true' }); document.body.append(el); }
+  renderPrint(el, { name: a.name, img: a.img, sheet: a.sheet }, app.content);
+  document.body.classList.add('printing');
+  const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
+}
+
 // ------------------------------------------------------------------------------------- wizard
 export function newHeroWizard(app) {
   const opts = app.content.options;
@@ -341,61 +349,7 @@ export function newHeroWizard(app) {
     } }]);
 }
 
-export function buildHero(app, className, ancestry, background, arrayName) {
-  const opts = app.content.options;
-  const c = opts.classes[className] || { key: [], levels: {} };
-  const sh = newHeroSheet();
-  sh.class = className; sh.ancestry = ancestry; sh.background = background;
-  const vals = [...(STAT_ARRAYS[arrayName] || STAT_ARRAYS.Standard)].sort((a, b) => b - a);
-  const order = [...c.key, ...STATS.filter((s) => !c.key.includes(s))];
-  order.forEach((s, i) => { sh.stats[s] = vals[i]; });
-  sh.keyStats = c.key.slice(0, 2);
-  sh.saves = { STR: '', DEX: '', INT: '', WIL: '' };
-  if (c.adv) sh.saves[c.adv] = 'adv';
-  if (c.dis) sh.saves[c.dis] = 'dis';
-  sh.hitDie = c.hitDie || 'd8';
-  sh.hp = sh.maxHp = c.startHp || 10;
-  sh.hitDice = sh.maxHitDice = 1;
-  sh.inventory = (c.gear || '').split(/,\s*/).filter(Boolean).map((g) => ({ name: g, slots: /battleaxe|staff|greataxe|greatsword|longbow|shortbow|glaive|maul|crossbow/i.test(g) ? 2 : 1 }));
-  const weapons = opts.weapons || [];
-  sh.attacks = [];
-  for (const it of sh.inventory) {
-    const w = weapons.find((x) => it.name.toLowerCase().includes(x.name.toLowerCase().replace(/s$/, '')) || x.name.toLowerCase().split('/').some((p) => it.name.toLowerCase().includes(p)));
-    if (w) sh.attacks.push({ name: w.name, formula: w.damage.replace('STR/DEX', sh.stats.DEX > sh.stats.STR ? 'DEX' : 'STR'), notes: w.properties });
-  }
-  sh.attacks.push({ name: 'Unarmed Strike', formula: '1d4+STR', notes: '' });
-  for (const it of sh.inventory) {
-    const k = Object.keys(ARMOR).find((x) => x && it.name.toLowerCase().includes(x.toLowerCase().replace("'", '’').replace('’', "'")) || (x && it.name.replace('’', "'").toLowerCase() === x.toLowerCase()));
-    if (k) sh.armor = k;
-    const s = Object.keys(SHIELDS).find((x) => x && it.name.toLowerCase().includes(x.toLowerCase()));
-    if (s) sh.shield = s;
-  }
-  sh.abilities = (c.levels?.[1] || []).map((f) => ({ ...f, level: 1 }));
-  const text = [...(c.levels?.[1] || []), ...(c.levels?.[2] || [])].map((f) => f.text).join(' ');
-  sh.schools = SCHOOLS.filter((s) => new RegExp(`\\b${s}\\b`).test(text));
-  // ancestry adjustments (Core Rules pg. 23–27)
-  const an = (opts.ancestries || []).find((x) => x.name === ancestry);
-  if (an) {
-    sh.size = /^Large/.test(an.size) ? 'large' : 'medium';
-    const t = an.text;
-    if (/\+1 to all skills/.test(t)) for (const k of Object.keys(sh.skills)) sh.skills[k] = 1;
-    const sp = t.match(/([+–-]\d) Speed/); if (sp) sh.speed += Number(sp[1].replace('–', '-'));
-    const df = t.match(/\+(\d) Defense/); if (df) sh.defenseBonus = Number(df[1]);
-    const hd = t.match(/\+(\d) max Hit Dice/); if (hd) { sh.maxHitDice += Number(hd[1]); sh.hitDice = sh.maxHitDice; }
-    const wd = t.match(/\+(\d) max Wounds/); if (wd) sh.maxWounds += Number(wd[1]);
-    for (const m of t.matchAll(/\+(\d) (Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
-  }
-  const bgo = (opts.backgrounds || []).find((x) => x.name === background);
-  if (bgo) {
-    for (const m of bgo.text.matchAll(/\+(\d) (Might|Stealth|Finesse|Arcana|Lore|Insight|Influence|Naturecraft|Perception|Examination)/g)) sh.skills[m[2]] = (sh.skills[m[2]] || 0) + Number(m[1]);
-    const ini = bgo.text.match(/\+(\d) Initiative/); if (ini) sh.initiativeBonus = String(sh.stats.DEX + Number(ini[1]));
-    sh.abilities.push({ name: `Background: ${bgo.name}`, text: bgo.text });
-  }
-  if (an) sh.abilities.push({ name: `Ancestry: ${an.name}`, text: an.text });
-  sh.defense = armorDefense(sh) + (sh.defenseBonus || 0);
-  sh.languages = 'Common';
-  return sh;
-}
+export const buildHero = (app, ...args) => buildHeroFrom(app.content.options, ...args);
 
 // ------------------------------------------------------------------------------------- spells
 export function renderSpells(app, el) {

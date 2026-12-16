@@ -12,5 +12,6 @@ if (location.protocol === 'file:' && /\/start\.html$/.test(location.pathname)) {
     info: (server, cid) => ipcRenderer.invoke('server:info', server, cid),
     create: (server, name) => ipcRenderer.invoke('server:create', server, name),
     open: (t) => ipcRenderer.invoke('table:open', t),
+    sheet: (server) => ipcRenderer.invoke('sheet:open', server),
   });
 }

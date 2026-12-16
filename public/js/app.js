@@ -4,6 +4,7 @@ import { CONDITIONS } from './nimble.js';
 import { renderSheet, renderSpells, newHeroWizard } from './sheet.js';
 import { createHotbar } from './hotbar.js';
 import { pickPhoto } from './photo.js';
+import { importFromSheet } from './herofile.js';
 import { openAreaResolver } from './area.js';
 import { startTour, tourSeen } from './tour.js';
 import { createMusic } from './music.js';
@@ -12,6 +13,8 @@ import { renderScenes, renderBestiary, renderEncounters, renderNotes, statBlock 
 
 const cid = location.pathname.split('/').filter(Boolean)[1];
 const params = new URLSearchParams(location.search);
+const heroFromSheet = /^[A-Za-z0-9]{8,40}$/.test(params.get('hero') || '') ? params.get('hero') : ''; // from the sheet page's “Use at a table”
+if (heroFromSheet && !params.get('gm')) history.replaceState(null, '', `/c/${cid}`);
 if (params.get('gm')) { localStorage.setItem(`nimble:gm:${cid}`, params.get('gm')); history.replaceState(null, '', `/c/${cid}`); }
 const gmKey = localStorage.getItem(`nimble:gm:${cid}`) || '';
 
@@ -617,7 +620,7 @@ function shareLinks() {
   const code = app.state.joinCode || '';
   const codeEl = h('div', { class: 'join-code' }, code);
   const appLink = () => `nimble-vtt://join/${(app.state.joinCode || '').replace('-', '')}?server=${encodeURIComponent(location.origin)}`;
-  const message = () => `Join my Nimble table “${app.state.name}”:\n• In your browser: ${player}\n• Or in the Nimble VTT app, enter the code ${app.state.joinCode} (server: ${location.origin})`;
+  const message = () => `Join my Nimble table “${app.state.name}”:\n• In your browser: ${player}\n• Or in the Nimble VTT app, enter the code ${app.state.joinCode} (server: ${location.origin})\n• No hero yet? Make one at ${location.origin}/sheet and press “Use at a table”`;
   modal('Invite your table', h('div', { class: 'stack' },
     field('Join code — players type this in the Nimble VTT app, or on the start page',
       h('div', { class: 'row' }, codeEl, h('div', { class: 'grow' }),
@@ -653,6 +656,12 @@ function onState(st) {
     if (st.you.isGM) loadMonsters();
     fetch(`/api/content/rules?c=${cid}&key=${encodeURIComponent(gmKey)}`).then((r) => r.json()).then((rules) => { app.content.rules = rules; if (app.tab === 'rules') renderPanel(true); });
     if (!st.you.isGM && !Object.values(st.actors).some((a) => a.type === 'hero' && a.owner === st.you.playerId)) app.tab = 'hero';
+    if (heroFromSheet) {
+      const k = `nimble:fromsheet:${cid}:${heroFromSheet}`;
+      if (!localStorage.getItem(k)) {
+        importFromSheet(app, heroFromSheet).then((id) => { if (id) { localStorage.setItem(k, '1'); app.tab = 'hero'; renderTabs(); renderPanel(true); } });
+      }
+    }
     if (!tourSeen()) setTimeout(() => { if (!document.querySelector('.modal-wrap')) startTour(app.isGM()); }, 700);
   }
   if (prevScene !== st.scene?.id) { app.select([]); }

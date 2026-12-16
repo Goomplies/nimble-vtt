@@ -168,6 +168,13 @@ handle('table:open', (e, t) => {
   return true;
 });
 
+handle('sheet:open', (e, s) => {
+  const server = cleanServer(s);
+  if (!server) return false;
+  win.loadURL(`${server}/sheet`);
+  return true;
+});
+
 // ------------------------------------------------------------------ start-up
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
