@@ -134,7 +134,7 @@ html:has(body.sheetpage) { background: #e9dfc9; }
 .sheetpage .sp-shield { border: none; border-radius: 0; padding: 0; gap: 0; position: relative; }
 .sheetpage .sp-shield .sq { position: relative; width: 100%; aspect-ratio: 1 / .82; display: grid; place-items: center; }
 .sheetpage .sp-shield .fr .frame, .sheetpage .sp-skill .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.sheetpage .sp-shield input { position: relative; z-index: 1; width: 64px; font: 900 26px var(--serif); text-align: center; background: transparent; border-color: transparent; margin-top: -10px; }
+.sheetpage .sp-shield input { position: relative; z-index: 1; width: 64px; font: 700 30px var(--cond); text-align: center; background: transparent; border-color: transparent; margin-top: -10px; }
 .sheetpage .sp-shield input:focus { border-color: var(--c); background: #fffdf8; }
 .sheetpage .sp-shield .key { position: absolute; top: 6px; right: 8px; font: italic 700 11px var(--cond); color: var(--c); }
 .sheetpage .sp-shield .lbl { display: inline-flex; align-items: center; gap: 4px; align-self: start; justify-self: start; margin: -22px 0 0 -4px; position: relative; z-index: 2;
@@ -151,7 +151,7 @@ html:has(body.sheetpage) { background: #e9dfc9; }
 .sheetpage .sp-skill .nm { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--c); text-transform: uppercase; font-style: italic; letter-spacing: .02em; }
 .sheetpage .sp-skill .badge { width: 24px; height: 24px; border-radius: 5px; border: 1.5px solid var(--c); color: var(--c); display: grid; place-items: center; background: #fff; flex: none; }
 .sheetpage .sp-skill .badge .ic { width: 16px; height: 16px; }
-.sheetpage .sp-skill b { font: 900 20px var(--serif); color: #2b2925; }
+.sheetpage .sp-skill b { font: 700 22px var(--cond); color: #2b2925; }
 .sheetpage .sp-abil summary b { font-family: var(--serif); font-weight: 900; }
 @media (max-width: 520px) {
   .sheetpage .sp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; padding: 4px 10px 0; }

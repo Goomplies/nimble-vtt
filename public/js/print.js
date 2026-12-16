@@ -4,7 +4,7 @@ import { esc } from './ui.js';
 import { STATS, SKILLS, heroDerived } from './nimble.js';
 import { classResources } from './classes.js';
 import { languageCount } from './hero.js';
-import { STAT_COLOR, icon, roughFrame, hpCluster, FLOURISH } from './sheetart.js';
+import { STAT_COLOR, icon, roughFrame, FLOURISH } from './sheetart.js';
 
 const sign = (n) => (Number(n) >= 0 ? `+${Number(n)}` : `${Number(n)}`);
 const SKILL_STAT = Object.fromEntries(SKILLS);
@@ -20,8 +20,8 @@ function statBox(s, value, save, isKey, seed) {
   </div>`;
 }
 /** A labelled inked box (Resource, Initiative, Hit Dice, Wounds). */
-function infoBox(label, value, color, seed, iconName, extra = '') {
-  return `<div class="pr-info" style="--c:${color}">
+function infoBox(label, value, color, seed, iconName, extra = '', cls = '') {
+  return `<div class="pr-info ${cls}" style="--c:${color}">
     ${iconName ? `<span class="badge">${icon(iconName)}</span>` : ''}${extra}
     <div class="sq">${roughFrame(color, seed)}<span class="v">${value}</span></div>
     <div class="l">${esc(label)}</div></div>`;
@@ -61,7 +61,7 @@ export function renderPrint(el, doc, content) {
   const license = 'Nimble VTT is an independent product published under the Nimble 3rd Party Creator License. Nimble TTRPG © Nimble Co. Support the game at nimbleRPG.com.';
 
   const ink = '#3b3a36';
-  const room = Math.max(140, Math.min(600, Math.floor(2400 / Math.max(1, ab.length)))); // characters per ability on page 1
+  const room = Math.max(140, Math.min(600, Math.floor(2000 / Math.max(1, ab.length)))); // characters per ability on page 1
   const blank = '<span class="blank"></span>';
   const page1 = `<section class="pr-page pr-land">
     <div class="pr-frame">${FLOURISH}${FLOURISH}${FLOURISH}${FLOURISH}</div>
@@ -71,9 +71,15 @@ export function renderPrint(el, doc, content) {
         ${sh.subclass ? `<div class="pr-subclass">${esc(sh.subclass)}</div>` : ''}
         <div class="pr-stats">${STATS.map((s, i) => statBox(s, sh.stats[s], sh.saves?.[s], (sh.keyStats || []).includes(s), 11 + i)).join('')}</div>
       </div>
-      <div class="pr-hp">${hpCluster({ maxHp: sh.maxHp, defense: sh.defense })}</div>
+      <div class="pr-hp">
+        ${infoBox('Hit points (current / max)', `${blank}<i>/</i>${sh.maxHp}`, STAT_COLOR.STR, 31, 'heart', '', 'hp')}
+        <div class="pr-hp-sub">
+          ${infoBox('Temp HP', '', ink, 32, 'heart')}
+          ${infoBox('Defense', String(sh.defense), ink, 33, 'shield')}
+        </div>
+      </div>
       <div class="pr-right">
-        <div class="pr-heads">${head('Level', sh.level)}${head('Speed', sh.speed)}${head('Size', String(sh.size || 'medium').replace(/^./, (c) => c.toUpperCase()))}</div>
+        <div class="pr-heads">${head('Level', sh.level, 'num')}${head('Speed', sh.speed, 'num')}${head('Size', String(sh.size || 'medium').replace(/^./, (c) => c.toUpperCase()))}</div>
         <div class="pr-infos">
           ${infoBox(resourceLabel, resource, ink, 21, '', `<span class="lvl-ring">${sh.level}</span>`)}
           ${infoBox('Initiative', esc(sign(ini)), STAT_COLOR.DEX, 22, 'DEX')}

@@ -36,7 +36,7 @@
   body.sheetpage > *:not(#print), body.printing > *:not(#print) { display: none !important; }
   #print { display: block; color: #2b2925; font-family: var(--cond); font-size: 9.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #print .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .pr-page { break-after: page; position: relative; background: #f6efe0; background-image: radial-gradient(ellipse at 50% 40%, rgba(255,253,246,.9), rgba(236,224,200,.55) 75%, rgba(222,205,172,.6)); padding: 7mm 9mm 5mm; box-sizing: border-box; }
+  .pr-page { break-after: page; position: relative; background: #fff; padding: 7mm 9mm 5mm; box-sizing: border-box; }
   .pr-page:last-child { break-after: auto; }
   .pr-frame { position: absolute; inset: 3mm; border: 1.3px solid #a8977a; outline: .5px solid #c9b998; outline-offset: -1.6mm; pointer-events: none; }
   .pr-frame .flourish { position: absolute; width: 14mm; height: 14mm; }
@@ -57,46 +57,47 @@
   .pr-head.wide { flex: 1.6; }
   .pr-head .l, .pr-info .l, .pr-skill .l, .pr-slots .l { font: italic 600 7.5pt var(--cond); text-transform: uppercase; letter-spacing: .02em; color: #6b6253; }
   .pr-head .v { font: 700 13pt var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 6mm; line-height: 1.2; }
+  .pr-head.num .v { font: 700 15pt var(--cond); }
   .pr-subclass { font: italic 600 9pt var(--cond); color: #6b6253; margin-top: .8mm; text-transform: uppercase; letter-spacing: .03em; }
 
   /* stat boxes */
   .pr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
   .pr-stat { position: relative; display: grid; justify-items: center; }
   .pr-stat .sq { position: relative; width: 100%; height: 21mm; display: grid; place-items: center; }
-  .pr-stat .big { font: 900 22pt var(--serif); color: #2b2925; margin-top: -2mm; }
+  .pr-stat .big { font: 700 26pt var(--cond); font-variant-numeric: lining-nums tabular-nums; color: #2b2925; margin-top: -2mm; }
   .pr-stat .key { position: absolute; top: 1.6mm; right: 2mm; font: italic 700 6.5pt var(--cond); color: var(--c); letter-spacing: .05em; }
-  .pr-stat .tag { position: relative; margin: -6.5mm 0 0 -2mm; justify-self: start; display: flex; align-items: center; gap: .8mm; background: var(--c); color: #fff; padding: .6mm 2.2mm .6mm 1.4mm; border-radius: 1.2mm; transform: rotate(-2deg); font: italic 700 11pt var(--cond); letter-spacing: .02em; box-shadow: 0 0 0 .5mm #f6efe0; }
+  .pr-stat .tag { position: relative; margin: -6.5mm 0 0 -2mm; justify-self: start; display: flex; align-items: center; gap: .8mm; background: var(--c); color: #fff; padding: .6mm 2.2mm .6mm 1.4mm; border-radius: 1.2mm; transform: rotate(-2deg); font: italic 700 11pt var(--cond); letter-spacing: .02em; box-shadow: 0 0 0 .5mm #fff; }
   .pr-stat .tag .ic { width: 4.6mm; height: 4.6mm; }
   .pr-stat .dia { width: 4mm; height: 4mm; transform: rotate(45deg); border: 1.6px solid var(--c); background: #fffdf8; margin: .6mm 0; }
   .pr-stat .dia.up { margin-bottom: -2.2mm; z-index: 1; }
   .pr-stat .dia.down { margin-top: -.4mm; }
   .pr-stat .dia.on { background: var(--c); }
 
-  /* HP cloud */
-  .pr-hp { display: grid; justify-items: center; }
-  .pr-hpsvg { width: 54mm; height: 43mm; overflow: visible; margin-top: 4mm; }
-  .pr-hpsvg .t-lbl { font: italic 600 9px var(--cond); fill: #6b6253; letter-spacing: .02em; }
-  .pr-hpsvg .t-sub { font: italic 400 6px var(--cond); fill: #6b6253; }
-  .pr-hpsvg .t-max, .pr-hpsvg .t-val { font: 900 21px var(--serif); fill: #2b2925; }
-
+  /* hit points, temp HP, defense */
+  .pr-hp { display: grid; gap: 4mm; padding-top: 4mm; }
+  .pr-hp .pr-info.hp .sq { height: 17mm; }
+  .pr-hp .pr-info.hp .v { font-size: 20pt; }
+  .pr-hp-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .pr-hp .pr-hp-sub .pr-info .sq { height: 12mm; }
+  .pr-hp .pr-hp-sub .pr-info .v { font-size: 15pt; }
   /* resource / initiative / hit dice / wounds */
   .pr-infos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; margin-top: 5mm; }
   .pr-info { position: relative; display: grid; justify-items: center; }
   .pr-info .sq { position: relative; width: 100%; height: 19mm; display: grid; place-items: center; }
-  .pr-info .v { font: 900 15pt var(--serif); display: flex; align-items: baseline; gap: .5mm; }
+  .pr-info .v { font: 700 18pt var(--cond); font-variant-numeric: lining-nums; display: flex; align-items: baseline; gap: .5mm; }
   .pr-info .v i { font-style: normal; font-weight: 400; color: #8a8070; }
-  .pr-info .v small { font: italic 700 9pt var(--cond); margin-left: 1mm; color: var(--c); }
+  .pr-info .v small { font: italic 700 10pt var(--cond); margin-left: 1mm; color: var(--c); }
   .pr-info .l { color: var(--c); font-size: 8pt; }
   .badge { position: absolute; top: -2.6mm; left: 50%; transform: translateX(-50%) rotate(-4deg); z-index: 2; width: 6.4mm; height: 6.4mm; border-radius: 1.4mm; background: #fffdf8; border: 1.4px solid var(--c); color: var(--c); display: grid; place-items: center; }
   .badge .ic { width: 4.4mm; height: 4.4mm; }
-  .lvl-ring { position: absolute; top: -5.5mm; left: 50%; transform: translateX(-50%); z-index: 2; width: 9.5mm; height: 9.5mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 900 12pt var(--serif); }
+  .lvl-ring { position: absolute; top: -5.5mm; left: 50%; transform: translateX(-50%); z-index: 2; width: 9.5mm; height: 9.5mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); }
   .blank { display: inline-block; width: 6mm; }
 
   /* skills row */
   .pr-skills { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.4mm; margin-top: 2.4mm; }
   .pr-skill { position: relative; display: grid; justify-items: center; }
   .pr-skill .sq { position: relative; width: 100%; height: 13.5mm; display: grid; place-items: center; }
-  .pr-skill .v { font: 900 14pt var(--serif); }
+  .pr-skill .v { font: 700 17pt var(--cond); font-variant-numeric: lining-nums; }
   .pr-skill .pts { position: absolute; right: 1.6mm; bottom: 1.1mm; font: italic 600 6.5pt var(--cond); color: var(--c); }
   .pr-skill .l { color: var(--c); font-size: 8pt; margin-top: .4mm; }
   .pr-skill .badge { width: 5.6mm; height: 5.6mm; top: -2.4mm; }
@@ -109,7 +110,7 @@
   .pr-title .ic { width: 4.6mm; height: 4.6mm; color: #8c7a5e; }
   .pr-title small { font: italic 600 8pt var(--cond); text-transform: none; color: #6b6253; }
   .pr-abil .cols { column-count: 2; column-gap: 4mm; }
-  .pr-abil p { margin: 0 0 1.1mm; font-size: 7.6pt; line-height: 1.18; break-inside: avoid; }
+  .pr-abil p { margin: 0 0 1.3mm; font-size: 8.8pt; line-height: 1.2; break-inside: avoid; }
   .pr-abil b { font-weight: 700; }
   .lv { display: inline-block; font: italic 600 6pt var(--cond); color: #fff; background: #8c7a5e; border-radius: 1mm; padding: 0 .8mm; vertical-align: .3mm; }
   .pr-more { color: #8a8070; font-style: italic; }
@@ -124,12 +125,12 @@
   .pr-side { display: grid; gap: 2.4mm; align-content: start; }
   .pr-slots { display: flex; align-items: center; justify-content: space-between; border-top: 1.4px solid #6b6253; padding-top: 1mm; }
   .pr-slots .l { text-align: right; font-size: 7pt; line-height: 1.1; }
-  .pr-slots .ring { width: 12mm; height: 12mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 900 12pt var(--serif); line-height: 1; }
+  .pr-slots .ring { width: 12mm; height: 12mm; border-radius: 50%; border: 1.8px solid #3b3a36; background: #fffdf8; display: grid; place-items: center; font: 700 14pt var(--cond); line-height: 1; }
   .pr-slots .ring small { font-size: 7pt; font-weight: 700; }
   .pr-mini { border-top: 1px solid #a8977a; padding-top: .8mm; }
   .pr-mini .pr-title { font-size: 9pt; margin-bottom: .6mm; }
   .pr-mini p { margin: 0; font-size: 8.5pt; }
-  .pr-mini p.gold { min-height: 5mm; font: 900 12pt var(--serif); }
+  .pr-mini p.gold { min-height: 5mm; font: 700 14pt var(--cond); }
   .pr-license { font: italic 400 6.5pt var(--cond); color: #8a8070; text-align: center; }
 
   /* page 2 */
