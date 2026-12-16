@@ -26,7 +26,9 @@ jobs:
       - name: Default server address
         env:
           NIMBLE_SERVER: ${{ vars.NIMBLE_SERVER }}
-        run: node -e "require('fs').writeFileSync('config.json', JSON.stringify({ defaultServer: process.env.NIMBLE_SERVER || '' }))" && cat config.json
+        run: |
+          node -e "require('fs').writeFileSync('config.json', JSON.stringify({ defaultServer: process.env.NIMBLE_SERVER || '' }))"
+          cat config.json
       - run: npm ci
       - run: npm run dist
       - uses: actions/upload-artifact@v4
